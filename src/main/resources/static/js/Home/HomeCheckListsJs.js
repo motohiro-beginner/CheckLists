@@ -103,7 +103,7 @@ function responseNotFound(){
     notFoundMessage.textContent = "今日のチェックリストはありません。";
     container.appendChild(notFoundMessage);
 }
-/*
+/*テスト用
 function cardContainerTest(){
     const checkLists = [
      {
@@ -128,7 +128,7 @@ function cardContainerTest(){
       checkListsName: "勉強",
        items: [
         {
-         itemNames: "abcdefghijklmnopqrstuvwxyz,abcdefghijklmnopqrstuvwxyz,abcdefghijklmnopqrstuvwxyzaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+         itemNames: "国語",
          isChecked: true
         },
         {
