@@ -30,6 +30,11 @@ public class SaveCheckListService {
             if(uRepository.existsByCheckListIdAndUserName(Integer.parseInt(dto.getCheckListsId()),userName) <= 0){
                 throw new RuntimeException("参照するチェックリストにアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
             }
+            for (SaveItemsDTO item : dto.getItems()) {
+                if(iRepository.existsByItemIdAndCheckListsId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListsId())) <= 0){
+                    throw new IllegalArgumentException("参照する項目にアクセスする権限がありません。項目IDを改ざんしましたね?");
+                }
+            }
             //チェックリスト本体を保存する。
             OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
             /*テスト用コード
@@ -59,6 +64,9 @@ public class SaveCheckListService {
             }
             //チェックリストに含まれる各項目を保存する。
             for (SaveItemsDTO item : dto.getItems()) {
+                if(iRepository.existsByItemIdAndCheckListsId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListsId())) <= 0){
+                    throw new IllegalArgumentException("参照する項目にアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
+                }
                 OneCheckListItemsEntity oneItem = new OneCheckListItemsEntity();
                 Integer itemId = Integer.parseInt(item.getItemId());
                 oneItem.setItemId(itemId);

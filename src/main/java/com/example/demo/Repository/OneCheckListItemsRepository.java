@@ -19,4 +19,6 @@ public interface OneCheckListItemsRepository extends JpaRepository<OneCheckListI
     @Modifying(clearAutomatically = true)
     @Query("DELETE FROM OneCheckListItemsEntity o WHERE o.itemId = :id")
     Integer deleteItemsByItemId(@Param("id") Integer id);
+    @Query("SELECT COUNT(*) FROM OneCheckListItemsEntity i JOIN i.checkList c WHERE i.itemId = :itemId AND c.checkListsId = :checkListsId")
+    Integer existsByItemIdAndCheckListsId(@Param("itemId") Integer itemId,@Param("checkListsId") Integer checkListsId);
 }

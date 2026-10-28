@@ -60,6 +60,8 @@ public class SaveCheckListServiceTest {
                 ArgumentCaptor.forClass(Integer.class);
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
+        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
+                .thenReturn(1);
         when(iRepository.findItemIdByCheckListsId(1))
                 .thenReturn(List.of(1,2,3,4));
         service.updateColumns("abcdefg",dto);
@@ -123,6 +125,8 @@ public class SaveCheckListServiceTest {
                 "01"
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
+                .thenReturn(1);
+        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
                 .thenReturn(1);
         doThrow(new DataAccessException("DBエラー"){})
                 .when(repository)
@@ -224,6 +228,8 @@ public class SaveCheckListServiceTest {
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
+        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
+                .thenReturn(1);
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
                 () -> service.updateColumns("abcdefg",dto)
@@ -264,11 +270,95 @@ public class SaveCheckListServiceTest {
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
+        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
+                .thenReturn(1);
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
                 () -> service.updateColumns("abcdefg",dto)
         );
         errorCheck(exception,"実在しない日付が入力されています。");
+    }
+    @Test
+    void 該当するチェックリストがなかった場合(){
+        SaveCheckListDTO dto = new SaveCheckListDTO();
+        List<SaveItemsDTO> itemDTO = new ArrayList<>();
+        createItemsDTO(
+                itemDTO,
+                "1",
+                "リンゴ",
+                true
+        );
+        createItemsDTO(
+                itemDTO,
+                "2",
+                "みかん",
+                false
+        );
+        List<NewItemsDTO> newItemDTO = new ArrayList<>();
+        createNewItemsDTO(
+                newItemDTO,
+                "いちご",
+                true
+        );
+        createDTO(
+                dto,
+                "1",
+                "買い物",
+                itemDTO,
+                newItemDTO,
+                "2026",
+                "11",
+                "01"
+        );
+        when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
+                .thenReturn(0);
+        RuntimeException exception = assertThrows(
+                RuntimeException.class,
+                () -> service.updateColumns("abcdefg",dto)
+        );
+        errorCheck(exception,"参照するチェックリストにアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
+    }
+    @Test
+    void 該当する項目がなかった場合(){
+        SaveCheckListDTO dto = new SaveCheckListDTO();
+        List<SaveItemsDTO> itemDTO = new ArrayList<>();
+        createItemsDTO(
+                itemDTO,
+                "1",
+                "リンゴ",
+                true
+        );
+        createItemsDTO(
+                itemDTO,
+                "2",
+                "みかん",
+                false
+        );
+        List<NewItemsDTO> newItemDTO = new ArrayList<>();
+        createNewItemsDTO(
+                newItemDTO,
+                "いちご",
+                true
+        );
+        createDTO(
+                dto,
+                "1",
+                "買い物",
+                itemDTO,
+                newItemDTO,
+                "2026",
+                "11",
+                "01"
+        );
+        when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
+                .thenReturn(1);
+        when(iRepository.existsByItemIdAndCheckListsId(1,1))
+                .thenReturn(0);
+        RuntimeException exception = assertThrows(
+                RuntimeException.class,
+                () -> service.updateColumns("abcdefg",dto)
+        );
+        errorCheck(exception,"参照する項目にアクセスする権限がありません。項目IDを改ざんしましたね?");
     }
     private void createDTO(SaveCheckListDTO dto, String checkListsId, String checkListName, List<SaveItemsDTO> items,List<NewItemsDTO> newItems,String year,String month,String day){
         dto.setCheckListsId(checkListsId);

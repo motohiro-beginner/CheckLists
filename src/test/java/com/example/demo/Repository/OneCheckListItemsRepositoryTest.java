@@ -83,6 +83,27 @@ public class OneCheckListItemsRepositoryTest {
         afterExistCheck(items3);
         afterExistCheck(items4);
     }
+    @Test
+    void existsByItemIdAndCheckListsIdのテスト(){
+        OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
+        saveCheckListsEntity(checkList,"買い物",LocalDate.of(2026,1,1));
+        OneCheckListItemsEntity items = new OneCheckListItemsEntity();
+        saveItemsEntity(items,"りんご",true,checkList);
+        OneCheckListItemsEntity items2 = new OneCheckListItemsEntity();
+        saveItemsEntity(items2,"みかん",false,checkList);
+        OneCheckListCheckListsEntity checkList2 = new OneCheckListCheckListsEntity();
+        saveCheckListsEntity(checkList2,"勉強",LocalDate.of(2026,1,2));
+        OneCheckListItemsEntity items3 = new OneCheckListItemsEntity();
+        saveItemsEntity(items3,"数学",true,checkList2);
+        OneCheckListItemsEntity items4 = new OneCheckListItemsEntity();
+        saveItemsEntity(items4,"国語",false,checkList2);
+        beforeCheck(items);
+        beforeCheck(items2);
+        beforeCheck(items3);
+        beforeCheck(items4);
+        Integer  result = iRepository.existsByItemIdAndCheckListsId(items.getItemId(),checkList.getCheckListsId());
+        assertEquals(1,result);
+    }
     private void saveCheckListsEntity(OneCheckListCheckListsEntity checkList,String checkListsName,LocalDate createdAt){
         checkList.setCheckListsName(checkListsName);
         checkList.setCreatedAt(createdAt);
