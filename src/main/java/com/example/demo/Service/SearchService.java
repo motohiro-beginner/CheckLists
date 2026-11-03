@@ -51,9 +51,26 @@ public class SearchService {
      * */
     public List<TableViewDTO> findSearchedCheckLists(String userName,TableSearchDTO searchDto){
         try {
+            //searchNameなどの変数が空白だった場合、nullに置き換えている。
+            String searchName = searchDto.getSearchName();
+            if(searchName.trim().equals("")){
+                searchName = null;
+            }
+            String yearSearch = searchDto.getYearSearch();
+            if(yearSearch.trim().isEmpty()){
+                yearSearch = null;
+            }
+            String monthSearch = searchDto.getMonthSearch();
+            if(monthSearch.trim().isEmpty()){
+                monthSearch = null;
+            }
+            String daySearch = searchDto.getDaySearch();
+            if(daySearch.trim().isEmpty()){
+                daySearch = null;
+            }
             //%という文字列がキーワードに含まれていた場合、%の前に\を挿入する。
             StringBuilder sb = new StringBuilder();
-            sb.append(searchDto.getSearchName());
+            sb.append(searchName);
             for (int i = 0; i < sb.length(); i++) {
                 if ('%' == sb.charAt(i)) {
                     sb.insert(i, "\\");
@@ -62,22 +79,22 @@ public class SearchService {
 
             String keyword = null;
             //値が何も入っていいないときは%をくっつけない。
-            if (searchDto.getSearchName() != null) {
+            if (searchName != null) {
                 //部分一致検索なのでワイルドカードの%を両端につける。
-                keyword = "%" + searchDto.getSearchName() + "%";
+                keyword = "%" + searchName + "%";
             }
             Integer year = null;
             Integer month = null;
             Integer day = null;
             //これらのif文はInteger.parseIntの中の変数がnullだった場合にエラーになるのを防ぐために書いている。
-            if (searchDto.getYearSearch() != null) {
-                year = Integer.parseInt(searchDto.getYearSearch());
+            if (yearSearch != null) {
+                year = Integer.parseInt(yearSearch);
             }
-            if (searchDto.getMonthSearch() != null) {
-                month = Integer.parseInt(searchDto.getMonthSearch());
+            if (monthSearch != null) {
+                month = Integer.parseInt(monthSearch);
             }
-            if (searchDto.getDaySearch() != null) {
-                day = Integer.parseInt(searchDto.getDaySearch());
+            if (daySearch != null) {
+                day = Integer.parseInt(daySearch);
             }
             //実在しない日付が入力されていないかをチェックする。
             if (
