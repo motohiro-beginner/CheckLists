@@ -50,10 +50,12 @@ public class SearchIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                         """
+                        {
                         "searchName": "",
                         "yearSearch": "",
                         "monthSearch": "",
                         "daySearch": ""
+                        }
                         """
                 ))
                 .andExpect(status().isOk())

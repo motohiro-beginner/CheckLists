@@ -53,7 +53,7 @@ public class SearchService {
         try {
             //searchNameなどの変数が空白だった場合、nullに置き換えている。
             String searchName = searchDto.getSearchName();
-            if(searchName.trim().equals("")){
+            if(searchName.trim().isEmpty()){
                 searchName = null;
             }
             String yearSearch = searchDto.getYearSearch();
@@ -169,17 +169,84 @@ public class SearchService {
         }
     }
     public boolean existsBySearchedCheckLists(String userName,TableSearchDTO searchDTO){
-        StringBuilder sb = new StringBuilder();
-        sb.append(searchDTO.getSearchName());
-        for(int i=0;i<sb.length();i++){
-            if('%' == sb.charAt(i)){
-                sb.insert(i,"\\");
+        try {
+            //searchNameなどの変数が空白だった場合、nullに置き換えている。
+            String searchName = searchDTO.getSearchName();
+            if (searchName.trim().isEmpty()) {
+                searchName = null;
             }
+            String yearSearch = searchDTO.getYearSearch();
+            if (yearSearch.trim().isEmpty()) {
+                yearSearch = null;
+            }
+            String monthSearch = searchDTO.getMonthSearch();
+            if (monthSearch.trim().isEmpty()) {
+                monthSearch = null;
+            }
+            String daySearch = searchDTO.getDaySearch();
+            if (daySearch.trim().isEmpty()) {
+                daySearch = null;
+            }
+            Integer year = null;
+            Integer month = null;
+            Integer day = null;
+            //これらのif文はInteger.parseIntの中の変数がnullだった場合にエラーになるのを防ぐために書いている。
+            if (yearSearch != null) {
+                year = Integer.parseInt(yearSearch);
+            }
+            if (monthSearch != null) {
+                month = Integer.parseInt(monthSearch);
+            }
+            if (daySearch != null) {
+                day = Integer.parseInt(daySearch);
+            }
+            //実在しない日付が入力されていないかをチェックする。
+            if (
+                    year != null &&
+                            month != null &&
+                            day != null
+            ) {
+                LocalDate date = LocalDate.of(year, month, day);
+            }else if(
+                    month != null &&
+                            day != null
+            ){
+                if(
+                        (month == 2 && day > 29) ||
+                                (month == 4 && day > 30) ||
+                                (month == 6 && day > 30) ||
+                                (month == 9 && day > 30) ||
+                                (month == 11 && day > 30)
+                ){
+                    throw new RuntimeException("実在しない日付が入力されています。");
+                }
+            }
+            //過去の日付が入力されていないかをチェックする。
+            LocalDate now = LocalDate.now();
+            if(
+                    year != null &&
+                            month != null &&
+                            day != null
+            ){
+                if(
+                        (now.getYear() > year) ||
+                                ((now.getYear() == year) && (now.getMonthValue() > month)) ||
+                                ((now.getYear() == year) && (now.getMonthValue() == month) && (now.getDayOfMonth() > day))
+                ){
+                    throw new RuntimeException("チェックリストに入力する日付に過去の日付を入力しないでください。");
+                }
+            }
+            StringBuilder sb = new StringBuilder();
+            sb.append(searchDTO.getSearchName());
+            for (int i = 0; i < sb.length(); i++) {
+                if ('%' == sb.charAt(i)) {
+                    sb.insert(i, "\\");
+                }
+            }
+            String keyword = "%" + searchDTO.getSearchName() + "%";
+            return repository.existsBySearchedCheckLists(userName, keyword, year, month, day) > 0;
+        }catch(RuntimeException e){
+            throw new RuntimeException("SearchServiceにて例外発生");
         }
-        String keyword = "%" + searchDTO.getSearchName() + "%";
-        Integer year = Integer.parseInt(searchDTO.getYearSearch());
-        Integer month = Integer.parseInt(searchDTO.getMonthSearch());
-        Integer day = Integer.parseInt(searchDTO.getDaySearch());
-        return repository.existsBySearchedCheckLists(userName,keyword,year,month,day) > 0;
     }
 }
