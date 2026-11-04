@@ -100,10 +100,9 @@ public class SearchIntegrationTest {
                         ],
                         "createdAt": "2026/12/01"
                     }
-                    }
                 ]
                 """.formatted(
-                        someId.get(0),
+                        someId.get(1),
                         someId.get(4),
                         someId.get(5),
                         someId.get(0),
