@@ -207,32 +207,32 @@ public class SearchService {
                             day != null
             ) {
                 LocalDate date = LocalDate.of(year, month, day);
-            }else if(
+            } else if (
                     month != null &&
                             day != null
-            ){
-                if(
+            ) {
+                if (
                         (month == 2 && day > 29) ||
                                 (month == 4 && day > 30) ||
                                 (month == 6 && day > 30) ||
                                 (month == 9 && day > 30) ||
                                 (month == 11 && day > 30)
-                ){
+                ) {
                     throw new RuntimeException("実在しない日付が入力されています。");
                 }
             }
             //過去の日付が入力されていないかをチェックする。
             LocalDate now = LocalDate.now();
-            if(
+            if (
                     year != null &&
                             month != null &&
                             day != null
-            ){
-                if(
+            ) {
+                if (
                         (now.getYear() > year) ||
                                 ((now.getYear() == year) && (now.getMonthValue() > month)) ||
                                 ((now.getYear() == year) && (now.getMonthValue() == month) && (now.getDayOfMonth() > day))
-                ){
+                ) {
                     throw new RuntimeException("チェックリストに入力する日付に過去の日付を入力しないでください。");
                 }
             }
@@ -245,8 +245,10 @@ public class SearchService {
             }
             String keyword = "%" + searchDTO.getSearchName() + "%";
             return repository.existsBySearchedCheckLists(userName, keyword, year, month, day) > 0;
+        }catch(DateTimeException e){
+            throw new RuntimeException("実在しない日付が入力されています。");
         }catch(RuntimeException e){
-            throw new RuntimeException("SearchServiceにて例外発生");
+            throw new RuntimeException(e.getMessage());
         }
     }
 }

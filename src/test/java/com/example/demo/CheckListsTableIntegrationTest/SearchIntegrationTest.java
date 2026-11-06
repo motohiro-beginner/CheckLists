@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -112,6 +113,170 @@ public class SearchIntegrationTest {
                 response,
                 JSONCompareMode.STRICT
         );
+    }
+    @Test
+    void チェックリスト名のみを指定していた場合() throws Exception{
+        List<Integer> someId = setRepository();
+        MvcResult result = mvc.perform(post("/search")
+                        .sessionAttr("userName","abcdefg")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(
+                                """
+                                {
+                                "searchName": "買い物",
+                                "yearSearch": "",
+                                "monthSearch": "",
+                                "daySearch": ""
+                                }
+                                """
+                        ))
+                .andExpect(status().isOk())
+                .andReturn();
+        entityManager.flush();
+        entityManager.clear();
+        String response = result.getResponse().getContentAsString(StandardCharsets.UTF_8);
+        JSONAssert.assertEquals(
+                """
+                [
+                    {
+                        "checkListsId": "%s",
+                        "checkListsName": "買い物",
+                        "items": [
+                            {
+                            "itemId": "%s",
+                            "itemName": "りんご",
+                            "isChecked": true
+                            },
+                            {
+                            "itemId": "%s",
+                            "itemName": "いちご",
+                            "isChecked": false
+                            }
+                        ],
+                        "createdAt": "2026/12/01"
+                    }
+                ]
+                """.formatted(
+                        someId.get(0),
+                        someId.get(2),
+                        someId.get(3)
+                ),
+                response,
+                JSONCompareMode.STRICT
+        );
+    }
+    @Test
+    void 日付のみを指定していた場合() throws Exception{
+        List<Integer> someId = setRepository();
+        MvcResult result = mvc.perform(post("/search")
+                        .sessionAttr("userName","abcdefg")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(
+                                """
+                                {
+                                "searchName": "",
+                                "yearSearch": "2026",
+                                "monthSearch": "12",
+                                "daySearch": "02"
+                                }
+                                """
+                        ))
+                .andExpect(status().isOk())
+                .andReturn();
+        entityManager.flush();
+        entityManager.clear();
+        String response = result.getResponse().getContentAsString(StandardCharsets.UTF_8);
+        JSONAssert.assertEquals(
+                """
+                [
+                    {
+                        "checkListsId": "%s",
+                        "checkListsName": "勉強",
+                        "items": [
+                            {
+                            "itemId": "%s",
+                            "itemName": "国語",
+                            "isChecked": true
+                            },
+                            {
+                            "itemId": "%s",
+                            "itemName": "数学",
+                            "isChecked": false
+                            }
+                        ],
+                        "createdAt": "2026/12/02"
+                    }
+                ]
+                """.formatted(
+                        someId.get(1),
+                        someId.get(4),
+                        someId.get(5)
+                ),
+                response,
+                JSONCompareMode.STRICT
+        );
+    }
+    @Test
+    void セッション情報がなかった場合() throws Exception{
+        List<Integer> someId = setRepository();
+        mvc.perform(post("/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(
+                                """
+                                {
+                                "searchName": "",
+                                "yearSearch": "",
+                                "monthSearch": "",
+                                "daySearch": ""
+                                }
+                                """
+                        ))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("ユーザー名が消失したためログイン画面に戻りました。"));
+        entityManager.flush();
+        entityManager.clear();
+    }
+    @Test
+    void 実在しない日付が入力されていた場合() throws Exception{
+        List<Integer> someId = setRepository();
+        mvc.perform(post("/search")
+                        .sessionAttr("userName","abcdefg")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(
+                                """
+                                {
+                                "searchName": "",
+                                "yearSearch": "2026",
+                                "monthSearch": "11",
+                                "daySearch": "31"
+                                }
+                                """
+                        ))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("実在しない日付が入力されています。"));
+        entityManager.flush();
+        entityManager.clear();
+    }
+    @Test
+    void 過去の日付が入力されていた場合() throws Exception{
+        List<Integer> someId = setRepository();
+        mvc.perform(post("/search")
+                        .sessionAttr("userName","abcdefg")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(
+                                """
+                                {
+                                "searchName": "",
+                                "yearSearch": "2026",
+                                "monthSearch": "01",
+                                "daySearch": "01"
+                                }
+                                """
+                        ))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("チェックリストに入力する日付に過去の日付を入力しないでください。"));
+        entityManager.flush();
+        entityManager.clear();
     }
     //テスト用DBに値を入れるためのメソッド テストそれぞれで毎回書くのが面倒なのでここでメソッドにしている。
     private List<Integer> setRepository(){
