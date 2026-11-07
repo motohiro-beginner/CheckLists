@@ -70,10 +70,9 @@ public class HomeCheckListsService {
                 /*checkLists名が切り替わったら別のチェックリストの行に変わったと判断し、viewCheckListsに
                 * checkListsName,itemNames,isChecked,createdAtViewを格納し、次のチェックリスト用に初期化する。*/
             }
-            items.add(new HomeItemsViewDTO(dto.getItemId().toString(),dto.getItemNames(),dto.getIsChecked()));
-            prev = dto.getCheckListsName();
+                items.add(new HomeItemsViewDTO(dto.getItemId().toString(), dto.getItemNames(), dto.getIsChecked()));
+                prev = dto.getCheckListsName();
         }
-        items.add(new HomeItemsViewDTO(checkLists.get(checkLists.size()-1).getItemId().toString(),checkLists.get(checkLists.size()-1).getItemNames(),checkLists.get(checkLists.size()-1).getIsChecked()));
         viewCheckLists.add(new HomeCheckListsViewDTO(checkListsId,checkListsName,items,createdAtView));
         //最後のチェックリストをviewCheckListsに格納する。
         return viewCheckLists;
