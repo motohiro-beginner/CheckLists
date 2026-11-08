@@ -5,7 +5,6 @@ import jakarta.validation.constraints.Pattern;
 
 public class CheckDTO {
     private boolean isChecked;
-    @Pattern (regexp = "^[1-9][0-9]*$")
     private Integer itemId;
     public void setIsChecked(boolean isChecked){
         this.isChecked = isChecked;
