@@ -18,4 +18,22 @@ public class DeletePastCheckListEntity {
     private LocalDate createdAt;
     @OneToMany(mappedBy = "checkList")
     private List<DeletePastItemEntity> items;
+    public Integer getCheckListId(){
+        return checkListId;
+    }
+    public void setCheckListId(Integer checkListId){
+        this.checkListId = checkListId;
+    }
+    public String getCheckListName(){
+        return checkListName;
+    }
+    public void setCheckListName(String checkListName){
+        this.checkListName = checkListName;
+    }
+    public LocalDate getCreatedAt(){
+        return createdAt;
+    }
+    public void setCreatedAt(LocalDate createdAt){
+        this.createdAt = createdAt;
+    }
 }
