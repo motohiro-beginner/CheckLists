@@ -10,14 +10,11 @@ public class ScreenTransitionController {
         return "home";
     }
     @GetMapping("/loginTransition")
-    public String loginTransition(){
+    public String loginTransition() {
         return "Login";
+    }
     @GetMapping("/newRegistrationTransition")
     public String newRegistrationTransition(){
         return "newRegistration";
-    }
-    @GetMapping("/screenTest")
-    public String screenTest(){
-        return "test";
     }
 }

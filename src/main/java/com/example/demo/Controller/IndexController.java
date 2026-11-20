@@ -14,10 +14,6 @@ public class IndexController {
             return "redirect:/login";
         }
     }
-    @GetMapping("/test")
-    public String test(){
-        return "newRegistration";
-    }//テスト用　後で消す。
     @GetMapping("screenTest")
     public String screenTest(){
         return "test";
