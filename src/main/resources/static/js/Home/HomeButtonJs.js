@@ -18,13 +18,16 @@ async function tableTransition(){
 checkListsTableBtn.addEventListener("click",tableTransition);
 
 async function logOut() {
-    await fetch("/logOut", {
+    const response = await fetch("/logOut", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({})
     });
+    if(response.ok){
+        window.location.href = "/loginTransition";
+    }
 }
 //fetch通信をしてセッション情報を破棄して、ログイン画面に移行
 logOutBtn.addEventListener("click",logOut);

@@ -1,5 +1,6 @@
 package com.example.demo.Controller;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,9 +18,9 @@ public class ScreenTransitionController {
         return "Login";
     }
     @PostMapping("/logOut")
-    public String logOut(HttpSession session){
+    public ResponseEntity<?> logOut(HttpSession session){
         session.invalidate();
-        return "Login";
+        return ResponseEntity.ok().build();
     }
     @GetMapping("/newRegistrationTransition")
     public String newRegistrationTransition() {
