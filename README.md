@@ -83,11 +83,15 @@ JUnit や Mockito などを利用し、Controller,Service,Repositoryのテスト
 ### 画面をシンプルかつ見やすいレイアウトに設計
 HTML, CSS, JavaScriptを使い実際の表示を見ながら、レイアウトを調整しました。開発ツールを使い、各端末での表示を見てレイアウトが崩れないように調整しました。
 
-htmlではjavascript,cssを適用しやすいようにタグ構成を考えました。そしてmaterial-symbols-outlinedを使いました。
+htmlではjavascript,cssを適用しやすいようにタグ構成を考えました。例えば、ホーム画面のタイトルとボタンを横並びにするためにupperというタグを作成して、その中にタイトルとチェックリスト一覧ボタンを定義しました。
 
-cssでは@mediaやgrid-template-columns,clampの使用,ボーダーを工夫してチェックリストの見た目を整えました。
+material-symbols-outlinedを使いました。
 
-javascriptではfetch通信を行い受け取ったデータを元にDOM操作でタグの構造を定義して、チェックリストを表示できるようにしました。
+cssではdisplay: flex,justify-content,align-items,margin,@media,grid-template-columns,clampの使用やボーダーを工夫してチェックリストの見た目を整えました。
+### DOM操作及びfetch通信の使用
+javascriptではfetch通信を行い、受け取ったデータを元にDOM操作でタグの構造を定義して、チェックリストを表示できるようにしました。
+その時、タグのプロパティの適用範囲を意識して、入れ子構造を考えました。
+ユーザーの入力をバックエンド側に送るときはJSON形式でデータを送りました。
 ### Gitを使い画面ごとにブランチを分けて作業
 Gitを利用して機能ごとにブランチを分け、機能ごとに開発を進めています。変更内容をコミットとして記録し、各機能の開発状況や変更履歴を管理しています。
 また、過去の履歴を

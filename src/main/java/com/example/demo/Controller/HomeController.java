@@ -28,6 +28,6 @@ public class HomeController {
                 return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
             }
         }
-        return ResponseEntity.badRequest().body("ユーザー名が消失したため、Login画面に戻りました。");
+        return ResponseEntity.badRequest().body(List.of("ユーザー名が消失したため、Login画面に戻りました。"));
     }
 }

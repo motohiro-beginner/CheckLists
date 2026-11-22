@@ -50,9 +50,9 @@ public class LoginController {
         //ユーザー名及びパスワードがあっているかを判定する
         if(loginResult){
             session.setAttribute("userName",dto.getUserName());
-            return ResponseEntity.ok("");
+            return ResponseEntity.ok().build();
         }else{
-            return ResponseEntity.badRequest().body("ユーザー名またはパスワードが違います。");
+            return ResponseEntity.badRequest().body(List.of("ユーザー名またはパスワードが違います。"));
         }//ユーザー名及びパスワードがあっていた場合ok,違っていた場合badRequestを返す。
     }
 }

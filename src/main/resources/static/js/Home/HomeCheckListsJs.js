@@ -37,7 +37,7 @@ async function HomeCheckLists(){
         /**@type {string[]}*/
         checkLists = await response.json();
         alert(checkLists.join("\n"));
-        window.location.href ="/Login";
+        window.location.href ="/loginTransition";
         //セッション情報がなかった場合,badRequestが送られてくる。
         // もしセッション情報がなかった場合、Login画面に遷移する。
     }else if(response.status === 204){

@@ -53,11 +53,11 @@ async function login() {
     });//userNameとpasswordをPost送信で送ってログインできるか否かを確かめる。
     //下のコードはテストのために使ったコード
     //const LoginResult = await LoginFakeFetch(userName,password);
-    const result = await LoginResult.json();
     if(LoginResult.ok){
         window.location.href = "/homeTransition";
         //window.location.href = "/screenTest";
     }else{
+        const result = await LoginResult.json();
         alert(result.join("\n"));
     }
 }
