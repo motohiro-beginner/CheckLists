@@ -27,7 +27,7 @@ public class ScreenTransitionController {
         return "newRegistration";
     }
     @GetMapping("/tableTransition")
-    public String tableTransition(){
+    public String tableTransition() {
         return "table";
     }
 }

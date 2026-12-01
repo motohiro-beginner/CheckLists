@@ -16,7 +16,6 @@ import {tableFakeFetch, tableFakeFetchNoContent} from "../../test/tableFakeFetch
  * @property {boolean} isChecked
  */
 async function table(){
-    /*テストのため一時的にコメントアウトしている。
     const response = await fetch("/table",{
         method: "POST",
         headers: {
@@ -24,11 +23,11 @@ async function table(){
         },
         body:JSON.stringify({})
     });
-    */
+    //テストのためのコード
    //console.log("1");
-    const response =  await tableFakeFetch();
+    //const response = await tableFakeFetch();
    //console.log("2");
-    if(response.status === 400){
+    if(response.status === 404){
         //セッション情報が何等かの理由でなかった時に400となる。その時にログイン画面に遷移する。
         const caution = await response.json();
         alert(caution.join("\n"));

@@ -13,7 +13,7 @@ if(!(logOutBtn instanceof HTMLButtonElement)){
 }
 //作成したチェックリスト一覧を見れる画面に移動
 async function tableTransition(){
-    await fetch("tableTransition");
+    window.location.href = "/tableTransition";
 }
 checkListsTableBtn.addEventListener("click",tableTransition);
 
