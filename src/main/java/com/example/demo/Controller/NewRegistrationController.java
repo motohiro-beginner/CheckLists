@@ -54,7 +54,7 @@ public class NewRegistrationController {
             } else {
                 service.save(dto);
                 //新しいユーザー名およびパスワードを挿入
-                session.setAttribute("loginUserName", dto.getUserName());
+                session.setAttribute("userName", dto.getUserName());
                 //セッション管理
                 return ResponseEntity.ok("");
             }/*同じuserNameが既に登録されている場合はfalseをjavaScriptに返し
