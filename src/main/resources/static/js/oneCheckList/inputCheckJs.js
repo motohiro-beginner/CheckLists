@@ -2,12 +2,12 @@
 /**
  * @typedef {Object} items
  * @property {string} itemId,
- * @property {string} itemNames,
+ * @property {string} itemName,
  * @property {boolean} isChecked
  */
 /**
  * @typedef {Object} newItems
- * @property {string} itemNames,
+ * @property {string} itemName,
  * @property {boolean} isChecked
  */
 //inputCheckは入力されたチェックリスト名、日付、項目に関するデータに問題がないかをチェックするための関数である。
@@ -65,21 +65,21 @@ export function inputCheck(/**@type {string}*/checkListName,/**@type {string} */
         problem = true;
     }
     for(const item of items){
-        if(item.itemNames.trim() === ""){
+        if(item.itemName.trim() === ""){
         caution.push("入力されていない項目があります。");
         problem = true;
         break;
         }
     }
     for(const item of items) {
-        if (item.itemNames.length > 50) {
+        if (item.itemName.length > 50) {
             caution.push("項目名は50文字以内にしてください。");
             problem = true;
             break;
         }
     }
     for(const item of newItems){
-        if(item.itemNames.trim() === ""){
+        if(item.itemName.trim() === ""){
             caution.push("入力されていない項目があります。");
             problem = true;
             break;

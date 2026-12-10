@@ -13,11 +13,11 @@ async function saveCheckList(){
     const year = element(document,".year",HTMLInputElement).value;
     const month = element(document,".month",HTMLInputElement).value;
     const day = element(document,".day",HTMLInputElement).value;
-    const itemNames = allElement(document,".itemName",HTMLInputElement);
+    const itemName = allElement(document,".itemName",HTMLInputElement);
     let items =
     /**@type {string[]}*/
     ([]);
-    itemNames.forEach(item => {
+    itemName.forEach(item => {
         items.push(/**@type {string}*/item.value);
     });
     const checkResult = inputCheck(checkListName,year,month,day,items);

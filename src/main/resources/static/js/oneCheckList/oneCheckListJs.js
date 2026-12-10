@@ -5,15 +5,15 @@ import { displayCheckList } from "./displayCheckListJs.js";
 import { oneCheckListFakeFetch } from "../../test/oneCheckListFakeFetchJs.js";
 /**
  * @typedef {Object} OneCheckListViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {OneItemsViewDTO[]} items,
  * @property {string} createdAt
  */
 /**
  * @typedef {Object} OneItemsViewDTO
  * @property {string} itemId,
- * @property {string} itemNames,
+ * @property {string} itemName,
  * @property {boolean} isChecked
  */
 async function oneCheckList(){

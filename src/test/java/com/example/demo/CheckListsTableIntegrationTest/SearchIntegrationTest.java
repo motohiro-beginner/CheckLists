@@ -68,8 +68,8 @@ public class SearchIntegrationTest {
                 """
                 [
                     {
-                        "checkListsId": "%s",
-                        "checkListsName": "勉強",
+                        "checkListId": "%s",
+                        "checkListName": "勉強",
                         "items": [
                             {
                             "itemId": "%s",
@@ -85,8 +85,8 @@ public class SearchIntegrationTest {
                         "createdAt": "2026/12/02"
                     },
                     {
-                        "checkListsId": "%s",
-                        "checkListsName": "買い物",
+                        "checkListId": "%s",
+                        "checkListName": "買い物",
                         "items": [
                             {
                             "itemId": "%s",
@@ -139,8 +139,8 @@ public class SearchIntegrationTest {
                 """
                 [
                     {
-                        "checkListsId": "%s",
-                        "checkListsName": "買い物",
+                        "checkListId": "%s",
+                        "checkListName": "買い物",
                         "items": [
                             {
                             "itemId": "%s",
@@ -190,8 +190,8 @@ public class SearchIntegrationTest {
                 """
                 [
                     {
-                        "checkListsId": "%s",
-                        "checkListsName": "勉強",
+                        "checkListId": "%s",
+                        "checkListName": "勉強",
                         "items": [
                             {
                             "itemId": "%s",
@@ -289,13 +289,13 @@ public class SearchIntegrationTest {
         uRepository.save(user);
 
         TableCheckListsEntity checkList = new TableCheckListsEntity();
-        checkList.setCheckListsName("買い物");
+        checkList.setCheckListName("買い物");
         checkList.setCreatedAt(LocalDate.of(2026,12,1));
         checkList.setUserEntity(user);
         TableCheckListsEntity savedCheckList = cRepository.save(checkList);
 
         TableCheckListsEntity checkList2 = new TableCheckListsEntity();
-        checkList2.setCheckListsName("勉強");
+        checkList2.setCheckListName("勉強");
         checkList2.setCreatedAt(LocalDate.of(2026,12,2));
         checkList2.setUserEntity(user);
         TableCheckListsEntity savedCheckList2 = cRepository.save(checkList2);
@@ -324,8 +324,8 @@ public class SearchIntegrationTest {
         item4.setCheckListsEntity(checkList2);
         TableCheckListsItemsEntity savedItem4 = iRepository.save(item4);
 
-        someId.add(savedCheckList.getCheckListsId());
-        someId.add(savedCheckList2.getCheckListsId());
+        someId.add(savedCheckList.getCheckListId());
+        someId.add(savedCheckList2.getCheckListId());
         someId.add(savedItem.getItemId());
         someId.add(savedItem2.getItemId());
         someId.add(savedItem3.getItemId());

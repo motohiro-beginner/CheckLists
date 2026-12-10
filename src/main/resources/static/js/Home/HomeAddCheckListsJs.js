@@ -2,15 +2,15 @@
 import { checkItem } from "./HomeIsCheckedJs.js";
 /**
  * @typedef {Object} HomeCheckListsViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {HomeItemsViewDTO[]} items,
  * @property {string} createdAt
  */
 /**
  * @typedef {Object} HomeItemsViewDTO
  * @property {string} itemId,
- * @property {string} itemNames,
+ * @property {string} itemName,
  * @property {boolean} isChecked
  */
 const container = 
@@ -43,7 +43,7 @@ export function addCheckLists(/**@type {HomeCheckListsViewDTO[]} */checkLists) {
         const card = document.createElement("div");
         //クラスを付与
         card.classList.add("card");
-        card.dataset.checkListsId = checkList.checkListsId;
+        card.dataset.checkListId = checkList.checkListId;
         //containerの中に追加
         container.appendChild(card);
         //checkListNameを生成してcardの中に追加
@@ -53,7 +53,7 @@ export function addCheckLists(/**@type {HomeCheckListsViewDTO[]} */checkLists) {
         //cardUpperにはチェックリスト名とチェックリストの日付が入る。
         const checkListName = document.createElement("div");
         checkListName.classList.add("checkListName");
-        checkListName.textContent = checkList.checkListsName;
+        checkListName.textContent = checkList.checkListName;
         cardUpper.appendChild(checkListName);
         const createdAt = document.createElement("div");
         createdAt.classList.add("createdAt");
@@ -75,7 +75,7 @@ function addItems(/**@type {HomeItemsViewDTO[]}*/items,/**@type {HTMLDivElement}
                 const item = document.createElement("div");
                 cardRow.dataset.itemId = item.itemId;
                 item.classList.add("item");
-                item.textContent = items.itemNames;
+                item.textContent = items.itemName;
                 //itemFontSizeにはitemの項目の文字の大きさを調整する関数である。
                 cardRow.appendChild(item);
                 const isChecked = document.createElement("input");

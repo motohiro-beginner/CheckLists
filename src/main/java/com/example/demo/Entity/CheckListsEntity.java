@@ -16,19 +16,19 @@ import java.util.List;
 * */
 @Entity
 @Table(name = "check_lists")
-public class HomeCheckListsEntity {
+public class CheckListsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer checkListsId;
+    private Integer checkListId;
     @Column(name = "check_lists_name",nullable = false,unique = true)
-    private String checkListsName;
+    private String checkListName;
     @Column(name = "created_at",nullable = false)
     private LocalDate createdAt;
-    public Integer getCheckListsId(){
-        return checkListsId;
+    public Integer getCheckListId(){
+        return checkListId;
     }
-    public void setCheckListsId(Integer checkListsId){
-        this.checkListsId = checkListsId;
+    public void setCheckListId(Integer checkListId){
+        this.checkListId = checkListId;
     }
     public HomeUserEntity getUserId(){
         return user;
@@ -36,11 +36,11 @@ public class HomeCheckListsEntity {
     public void setUserId(HomeUserEntity userId){
         this.user = userId;
     }
-    public String getCheckListsName(){
-        return checkListsName;
+    public String getCheckListName(){
+        return checkListName;
     }
-    public void setCheckListsName(String checkListsName){
-        this.checkListsName = checkListsName;
+    public void setCheckListName(String checkListName){
+        this.checkListName = checkListName;
     }
     public LocalDate getCreatedAt(){
         return createdAt;
@@ -52,5 +52,5 @@ public class HomeCheckListsEntity {
     @JoinColumn(name = "user_id")
     private HomeUserEntity user;
     @OneToMany(mappedBy = "checkList")
-    private List<HomeCheckListsItemsEntity> items;
+    private List<ItemsEntity> items;
 }

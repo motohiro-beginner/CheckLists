@@ -1,12 +1,12 @@
 package com.example.demo.DTO;
 
 public class DeleteCheckListDTO {
-    private String checkListsId;
+    private String checkListId;
     public DeleteCheckListDTO(){}
-    public String getCheckListsId(){
-        return checkListsId;
+    public String getCheckListId(){
+        return checkListId;
     }
-    public void setCheckListsId(String checkListsId){
-        this.checkListsId = checkListsId;
+    public void setCheckListId(String checkListId){
+        this.checkListId = checkListId;
     }
 }

@@ -11,9 +11,9 @@ public class OneCheckListCheckListsEntity {
     //check_lists表に格納されているデータを活用するためのEntityである。
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer checkListsId;
+    private Integer checkListId;
     @Column(name = "check_lists_name",nullable = false,unique = false)
-    private String checkListsName;
+    private String checkListName;
     @Column(name = "created_at",nullable = false)
     private LocalDate createdAt;
     @OneToMany(mappedBy = "checkList")
@@ -21,17 +21,17 @@ public class OneCheckListCheckListsEntity {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private OneCheckListUserEntity user;
-    public Integer getCheckListsId(){
-        return checkListsId;
+    public Integer getCheckListId(){
+        return checkListId;
     }
-    public void setCheckListsId(Integer checkListsId){
-        this.checkListsId = checkListsId;
+    public void setCheckListId(Integer checkListId){
+        this.checkListId = checkListId;
     }
-    public String getCheckListsName(){
-        return checkListsName;
+    public String getCheckListName(){
+        return checkListName;
     }
-    public void setCheckListsName(String checkListsName){
-        this.checkListsName = checkListsName;
+    public void setCheckListName(String checkListName){
+        this.checkListName = checkListName;
     }
     public LocalDate getCreatedAt(){
         return createdAt;

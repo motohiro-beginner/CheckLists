@@ -47,7 +47,7 @@ public class OneCheckListRepositoryTest {
         assertEquals(List.of(),result);
     }
     @Test
-    void deleteByCheckListsIdのテスト(){
+    void deleteBycheckListIdのテスト(){
         OneCheckListCheckListsEntity checkList = createCheckListsEntity("買い物",LocalDate.of(2026,1,1));
         repository.save(checkList);
         iRepository.save(createItemsEntity(checkList,"りんご",true));
@@ -56,12 +56,12 @@ public class OneCheckListRepositoryTest {
         repository.save(checkList2);
         iRepository.save(createItemsEntity(checkList2,"国語",true));
         iRepository.save(createItemsEntity(checkList2,"数学",false));
-        Integer result = repository.deleteByCheckListsId(checkList2.getCheckListsId());
+        Integer result = repository.deleteBycheckListId(checkList2.getCheckListId());
         assertEquals(1,result);
     }
-    private OneCheckListCheckListsEntity createCheckListsEntity(String checkListsName, LocalDate createdAt){
+    private OneCheckListCheckListsEntity createCheckListsEntity(String checkListName, LocalDate createdAt){
         OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
-        checkList.setCheckListsName(checkListsName);
+        checkList.setCheckListName(checkListName);
         checkList.setCreatedAt(createdAt);
         return checkList;
     }

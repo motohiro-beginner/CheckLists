@@ -34,7 +34,7 @@ public class OneCheckListItemsRepositoryTest {
         saveItemsEntity(items4,"国語",false,checkList2);
         beforeCheck(items);
         beforeCheck(items2);
-        Integer result = iRepository.deleteItems(checkList.getCheckListsId());
+        Integer result = iRepository.deleteItems(checkList.getCheckListId());
         assertEquals(2,result);
         afterNoneCheck(items);
         afterNoneCheck(items2);
@@ -42,7 +42,7 @@ public class OneCheckListItemsRepositoryTest {
         afterExistCheck(items4);
     }
     @Test
-    void findItemIdByCheckListsIdのテスト(){
+    void findItemIdBycheckListIdのテスト(){
         OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
         saveCheckListsEntity(checkList,"買い物",LocalDate.of(2026,1,1));
         OneCheckListItemsEntity items = new OneCheckListItemsEntity();
@@ -55,7 +55,7 @@ public class OneCheckListItemsRepositoryTest {
         saveItemsEntity(items3,"数学",true,checkList2);
         OneCheckListItemsEntity items4 = new OneCheckListItemsEntity();
         saveItemsEntity(items4,"国語",false,checkList2);
-        List<Integer> result = iRepository.findItemIdByCheckListsId(checkList.getCheckListsId());
+        List<Integer> result = iRepository.findItemIdBycheckListId(checkList.getCheckListId());
         findCheck(result,List.of(items.getItemId(),items2.getItemId()));
     }
     @Test
@@ -84,7 +84,7 @@ public class OneCheckListItemsRepositoryTest {
         afterExistCheck(items4);
     }
     @Test
-    void existsByItemIdAndCheckListsIdのテスト(){
+    void existsByItemIdAndcheckListIdのテスト(){
         OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
         saveCheckListsEntity(checkList,"買い物",LocalDate.of(2026,1,1));
         OneCheckListItemsEntity items = new OneCheckListItemsEntity();
@@ -101,11 +101,11 @@ public class OneCheckListItemsRepositoryTest {
         beforeCheck(items2);
         beforeCheck(items3);
         beforeCheck(items4);
-        Integer  result = iRepository.existsByItemIdAndCheckListsId(items.getItemId(),checkList.getCheckListsId());
+        Integer  result = iRepository.existsByItemIdAndcheckListId(items.getItemId(),checkList.getCheckListId());
         assertEquals(1,result);
     }
-    private void saveCheckListsEntity(OneCheckListCheckListsEntity checkList,String checkListsName,LocalDate createdAt){
-        checkList.setCheckListsName(checkListsName);
+    private void saveCheckListsEntity(OneCheckListCheckListsEntity checkList,String checkListName,LocalDate createdAt){
+        checkList.setCheckListName(checkListName);
         checkList.setCreatedAt(createdAt);
         repository.save(checkList);
     }

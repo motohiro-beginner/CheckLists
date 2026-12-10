@@ -16,15 +16,15 @@ public class OneCheckListController {
         this.service = service;
     }
     //showOneCheckListはurlでチェックリストidを受け取り、そのチェックリストを返すメソッドである。
-    @PostMapping("/showOneCheckList/{checkListsId}")
+    @PostMapping("/showOneCheckList/{checkListId}")
     public ResponseEntity<?> showOneCheckList(
-            @PathVariable Integer checkListsId,
+            @PathVariable Integer checkListId,
             HttpSession session
     ){
         try {
             //セッション情報が消失していた場合、badRequestを送り、ログイン画面に戻る。
             if (session != null && session.getAttribute("userName") != null) {
-                OneCheckListViewDTO view = service.findOneCheckList(checkListsId, (String) session.getAttribute("userName"));
+                OneCheckListViewDTO view = service.findOneCheckList(checkListId, (String) session.getAttribute("userName"));
                 return ResponseEntity.ok(view);
             } else {
                 return ResponseEntity.badRequest().body("ユーザー名が消失したため、ログイン画面に戻りました。");

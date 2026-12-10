@@ -91,7 +91,7 @@
         justify-content: center;
         border-bottom: 2px solid #d3d3d3;
     }
-    .itemNames {
+    .itemName {
         /*font-sizeはjavascriptにて決定される。4px以上16px以下*/
         background-color: #f5f5f5;
         overflow-wrap: anywhere;
@@ -206,7 +206,7 @@
         justify-content: center;
         border-bottom: 2px solid #d3d3d3;
     }
-    .itemNames {
+    .itemName {
         /*font-sizeはjavascriptにて決定される。4px以上16px以下*/
         background-color: #f5f5f5;
         overflow-wrap: anywhere;
@@ -328,7 +328,7 @@
         justify-content: center;
         border-bottom: 2px solid #d3d3d3;
     }
-    .itemNames {
+    .itemName {
         /*font-sizeはjavascriptにて決定される。4px以上16px以下*/
         background-color: #f5f5f5;
         overflow-wrap: anywhere;
@@ -359,7 +359,7 @@
  * <div class="cardContainer">
  * <div class="card">
  *   <div class="cardUpper">
- *     <input class="checkListName" value="チェックリスト名"></input>//チェックリスト名の初期値はcheckListの中のcheckListsNameによって決まる。
+ *     <input class="checkListName" value="チェックリスト名"></input>//チェックリスト名の初期値はcheckListの中のcheckListNameによって決まる。
  *     <div class="createdAt">
  *        <input class="year"></input>
  *        <span class="dataLabel">年</span>
@@ -371,7 +371,7 @@
  *   </div>
  *   <div class="cardLower">
  *     <div class="cardRow">
- *       <input type="text" class="itemNames" value="項目名"></input>//項目名の初期値はcheckListの中のitemNamesによって決まる。
+ *       <input type="text" class="itemName" value="項目名"></input>//項目名の初期値はcheckListの中のitemNameによって決まる。
  *       <input type="checkbox" class="itemCheckBox"></input> //チェックが入っているか否かはcheckListの中のisCheckedによって決まる。
  *     </div>
  *                     ・

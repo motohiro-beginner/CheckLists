@@ -47,8 +47,8 @@ public class TableServiceTest {
         /*テストデータ3
         List<TableViewDTO> viewDto = service.findTableAllCheckLists("abcdefg");
         //リストにチェックリストの情報がしっかり格納されているかをテストしている。
-        assertEquals(1,viewDto.get(0).getCheckListsId());
-        assertEquals("買い物",viewDto.get(0).getCheckListsName());
+        assertEquals(1,viewDto.get(0).getCheckListId());
+        assertEquals("買い物",viewDto.get(0).getCheckListName());
 
         assertEquals(1,viewDto.get(0).getItems().get(0).getItemId());
         assertEquals("リンゴ",viewDto.get(0).getItems().get(0).getItemName());
@@ -61,8 +61,8 @@ public class TableServiceTest {
 
         assertEquals("2026/01/01",viewDto.get(0).getCreatedAt());
 
-        assertEquals(2,viewDto.get(1).getCheckListsId());
-        assertEquals("勉強",viewDto.get(1).getCheckListsName());
+        assertEquals(2,viewDto.get(1).getCheckListId());
+        assertEquals("勉強",viewDto.get(1).getCheckListName());
 
         assertEquals(4,viewDto.get(1).getItems().get(0).getItemId());
         assertEquals("数学",viewDto.get(1).getItems().get(0).getItemName());

@@ -3,31 +3,31 @@ package com.example.demo.DTO;
 import java.time.LocalDate;
 
 public class TableDTO {
-    private final Integer checkListsId;
-    private final String checkListsName;
+    private final Integer checkListId;
+    private final String checkListName;
     private final Integer itemId;
-    private final String itemNames;
+    private final String itemName;
     private final boolean isChecked;
     private final LocalDate createdAt;
-    public TableDTO(Integer checkListsId,String checkListsName,Integer itemId,String itemNames,boolean isChecked,LocalDate createdAt){
-        this.checkListsId = checkListsId;
-        this.checkListsName = checkListsName;
+    public TableDTO(Integer checkListId,String checkListName,Integer itemId,String itemName,boolean isChecked,LocalDate createdAt){
+        this.checkListId = checkListId;
+        this.checkListName = checkListName;
         this.itemId = itemId;
-        this.itemNames = itemNames;
+        this.itemName = itemName;
         this.isChecked = isChecked;
         this.createdAt = createdAt;
     }
-    public Integer getCheckListsId(){
-        return checkListsId;
+    public Integer getCheckListId(){
+        return checkListId;
     }
-    public String getCheckListsName(){
-        return checkListsName;
+    public String getCheckListName(){
+        return checkListName;
     }
     public Integer getItemId(){
         return itemId;
     }
-    public String getItemNames(){
-        return itemNames;
+    public String getItemName(){
+        return itemName;
     }
     public boolean getIsChecked(){
         return isChecked;

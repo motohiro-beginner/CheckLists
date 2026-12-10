@@ -60,9 +60,9 @@ public class SaveCheckListServiceTest {
                 ArgumentCaptor.forClass(Integer.class);
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
-        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
+        when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
-        when(iRepository.findItemIdByCheckListsId(1))
+        when(iRepository.findItemIdBycheckListId(1))
                 .thenReturn(List.of(1,2,3,4));
         service.updateColumns("abcdefg",dto);
         verify(repository).save(captor.capture());
@@ -126,14 +126,14 @@ public class SaveCheckListServiceTest {
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
-        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
+        when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
         doThrow(new DataAccessException("DBエラー"){})
                 .when(repository)
                 .save(
                         argThat(entity ->
-                                entity.getCheckListsId() == 1 &&
-                                entity.getCheckListsName().equals("買い物") &&
+                                entity.getCheckListId() == 1 &&
+                                entity.getCheckListName().equals("買い物") &&
                                 entity.getCreatedAt().equals(LocalDate.of(2026,11,1)))
                 );
         RuntimeException exception = assertThrows(
@@ -228,7 +228,7 @@ public class SaveCheckListServiceTest {
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
-        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
+        when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
@@ -270,7 +270,7 @@ public class SaveCheckListServiceTest {
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
-        when(iRepository.existsByItemIdAndCheckListsId(any(),any()))
+        when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
@@ -352,7 +352,7 @@ public class SaveCheckListServiceTest {
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
-        when(iRepository.existsByItemIdAndCheckListsId(1,1))
+        when(iRepository.existsByItemIdAndcheckListId(1,1))
                 .thenReturn(0);
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
@@ -360,8 +360,8 @@ public class SaveCheckListServiceTest {
         );
         errorCheck(exception,"参照する項目にアクセスする権限がありません。項目IDを改ざんしましたね?");
     }
-    private void createDTO(SaveCheckListDTO dto, String checkListsId, String checkListName, List<SaveItemsDTO> items,List<NewItemsDTO> newItems,String year,String month,String day){
-        dto.setCheckListsId(checkListsId);
+    private void createDTO(SaveCheckListDTO dto, String checkListId, String checkListName, List<SaveItemsDTO> items,List<NewItemsDTO> newItems,String year,String month,String day){
+        dto.setCheckListId(checkListId);
         dto.setCheckListName(checkListName);
         dto.setItems(items);
         dto.setNewItems(newItems);
@@ -369,22 +369,22 @@ public class SaveCheckListServiceTest {
         dto.setMonth(month);
         dto.setDay(day);
     }
-    private void createItemsDTO(List<SaveItemsDTO> dto,String itemId,String itemNames,boolean isChecked){
+    private void createItemsDTO(List<SaveItemsDTO> dto,String itemId,String itemName,boolean isChecked){
         SaveItemsDTO items = new SaveItemsDTO();
         items.setItemId(itemId);
-        items.setItemNames(itemNames);
+        items.setItemName(itemName);
         items.setIsChecked(isChecked);
         dto.add(items);
     }
-    private void createNewItemsDTO(List<NewItemsDTO> dto, String itemNames, boolean isChecked){
+    private void createNewItemsDTO(List<NewItemsDTO> dto, String itemName, boolean isChecked){
         NewItemsDTO items = new NewItemsDTO();
-        items.setItemName(itemNames);
+        items.setItemName(itemName);
         items.setIsChecked(isChecked);
         dto.add(items);
     }
     private void entityCheck(OneCheckListCheckListsEntity value, Integer checkListId, String checkListName,LocalDate createdAt){
-        assertEquals(checkListId,value.getCheckListsId());
-        assertEquals(checkListName,value.getCheckListsName());
+        assertEquals(checkListId,value.getCheckListId());
+        assertEquals(checkListName,value.getCheckListName());
         assertEquals(createdAt,value.getCreatedAt());
     }
     private void entityCheck2(OneCheckListItemsEntity value,Integer itemId,String itemName,boolean isChecked){

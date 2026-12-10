@@ -1,15 +1,15 @@
 //@ts-check
 /**
  * @typedef {Object} OneCheckListViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {OneItemsViewDTO[]} items,
  * @property {string} createdAt
  */
 /**
  * @typedef {Object} OneItemsViewDTO
  * @property {string} itemId,
- * @property {string} itemNames,
+ * @property {string} itemName,
  * @property {boolean} isChecked
  */
 export async function oneCheckListFakeFetch(){
@@ -17,17 +17,17 @@ export async function oneCheckListFakeFetch(){
         ok: true,
         status: 200,
         json: async () => ({
-            checkListsId: "1",
-            checkListsName: "買い物",
+            checkListId: "1",
+            checkListName: "買い物",
             items: [
                 {
                     itemId: "1",
-                    itemNames: "りんご",
+                    itemName: "りんご",
                     isChecked: true
                 },
                 {
                     itemId: "2",
-                    itemNames: "みかん",
+                    itemName: "みかん",
                     isChecked: false
                 }
             ],

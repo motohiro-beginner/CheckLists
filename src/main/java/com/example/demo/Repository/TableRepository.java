@@ -13,12 +13,12 @@ import java.util.List;
 public interface TableRepository extends JpaRepository<TableUserEntity,Integer> {
     /*該当するユーザーの全てのチェックリストをdbから取得するメソッドである。*/
     @Query("""
-            SELECT new com.example.demo.DTO.TableDTO(c.checkListsId,c.checkListsName,i.itemId,i.itemName,i.isChecked,c.createdAt)
+            SELECT new com.example.demo.DTO.TableDTO(c.checkListId,c.checkListName,i.itemId,i.itemName,i.isChecked,c.createdAt)
             FROM TableUserEntity u
             JOIN u.checkLists c
             JOIN c.items i
             WHERE u.userName = :userName
-            ORDER BY c.createdAt DESC,c.checkListsId
+            ORDER BY c.createdAt DESC,c.checkListId
             """)
     List<TableDTO> findTableAllCheckLists(@Param("userName") String userName);
     /*該当するユーザーのチェックリストが何個あるかを返すメソッドである。*/
@@ -27,21 +27,21 @@ public interface TableRepository extends JpaRepository<TableUserEntity,Integer> 
             FROM  TableUserEntity u
             JOIN u.checkLists c
             WHERE u.userName = :userName
-            ORDER BY c.createdAt DESC,c.checkListsId
+            ORDER BY c.createdAt DESC,c.checkListId
             """)
     Integer existsByUserCheckLists(@Param("userName") String userName);
     /*該当するユーザーの、検索されたチェックリスト名,年,月,日に一致するチェックリストを検索するメソッドである。*/
     @Query("""
-    SELECT new com.example.demo.DTO.TableDTO(c.checkListsId,c.checkListsName,i.itemId,i.itemName,i.isChecked,c.createdAt)
+    SELECT new com.example.demo.DTO.TableDTO(c.checkListId,c.checkListName,i.itemId,i.itemName,i.isChecked,c.createdAt)
     FROM TableUserEntity u
     JOIN u.checkLists c
     JOIN c.items i
     WHERE u.userName = :userName
-    AND (:keyword IS NULL OR c.checkListsName LIKE :keyword)
+    AND (:keyword IS NULL OR c.checkListName LIKE :keyword)
     AND (:year IS NULL OR FUNCTION('YEAR',c.createdAt) = :year)
     AND (:month IS NULL OR FUNCTION('MONTH',c.createdAt) = :month)
     AND (:day IS NULL OR FUNCTION('DAY',c.createdAt) = :day)
-    ORDER BY c.createdAt DESC,c.checkListsId
+    ORDER BY c.createdAt DESC,c.checkListId
     """)
     //Serviceクラスから、ワイルドカードつきの文字列が送られてくる。
     List<TableDTO> findSearchedCheckLists(@Param("userName") String userName,
@@ -54,11 +54,11 @@ public interface TableRepository extends JpaRepository<TableUserEntity,Integer> 
     FROM TableUserEntity u
     JOIN u.checkLists c
     WHERE u.userName = :userName
-    AND (:keyword IS NULL OR c.checkListsName LIKE :keyword)
+    AND (:keyword IS NULL OR c.checkListName LIKE :keyword)
     AND (:year IS NULL OR FUNCTION('YEAR',c.createdAt) = :year)
     AND (:month IS NULL OR FUNCTION('MONTH',c.createdAt) = :month)
     AND (:day IS NULL OR FUNCTION('DAY',c.createdAt) = :day)
-    ORDER BY c.createdAt DESC,c.checkListsId
+    ORDER BY c.createdAt DESC,c.checkListId
     """)
     //Serviceクラスから、ワイルドカードつきの文字列が送られてくる。
     Integer existsBySearchedCheckLists(@Param("userName") String userName,

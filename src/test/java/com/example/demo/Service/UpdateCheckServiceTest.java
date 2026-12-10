@@ -1,8 +1,7 @@
 package com.example.demo.Service;
 
 import com.example.demo.DTO.CheckDTO;
-import com.example.demo.Entity.HomeCheckListsEntity;
-import com.example.demo.Entity.HomeCheckListsItemsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Repository.HomeItemsRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,21 +23,21 @@ public class UpdateCheckServiceTest {
     UpdateCheckService service;
     @Test
     void 通常(){
-        HomeCheckListsItemsEntity item = new HomeCheckListsItemsEntity();
+        ItemsEntity item = new ItemsEntity();
         item.setItemId(1);
         item.setIsChecked(true);
         when(repository.existsByUserNameAndItemId("abcdefg",1))
                 .thenReturn(1);
         when(repository.findById(1))
                 .thenReturn(Optional.of(item));
-        ArgumentCaptor<HomeCheckListsItemsEntity> captor =
-                ArgumentCaptor.forClass(HomeCheckListsItemsEntity.class);
+        ArgumentCaptor<ItemsEntity> captor =
+                ArgumentCaptor.forClass(ItemsEntity.class);
         CheckDTO dto = new CheckDTO();
         dto.setIsChecked(true);
         dto.setItemId(1);
         service.saveIsChecked("abcdefg",dto);
         verify(repository).save(captor.capture());
-        HomeCheckListsItemsEntity savedEntity = captor.getValue();
+        ItemsEntity savedEntity = captor.getValue();
         assertTrue(savedEntity.getIsChecked());
         assertEquals(1,savedEntity.getItemId());
     }
@@ -54,35 +53,35 @@ public class UpdateCheckServiceTest {
     }
     @Test
     void チェックがついているところにチェックがついていない状態に更新された場合(){
-        HomeCheckListsItemsEntity item = new HomeCheckListsItemsEntity();
+        ItemsEntity item = new ItemsEntity();
         item.setItemId(1);
         item.setIsChecked(true);
         when(repository.existsByUserNameAndItemId("abcdefg",1))
                 .thenReturn(1);
         when(repository.findById(1))
                 .thenReturn(Optional.of(item));
-        ArgumentCaptor<HomeCheckListsItemsEntity> captor =
-                ArgumentCaptor.forClass(HomeCheckListsItemsEntity.class);
+        ArgumentCaptor<ItemsEntity> captor =
+                ArgumentCaptor.forClass(ItemsEntity.class);
         CheckDTO dto = new CheckDTO();
         dto.setIsChecked(false);
         dto.setItemId(1);
         service.saveIsChecked("abcdefg",dto);
         verify(repository).save(captor.capture());
-        HomeCheckListsItemsEntity savedEntity = captor.getValue();
+        ItemsEntity savedEntity = captor.getValue();
         assertFalse(savedEntity.getIsChecked());
         assertEquals(1,savedEntity.getItemId());
     }
     @Test
     void itemIdの改ざんがあった場合(){
-        HomeCheckListsItemsEntity item = new HomeCheckListsItemsEntity();
+        ItemsEntity item = new ItemsEntity();
         item.setItemId(1);
         item.setIsChecked(true);
         when(repository.existsByUserNameAndItemId("abcdefg",1))
                 .thenReturn(0);
         when(repository.findById(1))
                 .thenReturn(Optional.of(item));
-        ArgumentCaptor<HomeCheckListsItemsEntity> captor =
-                ArgumentCaptor.forClass(HomeCheckListsItemsEntity.class);
+        ArgumentCaptor<ItemsEntity> captor =
+                ArgumentCaptor.forClass(ItemsEntity.class);
         CheckDTO dto = new CheckDTO();
         dto.setIsChecked(false);
         dto.setItemId(1);

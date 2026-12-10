@@ -11,8 +11,8 @@ public interface OneCheckListUserRepository extends JpaRepository<OneCheckListUs
     SELECT COUNT(*)
     FROM OneCheckListUserEntity u
     JOIN u.checkList c
-    WHERE c.checkListsId = :checkListsId
+    WHERE c.checkListId = :checkListId
     AND u.userName = :userName
 """)
-    Integer existsByCheckListIdAndUserName(@Param("checkListsId") Integer checkListsId,@Param("userName") String userName);
+    Integer existsByCheckListIdAndUserName(@Param("checkListId") Integer checkListId,@Param("userName") String userName);
 }

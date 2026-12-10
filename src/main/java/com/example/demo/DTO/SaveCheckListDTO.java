@@ -15,7 +15,7 @@ import java.util.List;
 public class SaveCheckListDTO {
     @NotBlank
     @Pattern(regexp = "^[1-9][0-9]*$")
-    private String checkListsId;
+    private String checkListId;
     @NotBlank
     @Size(max = 50)
     private String checkListName;
@@ -34,11 +34,11 @@ public class SaveCheckListDTO {
     private String day;
     public SaveCheckListDTO(){
     }
-    public String getCheckListsId(){
-        return checkListsId;
+    public String getCheckListId(){
+        return checkListId;
     }
-    public void setCheckListsId(String checkListsId){
-        this.checkListsId = checkListsId;
+    public void setCheckListId(String checkListId){
+        this.checkListId = checkListId;
     }
     public String getCheckListName(){
         return checkListName;

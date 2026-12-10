@@ -23,23 +23,23 @@ public class OneCheckListService {
     * 渡すチェックリストは１つである。
     * 例
     * List<OneCheckListDTO>
-    * checkListsName "買い物" itemName "リンゴ" isChecked true createdAt 2026/1/1
-    * checkListsName "買い物" itemName "みかん" isChecked true createdAt 2026/1/1
-    * checkListsName "買い物" itemName "イチゴ" isChecked false createdAt 2026/1/1
+    * checkListName "買い物" itemName "リンゴ" isChecked true createdAt 2026/1/1
+    * checkListName "買い物" itemName "みかん" isChecked true createdAt 2026/1/1
+    * checkListName "買い物" itemName "イチゴ" isChecked false createdAt 2026/1/1
     *                                ↓
     * OneCheckListViewDTO
-    * checkListsName "買い物" items itemName "リンゴ" createdAt "2026/1/1"
+    * checkListName "買い物" items itemName "リンゴ" createdAt "2026/1/1"
     *                              isChecked true
     *                              itemName "みかん"
     *                              isChecked true
     *                              itemName "イチゴ"
     *                              isChecked false
     * */
-    public OneCheckListViewDTO findOneCheckList(Integer checkListsId,String userName){
-        if(uRepository.existsByCheckListIdAndUserName(checkListsId,userName) <= 0){
+    public OneCheckListViewDTO findOneCheckList(Integer checkListId,String userName){
+        if(uRepository.existsByCheckListIdAndUserName(checkListId,userName) <= 0){
             throw new RuntimeException("参照するチェックリストにアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
         }
-        List<OneCheckListDTO> dto = cRepository.findOneCheckList(checkListsId);
+        List<OneCheckListDTO> dto = cRepository.findOneCheckList(checkListId);
         //dto.get(0)はよく使うので、変数に代入している。
         OneCheckListDTO one = dto.get(0);
         List<OneItemsViewDTO> items = new ArrayList<>();

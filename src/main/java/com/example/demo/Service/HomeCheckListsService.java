@@ -19,14 +19,14 @@ public class HomeCheckListsService {
         this.repository = repository;
     }
     /*HomeCheckListsDTOの中にある変数は
-    private final String checkListsName;
-    private final String itemNames;
+    private final String checkListName;
+    private final String itemName;
     private final boolean isChecked;
     private final LocalDateTime createdAt;
     である。
     HomeCheckListsViewDTOの中にある変数は
-    private final String checkListsName;
-    private final List<String> itemNames;
+    private final String checkListName;
+    private final List<String> itemName;
     private final List<Boolean> isChecked;
     private final String createdAt;
     である。*/
@@ -48,32 +48,32 @@ public class HomeCheckListsService {
         List<HomeCheckListsDTO> checkLists = repository.findAllCheckLists(userName,nowDate);
         List<HomeCheckListsViewDTO> viewCheckLists = new ArrayList<>();
         List<HomeItemsViewDTO> items = new ArrayList<>();
-        String checkListsName = "";
+        String checkListName = "";
         String createdAtView = "";
-        //checkListsId及びitemIdはJavaScriptにFetch通信で値を送る都合上、String型に変換する。
-        String checkListsId = null;
-        //checkListsName,items,createdAtViewはHomeCheckListsViewDTOに該当する値を格納するために用意する変数である。
+        //checkListId及びitemIdはJavaScriptにFetch通信で値を送る都合上、String型に変換する。
+        String checkListId = null;
+        //checkListName,items,createdAtViewはHomeCheckListsViewDTOに該当する値を格納するために用意する変数である。
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
         String prev = null;
         for(HomeCheckListsDTO dto:checkLists){
             if(prev == null){
                 //もし最初の行の部分ならこの部分を実行する。
-                checkListsName = dto.getCheckListsName();
-                checkListsId = dto.getCheckListsId().toString();
+                checkListName = dto.getCheckListName();
+                checkListId = dto.getCheckListId().toString();
                 createdAtView = dto.getCreatedAt().format(formatter);
-            }else if(!(dto.getCheckListsName().equals(prev))){
-                viewCheckLists.add(new HomeCheckListsViewDTO(checkListsId,checkListsName,items,createdAtView));
+            }else if(!(dto.getCheckListName().equals(prev))){
+                viewCheckLists.add(new HomeCheckListsViewDTO(checkListId,checkListName,items,createdAtView));
                 items = new ArrayList<>();
-                checkListsId = dto.getCheckListsId().toString();
-                checkListsName = dto.getCheckListsName();
+                checkListId = dto.getCheckListId().toString();
+                checkListName = dto.getCheckListName();
                 createdAtView = dto.getCreatedAt().format(formatter);
                 /*checkLists名が切り替わったら別のチェックリストの行に変わったと判断し、viewCheckListsに
-                * checkListsName,itemNames,isChecked,createdAtViewを格納し、次のチェックリスト用に初期化する。*/
+                * checkListName,itemName,isChecked,createdAtViewを格納し、次のチェックリスト用に初期化する。*/
             }
-                items.add(new HomeItemsViewDTO(dto.getItemId().toString(), dto.getItemNames(), dto.getIsChecked()));
-                prev = dto.getCheckListsName();
+                items.add(new HomeItemsViewDTO(dto.getItemId().toString(), dto.getItemName(), dto.getIsChecked()));
+                prev = dto.getCheckListName();
         }
-        viewCheckLists.add(new HomeCheckListsViewDTO(checkListsId,checkListsName,items,createdAtView));
+        viewCheckLists.add(new HomeCheckListsViewDTO(checkListId,checkListName,items,createdAtView));
         //最後のチェックリストをviewCheckListsに格納する。
         return viewCheckLists;
     }

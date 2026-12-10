@@ -49,7 +49,7 @@ public class OneCheckListIntegrationTest {
     @Test
     void チェックリスト表示テスト() throws Exception{
         List<Integer> someId = setUserRepository();
-        MvcResult result = mockMvc.perform(post("/showOneCheckList/{checkListsId}",1)
+        MvcResult result = mockMvc.perform(post("/showOneCheckList/{checkListId}",1)
                 .sessionAttr("userName","abcdefg")
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
@@ -88,7 +88,7 @@ public class OneCheckListIntegrationTest {
     @Test
     void セッション情報がなかった場合() throws Exception{
         List<Integer> someId = setUserRepository();
-        mockMvc.perform(post("/showOneCheckList/{checkListsId}",1)
+        mockMvc.perform(post("/showOneCheckList/{checkListId}",1)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().string("ユーザー名が消失したため、ログイン画面に戻りました。"));
@@ -98,7 +98,7 @@ public class OneCheckListIntegrationTest {
     @Test
     void 該当するチェックリストがなかった場合() throws Exception{
         List<Integer> someId = setUserRepository();
-        mockMvc.perform(post("/showOneCheckList/{checkListsId}",2)
+        mockMvc.perform(post("/showOneCheckList/{checkListId}",2)
                         .sessionAttr("userName","abcdefg")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
@@ -117,12 +117,12 @@ public class OneCheckListIntegrationTest {
         userEntity.setPassword("qwerty");
         uRepository.save(userEntity);
         OneCheckListCheckListsEntity checkListEntity = new OneCheckListCheckListsEntity();
-        checkListEntity.setCheckListsName("買い物");
+        checkListEntity.setCheckListName("買い物");
         checkListEntity.setCreatedAt(LocalDate.of(2026,11,1));
         checkListEntity.setUser(userEntity);
         OneCheckListCheckListsEntity savedCheckListEntity = cRepository.save(checkListEntity);
         List<Integer> someId = new ArrayList<>();
-        someId.add(savedCheckListEntity.getCheckListsId());
+        someId.add(savedCheckListEntity.getCheckListId());
         OneCheckListItemsEntity itemsEntity = new OneCheckListItemsEntity();
         itemsEntity.setItemName("りんご");
         itemsEntity.setIsChecked(true);
@@ -136,6 +136,6 @@ public class OneCheckListIntegrationTest {
         someId.add(savedItemsEntity.getItemId());
         someId.add(savedItemsEntity2.getItemId());
         return someId;
-        //戻り値をチェックするのにcheckListsIdとitemIdが必要になる。
+        //戻り値をチェックするのにcheckListIdとitemIdが必要になる。
     }
 }

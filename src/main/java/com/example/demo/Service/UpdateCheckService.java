@@ -1,14 +1,12 @@
 package com.example.demo.Service;
 
 import com.example.demo.DTO.CheckDTO;
-import com.example.demo.Entity.HomeCheckListsItemsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Repository.HomeItemsRepository;
 import jakarta.transaction.Transactional;
 
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class UpdateCheckService {
@@ -21,7 +19,7 @@ public class UpdateCheckService {
     @Transactional
     public void saveIsChecked(String userName,CheckDTO dto) throws IllegalArgumentException{
         try{
-            HomeCheckListsItemsEntity item = repository.findById(dto.getItemId())
+            ItemsEntity item = repository.findById(dto.getItemId())
                     .orElseThrow(() -> new IllegalArgumentException("指定されたitemIdが見つかりません。"));
             item.setIsChecked(dto.getIsChecked());
             if(repository.existsByUserNameAndItemId(userName,dto.getItemId()) <= 0){

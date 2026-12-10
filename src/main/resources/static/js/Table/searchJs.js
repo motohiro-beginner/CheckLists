@@ -42,8 +42,8 @@ if(!(container instanceof HTMLDivElement)){
 //console.log(cardContainer);
 /**
  * @typedef {Object} TableViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {TableItemsViewDTO[]} items,
  * @property {string} createdAt
  */

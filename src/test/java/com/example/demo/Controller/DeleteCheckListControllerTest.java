@@ -26,7 +26,7 @@ public class DeleteCheckListControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {
-                        "checkListsId": "1"
+                        "checkListId": "1"
                         }
                         """))
                 .andExpect(status().isOk());
@@ -38,7 +38,7 @@ public class DeleteCheckListControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                        "checkListsId": "1"
+                        "checkListId": "1"
                         }
                         """))
                 .andExpect(status().isUnauthorized());
@@ -52,7 +52,7 @@ public class DeleteCheckListControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                        "checkListsId": "1"
+                        "checkListId": "1"
                         }
                         """))
                 .andExpect(status().isBadRequest())

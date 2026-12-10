@@ -33,7 +33,7 @@ public class OneCheckListControllerTest {
             OneCheckListViewDTO list = createDTO("1", "買い物", items, "2026/01/01");
             when(service.findOneCheckList(1,"abcdefg"))
                     .thenReturn(list);
-            mvc.perform(post("/showOneCheckList/{checkListsId}", 1)
+            mvc.perform(post("/showOneCheckList/{checkListId}", 1)
                             .contentType(MediaType.APPLICATION_JSON)
                             .sessionAttr("userName", "abcdefg"))
                     .andExpect(status().isOk());
@@ -50,7 +50,7 @@ public class OneCheckListControllerTest {
             OneCheckListViewDTO list = createDTO("1", "買い物", items, "2026/01/01");
             when(service.findOneCheckList(1,"abcdefg"))
                     .thenReturn(list);
-            mvc.perform(post("/showOneCheckList/{checkListsId}", 1)
+            mvc.perform(post("/showOneCheckList/{checkListId}", 1)
                             .contentType(MediaType.APPLICATION_JSON))
                     .andExpect(status().isBadRequest());
         }catch(Exception e){
@@ -66,7 +66,7 @@ public class OneCheckListControllerTest {
         doThrow(new RuntimeException("参照するチェックリストにアクセスする権限がありません。チェックリストIDを改ざんしましたね?"))
                 .when(service)
                         .findOneCheckList(1,"abcdefg");
-        mvc.perform(post("/showOneCheckList/{checkListsId}", 1)
+        mvc.perform(post("/showOneCheckList/{checkListId}", 1)
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
     }

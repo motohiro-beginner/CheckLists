@@ -4,17 +4,17 @@ import { element,allElement } from "./helperJs.js";
 /**
  * @typedef { Object } items
  * @property { string } itemId,
- * @property { string } itemNames,
+ * @property { string } itemName,
  * @property { boolean } isChecked
  */
 /**
  * @typedef { Object } newItems
- * @property { string } itemNames,
+ * @property { string } itemName,
  * @property { boolean } isChecked
  */
 /**changeCheckListNameはチェックリスト名が変更されたとき、変更された名前をバックエンド側に送るための関数である。 */
 export async function saveCheckList(/**@type {HTMLDivElement} */card){
-    const checkListsId = card.dataset.checkListsId;
+    const checkListId = card.dataset.checkListId;
     const checkListName = element(card,".checkListName",HTMLInputElement).value;
     const year = element(card,".year",HTMLInputElement).value;
     const month = element(card,".month",HTMLInputElement).value;
@@ -25,11 +25,11 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
     ([]);
     cardRow.forEach(row => {
         const id = /**@type {string}*/(row.dataset.itemId);
-        const name = element(row,".itemNames",HTMLInputElement).value;
+        const name = element(row,".itemName",HTMLInputElement).value;
         const isChecked = element(row,".itemCheckBox",HTMLInputElement).checked;
         items.push({
             itemId: id,
-            itemNames: name,
+            itemName: name,
             isChecked: isChecked
         });
     });
@@ -38,10 +38,10 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
     /**@type {newItems[]} */
     ([]);
     newCardRow.forEach(row => {
-        const name = element(row,".itemNames",HTMLInputElement).value;
+        const name = element(row,".itemName",HTMLInputElement).value;
         const isChecked = element(row,".itemCheckBox",HTMLInputElement).checked;
         newItems.push({
-            itemNames: name,
+            itemName: name,
             isChecked: isChecked
         });
     });
@@ -51,7 +51,7 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
         return;
     }
     /*テストのためのコード
-    console.log(checkListsId);
+    console.log(checkListId);
     console.log(checkListName);
     console.log(year);
     console.log(month);
@@ -59,11 +59,11 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
         
     items.forEach(item => {
         console.log(item.itemId);
-        console.log(item.itemNames);
+        console.log(item.itemName);
         console.log(item.isChecked);
     })
     newItems.forEach(item => {
-        console.log(item.itemNames);
+        console.log(item.itemName);
         console.log(item.isChecked);
     })
         */
@@ -73,7 +73,7 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            checkListsId,
+            checkListId,
             checkListName,
             items,
             newItems,

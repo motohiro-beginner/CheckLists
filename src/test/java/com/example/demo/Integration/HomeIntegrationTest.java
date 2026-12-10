@@ -1,8 +1,7 @@
 package com.example.demo.Integration;
 
-import com.example.demo.DTO.HomeCheckListsDTO;
-import com.example.demo.Entity.HomeCheckListsEntity;
-import com.example.demo.Entity.HomeCheckListsItemsEntity;
+import com.example.demo.Entity.CheckListsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Entity.HomeUserEntity;
 import com.example.demo.Repository.HomeCheckListsRepository;
 import com.example.demo.Repository.HomeItemsRepository;
@@ -25,7 +24,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.antlr.v4.runtime.tree.xpath.XPath.findAll;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -61,17 +59,17 @@ public class HomeIntegrationTest {
                 """
                 [
                     {
-                        "checkListsId": "%s",
-                        "checkListsName": "勉強",
+                        "checkListId": "%s",
+                        "checkListName": "勉強",
                         "items": [
                             {
                             "itemId": "%s",
-                            "itemNames": "国語",
+                            "itemName": "国語",
                             "isChecked": true
                             },
                             {
                             "itemId": "%s",
-                            "itemNames": "数学",
+                            "itemName": "数学",
                             "isChecked": false
                             }
                         ],
@@ -109,8 +107,8 @@ public class HomeIntegrationTest {
     @Test
     void テストDBの中を確認(){
         List<HomeUserEntity> u = repository.findAll();
-        List<HomeCheckListsEntity> c = cRepository.findAll();
-        List<HomeCheckListsItemsEntity> i = iRepository.findAll();
+        List<CheckListsEntity> c = cRepository.findAll();
+        List<ItemsEntity> i = iRepository.findAll();
         assertTrue(u.isEmpty());
         assertTrue(c.isEmpty());
         assertTrue(i.isEmpty());
@@ -124,44 +122,44 @@ public class HomeIntegrationTest {
         user.setPassword("qwerty");
         repository.save(user);
 
-        HomeCheckListsEntity checkList = new HomeCheckListsEntity();
-        checkList.setCheckListsName("買い物");
+        CheckListsEntity checkList = new CheckListsEntity();
+        checkList.setCheckListName("買い物");
         checkList.setCreatedAt(LocalDate.of(2026,12,1));
         checkList.setUserId(user);
-        HomeCheckListsEntity savedCheckList = cRepository.save(checkList);
+        CheckListsEntity savedCheckList = cRepository.save(checkList);
 
-        HomeCheckListsEntity checkList2 = new HomeCheckListsEntity();
-        checkList2.setCheckListsName("勉強");
+        CheckListsEntity checkList2 = new CheckListsEntity();
+        checkList2.setCheckListName("勉強");
         checkList2.setCreatedAt(LocalDate.of(2026,12,1));
         checkList2.setUserId(user);
-        HomeCheckListsEntity savedCheckList2 = cRepository.save(checkList2);
+        CheckListsEntity savedCheckList2 = cRepository.save(checkList2);
 
-        HomeCheckListsItemsEntity item = new HomeCheckListsItemsEntity();
+        ItemsEntity item = new ItemsEntity();
         item.setItemName("りんご");
         item.setIsChecked(true);
         item.setCheckList(checkList);
-        HomeCheckListsItemsEntity savedItem = iRepository.save(item);
+        ItemsEntity savedItem = iRepository.save(item);
 
-        HomeCheckListsItemsEntity item2 = new HomeCheckListsItemsEntity();
+        ItemsEntity item2 = new ItemsEntity();
         item2.setItemName("いちご");
         item2.setIsChecked(false);
         item2.setCheckList(checkList);
-        HomeCheckListsItemsEntity savedItem2 = iRepository.save(item2);
+        ItemsEntity savedItem2 = iRepository.save(item2);
 
-        HomeCheckListsItemsEntity item3 = new HomeCheckListsItemsEntity();
+        ItemsEntity item3 = new ItemsEntity();
         item3.setItemName("国語");
         item3.setIsChecked(true);
         item3.setCheckList(checkList2);
-        HomeCheckListsItemsEntity savedItem3 = iRepository.save(item3);
+        ItemsEntity savedItem3 = iRepository.save(item3);
 
-        HomeCheckListsItemsEntity item4 = new HomeCheckListsItemsEntity();
+        ItemsEntity item4 = new ItemsEntity();
         item4.setItemName("数学");
         item4.setIsChecked(false);
         item4.setCheckList(checkList2);
-        HomeCheckListsItemsEntity savedItem4 = iRepository.save(item4);
+        ItemsEntity savedItem4 = iRepository.save(item4);
 
-        someId.add(savedCheckList.getCheckListsId());
-        someId.add(savedCheckList2.getCheckListsId());
+        someId.add(savedCheckList.getCheckListId());
+        someId.add(savedCheckList2.getCheckListId());
         someId.add(savedItem.getItemId());
         someId.add(savedItem2.getItemId());
         someId.add(savedItem3.getItemId());

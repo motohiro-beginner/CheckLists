@@ -30,7 +30,7 @@ public class DeleteCheckListServiceTest {
                 .thenReturn(1);
         service.deleteCheckList("1","abcdefg");
         verify(iRepository).deleteItems(1);
-        verify(repository).deleteByCheckListsId(1);
+        verify(repository).deleteBycheckListId(1);
     }
     @Test
     void 例外が発生した場合(){
@@ -39,7 +39,7 @@ public class DeleteCheckListServiceTest {
         doThrow(new DataAccessException("DBエラー"){})
                 .when(iRepository).deleteItems(1);
         /*doThrow(new DataAccessException("DBエラー"){})
-                .when(repository).deleteByCheckListsId(1);*/
+                .when(repository).deleteBycheckListId(1);*/
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
                 () -> service.deleteCheckList("1","abcdefg")

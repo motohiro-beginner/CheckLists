@@ -6,15 +6,15 @@ import { deleteItem } from "./deleteItemJs.js";
 import { element } from "./helperJs.js";
 /**
  * @typedef {Object} OneCheckListViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {OneItemsViewDTO[]} items,
  * @property {string} createdAt
  */
 /**
  * @typedef {Object} OneItemsViewDTO
  * @property {string} itemId,
- * @property {string} itemNames,
+ * @property {string} itemName,
  * @property {boolean} isChecked
  */
 const container = element(document,".cardContainer",HTMLDivElement);
@@ -46,7 +46,7 @@ keepBtn.addEventListener("click",() => {
  * <div class="cardContainer">
  * <div class="card">
  *   <div class="cardUpper">
- *     <input class="checkListName" value="チェックリスト名"></input>//チェックリスト名の初期値はcheckListの中のcheckListsNameによって決まる。
+ *     <input class="checkListName" value="チェックリスト名"></input>//チェックリスト名の初期値はcheckListの中のcheckListNameによって決まる。
  *     <div class="createdAt">
  *        <input class="year"></input>
  *        <span class="dataLabel">年</span>
@@ -58,7 +58,7 @@ keepBtn.addEventListener("click",() => {
  *   </div>
  *   <div class="cardLower">
  *     <div class="cardRow">
- *       <input type="text" class="item" value="項目名"></input>//項目名の初期値はcheckListの中のitemNamesによって決まる。
+ *       <input type="text" class="item" value="項目名"></input>//項目名の初期値はcheckListの中のitemNameによって決まる。
  *       <input type="checkbox" class="isChecked"></input> //チェックが入っているか否かはcheckListの中のisCheckedによって決まる。
  *     </div>
  *                     ・
@@ -82,14 +82,14 @@ keepBtn.addEventListener("click",() => {
 export function displayCheckList(/**@type {OneCheckListViewDTO} */checkList){
     //console.log("displayCheckList開始");
     card.classList.add("card");
-    card.dataset.checkListsId = checkList.checkListsId;
+    card.dataset.checkListId = checkList.checkListId;
     container.appendChild(card);
     const cardUpper = document.createElement("div");
     cardUpper.classList.add("cardUpper");
     card.appendChild(cardUpper);
     const checkListName = document.createElement("input");
     checkListName.type = "text";
-    checkListName.value = checkList.checkListsName;
+    checkListName.value = checkList.checkListName;
     checkListName.classList.add("checkListName");
     cardUpper.appendChild(checkListName);
     //年月日の情報を分けて表示する。  チェックリスト内では□年□月□日といった風に表示する。
@@ -145,8 +145,8 @@ function checkListItems(/**@type {OneItemsViewDTO[]} */items,/**@type {HTMLDivEl
         cardLower.appendChild(cardRow);
         const itemName = document.createElement("input");
         itemName.type = "text";
-        itemName.value = item.itemNames;
-        itemName.classList.add("itemNames");
+        itemName.value = item.itemName;
+        itemName.classList.add("itemName");
         cardRow.appendChild(itemName);
         const isChecked = document.createElement("input");
         isChecked.type = "checkbox";

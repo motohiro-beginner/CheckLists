@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 /*SaveItemsDTOはfetch通信で引数を受け取るために用意したDTOである。
 * itemIdは変更があった、DBの項目表の行のid列の情報
-* itemNamesはその行の項目名の情報
+* itemNameはその行の項目名の情報
 * isCheckedはその行のチェックがついているか否かの情報を格納している。*/
 public class SaveItemsDTO {
     @NotBlank
@@ -15,7 +15,7 @@ public class SaveItemsDTO {
     private String itemId;
     @NotBlank
     @Size(max = 50)
-    private String itemNames;
+    private String itemName;
     @NotNull
     private boolean isChecked;
     public SaveItemsDTO(){}
@@ -25,11 +25,11 @@ public class SaveItemsDTO {
     public void setItemId(String itemId){
         this.itemId = itemId;
     }
-    public String getItemNames(){
-        return itemNames;
+    public String getItemName(){
+        return itemName;
     }
-    public void setItemNames(String itemNames){
-        this.itemNames = itemNames;
+    public void setItemName(String itemName){
+        this.itemName = itemName;
     }
     public boolean getIsChecked(){
         return isChecked;

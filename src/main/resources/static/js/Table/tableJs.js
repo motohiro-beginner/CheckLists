@@ -4,8 +4,8 @@ import { responseNotFound } from "./checkListsTableJs.js";
 import {tableFakeFetch, tableFakeFetchNoContent} from "../../test/tableFakeFetchJs.js";
 /**
  * @typedef {Object} TableViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {TableItemsViewDTO[]} items,
  * @property {string} createdAt
  */
@@ -38,7 +38,7 @@ async function table(){
         //console.log("3");
         /**@type {TableViewDTO[]} */
         const checkLists = await response.json();
-        /*console.log(checkLists[0].checkListsName);
+        /*console.log(checkLists[0].checkListName);
         console.log(checkLists[0].items[0].itemName);
         console.log(checkLists[0].items[0].isChecked);*/
         checkListsTable(checkLists);

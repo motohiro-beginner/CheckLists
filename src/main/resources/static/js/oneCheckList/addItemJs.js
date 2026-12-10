@@ -9,7 +9,7 @@ export function addItem(/**@type {HTMLDivElement} */cardLower){
     cardLower.insertBefore(newCardRow,lastRow);
     const itemName = document.createElement("input");
     itemName.type = "text";
-    itemName.classList.add("itemNames");
+    itemName.classList.add("itemName");
     newCardRow.appendChild(itemName);
     const isChecked = document.createElement("input");
     isChecked.type = "checkbox";

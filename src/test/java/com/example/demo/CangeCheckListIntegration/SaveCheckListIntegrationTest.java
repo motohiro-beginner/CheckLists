@@ -48,17 +48,17 @@ public class SaveCheckListIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {
-                            "checkListsId": "%s",
+                            "checkListId": "%s",
                                 "checkListName": "買い物",
                                 "items": [
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "りんご",
+                                    "itemName": "りんご",
                                     "isChecked": true
                                     },
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "みかん",
+                                    "itemName": "みかん",
                                     "isChecked": false
                                     }
                                 ],
@@ -81,9 +81,9 @@ public class SaveCheckListIntegrationTest {
         List<OneCheckListCheckListsEntity> checkLists = cRepository.findAll();
         assertThat(checkLists)
                 .anySatisfy(checkList -> {
-                    assertThat(checkList.getCheckListsId())
+                    assertThat(checkList.getCheckListId())
                             .isEqualTo(someId.get(0));
-                    assertThat(checkList.getCheckListsName())
+                    assertThat(checkList.getCheckListName())
                             .isEqualTo("買い物");
                     assertThat(checkList.getCreatedAt())
                             .isEqualTo(LocalDate.of(2026,11,1));
@@ -115,17 +115,17 @@ public class SaveCheckListIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                            "checkListsId": "%s",
+                            "checkListId": "%s",
                                 "checkListName": "買い物",
                                 "items": [
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "りんご",
+                                    "itemName": "りんご",
                                     "isChecked": true
                                     },
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "みかん",
+                                    "itemName": "みかん",
                                     "isChecked": false
                                     }
                                 ],
@@ -155,17 +155,17 @@ public class SaveCheckListIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                            "checkListsId": "%s",
+                            "checkListId": "%s",
                                 "checkListName": "買い物",
                                 "items": [
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "りんご",
+                                    "itemName": "りんご",
                                     "isChecked": true
                                     },
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "みかん",
+                                    "itemName": "みかん",
                                     "isChecked": false
                                     }
                                 ],
@@ -195,17 +195,17 @@ public class SaveCheckListIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                            "checkListsId": "%s",
+                            "checkListId": "%s",
                                 "checkListName": "買い物",
                                 "items": [
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "りんご",
+                                    "itemName": "りんご",
                                     "isChecked": true
                                     },
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "みかん",
+                                    "itemName": "みかん",
                                     "isChecked": false
                                     }
                                 ],
@@ -235,7 +235,7 @@ public class SaveCheckListIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                            "checkListsId": "%s",
+                            "checkListId": "%s",
                                 "checkListName": "買い物",
                                 "items": [],
                                 "newItems": [],
@@ -257,17 +257,17 @@ public class SaveCheckListIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
-                            "checkListsId": "%s",
+                            "checkListId": "%s",
                                 "checkListName": "買い物",
                                 "items": [
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "りんご",
+                                    "itemName": "りんご",
                                     "isChecked": true
                                     },
                                     {
                                     "itemId": "%s",
-                                    "itemNames": "みかん",
+                                    "itemName": "みかん",
                                     "isChecked": false
                                     }
                                 ],
@@ -295,12 +295,12 @@ public class SaveCheckListIntegrationTest {
         user.setPassword("qwerty");
         uRepository.save(user);
         OneCheckListCheckListsEntity checkListEntity = new OneCheckListCheckListsEntity();
-        checkListEntity.setCheckListsName("買い物");
+        checkListEntity.setCheckListName("買い物");
         checkListEntity.setCreatedAt(LocalDate.of(2026,11,1));
         checkListEntity.setUser(user);
         OneCheckListCheckListsEntity savedCheckListEntity = cRepository.save(checkListEntity);
         List<Integer> someId = new ArrayList<>();
-        someId.add(savedCheckListEntity.getCheckListsId());
+        someId.add(savedCheckListEntity.getCheckListId());
         OneCheckListItemsEntity itemsEntity = new OneCheckListItemsEntity();
         itemsEntity.setItemName("りんご");
         itemsEntity.setIsChecked(false);
@@ -314,6 +314,6 @@ public class SaveCheckListIntegrationTest {
         someId.add(savedItemsEntity.getItemId());
         someId.add(savedItemsEntity2.getItemId());
         return someId;
-        //戻り値をチェックするのにcheckListsIdとitemIdが必要になる。
+        //戻り値をチェックするのにcheckListIdとitemIdが必要になる。
     }
 }

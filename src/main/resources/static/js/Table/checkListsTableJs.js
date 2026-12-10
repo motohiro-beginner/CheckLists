@@ -4,8 +4,8 @@
 //console.log("checkListsTableJs loaded");
 /**
  * @typedef {Object} TableViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {TableItemsViewDTO[]} items,
  * @property {string} createdAt
  */
@@ -63,9 +63,9 @@ export function checkListsTable(/**@type {TableViewDTO[]} */checkLists){
     checkLists.forEach(checkList => {
         const card = document.createElement("div");
         card.classList.add("card");
-        card.dataset.checkListsId = checkList.checkListsId;
+        card.dataset.checkListId = checkList.checkListId;
         card.addEventListener("click",() =>{
-            const id = card.dataset.checkListsId;
+            const id = card.dataset.checkListId;
             window.location.href = `/changeCheckList/${id}`;
         });
         container.appendChild(card);
@@ -74,7 +74,7 @@ export function checkListsTable(/**@type {TableViewDTO[]} */checkLists){
         card.appendChild(cardUpper);
         const checkListName = document.createElement("div");
         checkListName.classList.add("checkListName");
-        checkListName.textContent = checkList.checkListsName;
+        checkListName.textContent = checkList.checkListName;
         cardUpper.appendChild(checkListName);
         const createdAt = document.createElement("div");
         createdAt.classList.add("createdAt");

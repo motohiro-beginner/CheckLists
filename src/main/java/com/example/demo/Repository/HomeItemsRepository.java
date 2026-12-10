@@ -1,11 +1,11 @@
 package com.example.demo.Repository;
 
-import com.example.demo.Entity.HomeCheckListsItemsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-public interface HomeItemsRepository extends JpaRepository<HomeCheckListsItemsEntity,Integer> {
+public interface HomeItemsRepository extends JpaRepository<ItemsEntity,Integer> {
     /*該当するユーザーかつ該当するitemIdを持つ列の数を返すJPQL文*/
     @Query("""
             SELECT COUNT(*)

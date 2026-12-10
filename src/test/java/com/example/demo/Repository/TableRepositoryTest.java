@@ -28,15 +28,15 @@ public class TableRepositoryTest {
         user.setPassword("qwerty12");
         repository.save(user);
         TableCheckListsEntity checkLists = new TableCheckListsEntity();
-        checkLists.setCheckListsId(1);
-        checkLists.setCheckListsName("買い物");
+        checkLists.setCheckListId(1);
+        checkLists.setCheckListName("買い物");
         checkLists.setUserEntity(user);
         LocalDate date = LocalDate.of(2026,1,1);
         checkLists.setCreatedAt(date);
         Crepository.save(checkLists);
         TableCheckListsEntity checkLists2 = new TableCheckListsEntity();
-        checkLists2.setCheckListsId(2);
-        checkLists2.setCheckListsName("勉強");
+        checkLists2.setCheckListId(2);
+        checkLists2.setCheckListName("勉強");
         checkLists2.setUserEntity(user);
         LocalDate date2 = LocalDate.of(2026,1,2);
         checkLists2.setCreatedAt(date2);
@@ -57,12 +57,12 @@ public class TableRepositoryTest {
         Integer result = repository.existsByUserCheckLists("abcdefg");
         assertTrue(result>0);
         List<TableDTO> dto = repository.findTableAllCheckLists("abcdefg");
-        assertEquals("買い物",dto.get(0).getCheckListsName());
-        assertEquals("リンゴ",dto.get(0).getItemNames());
+        assertEquals("買い物",dto.get(0).getCheckListName());
+        assertEquals("リンゴ",dto.get(0).getItemName());
         assertTrue(dto.get(0).getIsChecked());
         assertEquals(date,dto.get(0).getCreatedAt());
-        assertEquals("勉強",dto.get(1).getCheckListsName());
-        assertEquals("数学",dto.get(1).getItemNames());
+        assertEquals("勉強",dto.get(1).getCheckListName());
+        assertEquals("数学",dto.get(1).getItemName());
         assertFalse(dto.get(1).getIsChecked());
         assertEquals(date2,dto.get(1).getCreatedAt());
 
@@ -83,16 +83,16 @@ public class TableRepositoryTest {
         TableCheckListsItemsEntity subject = saveItemsEntity(study,"数学",false);
         List<TableDTO> result = repository.findSearchedCheckLists("abcdefg","%買い物%",2026,1,1);
         //resultに買い物のチェックリストの情報しか入っていないことを確認する。
-        assertEquals(shopping.getCheckListsId(),result.get(0).getCheckListsId());
-        assertEquals(shopping.getCheckListsName(),result.get(0).getCheckListsName());
+        assertEquals(shopping.getCheckListId(),result.get(0).getCheckListId());
+        assertEquals(shopping.getCheckListName(),result.get(0).getCheckListName());
         assertEquals(shopping.getCreatedAt(),result.get(0).getCreatedAt());
         assertEquals(fruit.getItemId(),result.get(0).getItemId());
-        assertEquals(fruit.getItemName(),result.get(0).getItemNames());
+        assertEquals(fruit.getItemName(),result.get(0).getItemName());
         assertEquals(fruit.getIsChecked(),result.get(0).getIsChecked());
         assertFalse(
                 result.stream()
                         .anyMatch(dto -> (
-                            dto.getCheckListsName().equals("勉強")
+                            dto.getCheckListName().equals("勉強")
                         ))
         );
     }
@@ -115,9 +115,9 @@ public class TableRepositoryTest {
         user.setPassword(password);
         return repository.save(user);
     }
-    private TableCheckListsEntity saveCheckListsEntity(TableUserEntity user,String checkListsName,LocalDate createdAt){
+    private TableCheckListsEntity saveCheckListsEntity(TableUserEntity user,String checkListName,LocalDate createdAt){
         TableCheckListsEntity list = new TableCheckListsEntity();
-        list.setCheckListsName(checkListsName);
+        list.setCheckListName(checkListName);
         list.setCreatedAt(createdAt);
         list.setUserEntity(user);
         return Crepository.save(list);

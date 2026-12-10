@@ -44,33 +44,33 @@ public class HomeCheckListsServiceTest {
         assertEquals(null,viewCheckLists);
         */
         /*テストデータ1
-        assertEquals("1",viewCheckLists.get(0).getCheckListsId());
-        assertEquals("買い物",viewCheckLists.get(0).getCheckListsName());
+        assertEquals("1",viewCheckLists.get(0).getCheckListId());
+        assertEquals("買い物",viewCheckLists.get(0).getCheckListName());
 
         assertEquals("1",viewCheckLists.get(0).getItems().get(0).getItemId());
-        assertEquals("リンゴ",viewCheckLists.get(0).getItems().get(0).getItemNames());
+        assertEquals("リンゴ",viewCheckLists.get(0).getItems().get(0).getItemName());
         assertEquals(true,viewCheckLists.get(0).getItems().get(0).getIsChecked());
 
         assertEquals("2",viewCheckLists.get(0).getItems().get(1).getItemId());
-        assertEquals("みかん",viewCheckLists.get(0).getItems().get(1).getItemNames());
+        assertEquals("みかん",viewCheckLists.get(0).getItems().get(1).getItemName());
         assertEquals(true,viewCheckLists.get(0).getItems().get(1).getIsChecked());
 
         assertEquals("3",viewCheckLists.get(0).getItems().get(2).getItemId());
-        assertEquals("イチゴ",viewCheckLists.get(0).getItems().get(2).getItemNames());
+        assertEquals("イチゴ",viewCheckLists.get(0).getItems().get(2).getItemName());
         assertEquals(false,viewCheckLists.get(0).getItems().get(2).getIsChecked());
 
         assertEquals(testDateTimeStr,viewCheckLists.get(0).getCreatedAt());
 
-        assertEquals("2",viewCheckLists.get(1).getCheckListsId());
-        assertEquals("勉強",viewCheckLists.get(1).getCheckListsName());
+        assertEquals("2",viewCheckLists.get(1).getCheckListId());
+        assertEquals("勉強",viewCheckLists.get(1).getCheckListName());
         assertEquals("4",viewCheckLists.get(1).getItems().get(0).getItemId());
-        assertEquals("国語",viewCheckLists.get(1).getItems().get(0).getItemNames());
+        assertEquals("国語",viewCheckLists.get(1).getItems().get(0).getItemName());
         assertEquals(false,viewCheckLists.get(1).getItems().get(0).getIsChecked());
         assertEquals("5",viewCheckLists.get(1).getItems().get(1).getItemId());
-        assertEquals("数学",viewCheckLists.get(1).getItems().get(1).getItemNames());
+        assertEquals("数学",viewCheckLists.get(1).getItems().get(1).getItemName());
         assertEquals(false,viewCheckLists.get(1).getItems().get(1).getIsChecked());
         assertEquals("6",viewCheckLists.get(1).getItems().get(2).getItemId());
-        assertEquals("英語",viewCheckLists.get(1).getItems().get(2).getItemNames());
+        assertEquals("英語",viewCheckLists.get(1).getItems().get(2).getItemName());
         assertEquals(false,viewCheckLists.get(1).getItems().get(2).getIsChecked());
         assertEquals(testDateTimeStr,viewCheckLists.get(1).getCreatedAt());
          */

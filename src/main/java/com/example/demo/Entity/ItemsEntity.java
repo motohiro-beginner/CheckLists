@@ -13,7 +13,7 @@ CONSTRAINT `check_lists_items` FOREIGN KEY (`check_list_id`) REFERENCES `check_l
  */
 @Entity
 @Table(name = "check_lists_items")
-public class HomeCheckListsItemsEntity {
+public class ItemsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer itemId;
@@ -27,10 +27,10 @@ public class HomeCheckListsItemsEntity {
     public Integer getItemId(){
         return itemId;
     }
-    public void setCheckList(HomeCheckListsEntity checkList){
+    public void setCheckList(CheckListsEntity checkList){
         this.checkList = checkList;
     }
-    public HomeCheckListsEntity getCheckList(){
+    public CheckListsEntity getCheckList(){
         return checkList;
     }
     public void setItemName(String itemName){
@@ -47,5 +47,5 @@ public class HomeCheckListsItemsEntity {
     }
     @ManyToOne
     @JoinColumn(name = "check_list_id")
-    private HomeCheckListsEntity checkList;
+    private CheckListsEntity checkList;
 }

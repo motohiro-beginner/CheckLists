@@ -34,11 +34,11 @@ public class HomeUserEntity {
         this.password = password;
     }
     @OneToMany(mappedBy = "user")
-    private List<HomeCheckListsEntity> checkLists;
-    public List<HomeCheckListsEntity> getCheckLists(){
+    private List<CheckListsEntity> checkLists;
+    public List<CheckListsEntity> getCheckLists(){
         return checkLists;
     }
-    public void setCheckLists(List<HomeCheckListsEntity> checkLists){
+    public void setCheckLists(List<CheckListsEntity> checkLists){
         this.checkLists = checkLists;
     }
 }

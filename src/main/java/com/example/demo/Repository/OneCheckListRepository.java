@@ -13,13 +13,13 @@ import java.util.List;
 public interface OneCheckListRepository extends JpaRepository<OneCheckListCheckListsEntity,Integer> {
     //該当するcheckListIdの列を取り出すためのメソッドである。最初にチェックリストを表示するときにこの変数が呼び出される。
     @Query("""
-           SELECT new com.example.demo.DTO.OneCheckListDTO(c.checkListsId,c.checkListsName,i.itemId,i.itemName,i.isChecked,c.createdAt)
+           SELECT new com.example.demo.DTO.OneCheckListDTO(c.checkListId,c.checkListName,i.itemId,i.itemName,i.isChecked,c.createdAt)
            FROM OneCheckListCheckListsEntity c
            JOIN c.items i
-           WHERE c.checkListsId = :checkListsId
+           WHERE c.checkListId = :checkListId
            ORDER BY i.itemId
            """)
-    List<OneCheckListDTO> findOneCheckList(@Param("checkListsId") Integer checkListsId);
+    List<OneCheckListDTO> findOneCheckList(@Param("checkListId") Integer checkListId);
     //チェックリストそのものを削除するために使う。チェックリスト削除ボタンが押されたときに呼び出される。
-    Integer deleteByCheckListsId(Integer id);
+    Integer deleteBycheckListId(Integer id);
 }

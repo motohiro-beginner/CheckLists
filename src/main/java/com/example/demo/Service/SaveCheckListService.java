@@ -27,26 +27,26 @@ public class SaveCheckListService {
     /*updateColumnsはユーザーが変更したチェックリスト名、日付、項目名、チェックがついているか否かの情報をデータベースに更新するためのメソッドである。*/
     public void updateColumns(String userName,SaveCheckListDTO dto){
         try {
-            if(uRepository.existsByCheckListIdAndUserName(Integer.parseInt(dto.getCheckListsId()),userName) <= 0){
+            if(uRepository.existsByCheckListIdAndUserName(Integer.parseInt(dto.getCheckListId()),userName) <= 0){
                 throw new RuntimeException("参照するチェックリストにアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
             }
             for (SaveItemsDTO item : dto.getItems()) {
-                if(iRepository.existsByItemIdAndCheckListsId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListsId())) <= 0){
+                if(iRepository.existsByItemIdAndcheckListId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListId())) <= 0){
                     throw new IllegalArgumentException("参照する項目にアクセスする権限がありません。項目IDを改ざんしましたね?");
                 }
             }
             //チェックリスト本体を保存する。
             OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
             /*テスト用コード
-            System.out.println(dto.getCheckListsId());
+            System.out.println(dto.getCheckListId());
             System.out.println(dto.getCheckListName());
             System.out.println(dto.getItems());
             System.out.println(dto.getYear());
             System.out.println(dto.getMonth());
             System.out.println(dto.getDay());*/
-            Integer checkListsId = Integer.parseInt(dto.getCheckListsId());
-            checkList.setCheckListsId(checkListsId);
-            checkList.setCheckListsName(dto.getCheckListName());
+            Integer checkListId = Integer.parseInt(dto.getCheckListId());
+            checkList.setCheckListId(checkListId);
+            checkList.setCheckListName(dto.getCheckListName());
             //DTOではStringで受け取った日付をLocalDateに変換する。
             Integer year = Integer.parseInt(dto.getYear());
             Integer month = Integer.parseInt(dto.getMonth());
@@ -64,13 +64,13 @@ public class SaveCheckListService {
             }
             //チェックリストに含まれる各項目を保存する。
             for (SaveItemsDTO item : dto.getItems()) {
-                if(iRepository.existsByItemIdAndCheckListsId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListsId())) <= 0){
+                if(iRepository.existsByItemIdAndcheckListId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListId())) <= 0){
                     throw new IllegalArgumentException("参照する項目にアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
                 }
                 OneCheckListItemsEntity oneItem = new OneCheckListItemsEntity();
                 Integer itemId = Integer.parseInt(item.getItemId());
                 oneItem.setItemId(itemId);
-                oneItem.setItemName(item.getItemNames());
+                oneItem.setItemName(item.getItemName());
                 oneItem.setIsChecked(item.getIsChecked());
                 iRepository.save(oneItem);
             }
@@ -82,7 +82,7 @@ public class SaveCheckListService {
             }
             //データベースに保存されているとある項目の情報が更新された項目の中に無かった場合、その項目を削除する。
             //具体的にはデータベースから取得したitemIdとdtoの中のitemIdを突き合わせる。
-            List<Integer> oldItems = iRepository.findItemIdByCheckListsId(Integer.parseInt(dto.getCheckListsId()));
+            List<Integer> oldItems = iRepository.findItemIdBycheckListId(Integer.parseInt(dto.getCheckListId()));
             List<Integer> someItemId = new ArrayList<>();
             for(SaveItemsDTO saveDTO:dto.getItems()){
                 someItemId.add(Integer.parseInt(saveDTO.getItemId()));

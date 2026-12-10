@@ -21,14 +21,14 @@ public class DeleteCheckListService {
     }
     //deleteCheckListはチェックリストIDが一致するチェックリストを削除するためのメソッドである。
     @Transactional
-    public void deleteCheckList(String checkListsId,String userName){
+    public void deleteCheckList(String checkListId,String userName){
         try {
-            Integer id = Integer.parseInt(checkListsId);
+            Integer id = Integer.parseInt(checkListId);
             if(uRepository.existsByCheckListIdAndUserName(id,userName) <= 0){
                 throw new RuntimeException("参照するチェックリストにアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
             }
             iRepository.deleteItems(id);
-            repository.deleteByCheckListsId(id);
+            repository.deleteBycheckListId(id);
         }catch(DataAccessException e){
             //Controllerに例外を伝播させるためにRuntimeExceptionを投げる。
             throw new RuntimeException("削除処理に失敗しました。");

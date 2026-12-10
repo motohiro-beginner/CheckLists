@@ -14,7 +14,7 @@ public class NewRegistrationRepositoryTest {
     @Test
     void repositoryTest(){
         /*テストデータ1
-        NewRegistrationEntity entity = new NewRegistrationEntity();
+        UserEntity entity = new UserEntity();
         entity.setUserName("abcdefg");
         entity.setPassword("qwerty12");
         boolean result = repository.existsByUserName("abcdefghi");
@@ -22,7 +22,7 @@ public class NewRegistrationRepositoryTest {
         //existsByUserNameの引数と同じuserNameがdbに登録されていなかった場合falseになるかをチェックする。
 */
         /*
-        NewRegistrationEntity entity = new NewRegistrationEntity();
+        UserEntity entity = new UserEntity();
         entity.setUserName("abcdefg");
         entity.setPassword("qwerty12");
         repository.save(entity);

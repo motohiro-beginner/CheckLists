@@ -27,22 +27,22 @@ public class SearchService {
      * それらの値はnullの可能性がある。
      * 例
      * List<TableDTO>
-     * checkListsName "買い物" itemName "リンゴ" isChecked true createdAt 2026/1/1
-     * checkListsName "買い物" itemName "みかん" isChecked true createdAt 2026/1/1
-     * checkListsName "買い物" itemName "イチゴ" isChecked false createdAt 2026/1/1
-     * checkListsName "勉強" itemName "数学" isChecked true createdAt 2026/1/2
-     * checkListsName "勉強" itemName "国語" isChecked false createdAt 2026/1/2
-     * checkListsName "勉強" itemName "英語" isChecked false createdAt 2026/1/2
+     * checkListName "買い物" itemName "リンゴ" isChecked true createdAt 2026/1/1
+     * checkListName "買い物" itemName "みかん" isChecked true createdAt 2026/1/1
+     * checkListName "買い物" itemName "イチゴ" isChecked false createdAt 2026/1/1
+     * checkListName "勉強" itemName "数学" isChecked true createdAt 2026/1/2
+     * checkListName "勉強" itemName "国語" isChecked false createdAt 2026/1/2
+     * checkListName "勉強" itemName "英語" isChecked false createdAt 2026/1/2
      *                                ↓
      * List<TableViewDTO>
-     * checkListsName "買い物" items itemName "リンゴ" createdAt "2026/1/1"
+     * checkListName "買い物" items itemName "リンゴ" createdAt "2026/1/1"
      *                              isChecked true
      *                              itemName "みかん"
      *                              isChecked true
      *                              itemName "イチゴ"
      *                              isChecked false
      *
-     * checkListsName "勉強" items   itemName "数学"   createdAt "2026/1/2"
+     * checkListName "勉強" items   itemName "数学"   createdAt "2026/1/2"
      *                              isChecked true
      *                              itemName "国語"
      *                              isChecked false
@@ -135,34 +135,34 @@ public class SearchService {
             List<TableDTO> dto = repository.findSearchedCheckLists(userName, keyword, year, month, day);
             //これ以降はTableServiceのList<TableDTO>からList<TableViewDTO>に変換する部分と同じである。
             List<TableViewDTO> viewDto = new ArrayList<>();
-            //checkListsId及びitemIdはJavaScriptに情報を送る関係でString型にする。
-            String checkListsId = null;
-            String checkListsName = null;
+            //checkListId及びitemIdはJavaScriptに情報を送る関係でString型にする。
+            String checkListId = null;
+            String checkListName = null;
             List<TableItemsViewDTO> items = new ArrayList<>();
             String createdAt = null;
             String prev = null;
             for (TableDTO column : dto) {
                 if (prev == null) {
                     //最初の繰り返しのときにこの部分を実行する。
-                    checkListsId = column.getCheckListsId().toString();
-                    checkListsName = column.getCheckListsName();
+                    checkListId = column.getCheckListId().toString();
+                    checkListName = column.getCheckListName();
                     createdAt = column.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
-                    items.add(new TableItemsViewDTO(column.getItemId().toString(), column.getItemNames(), column.getIsChecked()));
-                } else if (!(prev.equals(column.getCheckListsName()))) {
-                    //checkListsNameの名前が変わったタイミングでTableViewDTOを作り、viewDtoに代入する。
-                    viewDto.add(new TableViewDTO(checkListsId, checkListsName, items, createdAt));
-                    checkListsId = column.getCheckListsId().toString();
-                    checkListsName = column.getCheckListsName();
+                    items.add(new TableItemsViewDTO(column.getItemId().toString(), column.getItemName(), column.getIsChecked()));
+                } else if (!(prev.equals(column.getCheckListName()))) {
+                    //checkListNameの名前が変わったタイミングでTableViewDTOを作り、viewDtoに代入する。
+                    viewDto.add(new TableViewDTO(checkListId, checkListName, items, createdAt));
+                    checkListId = column.getCheckListId().toString();
+                    checkListName = column.getCheckListName();
                     items = new ArrayList<>();
-                    items.add(new TableItemsViewDTO(column.getItemId().toString(), column.getItemNames(), column.getIsChecked()));
+                    items.add(new TableItemsViewDTO(column.getItemId().toString(), column.getItemName(), column.getIsChecked()));
                     createdAt = column.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
                 } else {
                     //itemsには一つのチェックリストの項目が入る。一つのチェックリストに１つ以上の項目が入る。
-                    items.add(new TableItemsViewDTO(column.getItemId().toString(), column.getItemNames(), column.getIsChecked()));
+                    items.add(new TableItemsViewDTO(column.getItemId().toString(), column.getItemName(), column.getIsChecked()));
                 }
-                prev = column.getCheckListsName();
+                prev = column.getCheckListName();
             }
-            viewDto.add(new TableViewDTO(checkListsId, checkListsName, items, createdAt));
+            viewDto.add(new TableViewDTO(checkListId, checkListName, items, createdAt));
             return viewDto;
         }catch(DateTimeException e){
             throw new RuntimeException("実在しない日付が入力されています。");

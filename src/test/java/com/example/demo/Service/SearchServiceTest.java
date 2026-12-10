@@ -44,7 +44,7 @@ public class SearchServiceTest {
         assertFalse(
                 view.stream()
                         .anyMatch(dto -> (
-                            dto.getCheckListsName().equals("勉強")
+                            dto.getCheckListName().equals("勉強")
                         ))
         );
     }
@@ -115,13 +115,13 @@ public class SearchServiceTest {
         exceptionCheck(exception.getMessage(),"実在しない日付が入力されています。");
     }
     //テスト用データをすぐにつくるためのメソッド
-    private void createDto(Integer checkListsId, String checkListsName, Integer itemId, String itemNames, boolean isChecked, LocalDate createdAt){
-        dto.add(new TableDTO(checkListsId,checkListsName,itemId,itemNames,isChecked,createdAt));
+    private void createDto(Integer checkListId, String checkListName, Integer itemId, String itemName, boolean isChecked, LocalDate createdAt){
+        dto.add(new TableDTO(checkListId,checkListName,itemId,itemName,isChecked,createdAt));
     }
     //結果の値と期待する値を比べてテストする。コードを読み取りやすくするためにこのメソッドを作っている。
-    private void checkListsEquals(TableViewDTO checkList,String checkListsId,String checkListsName,String createdAt){
-        assertEquals(checkListsId,checkList.getCheckListsId());
-        assertEquals(checkListsName,checkList.getCheckListsName());
+    private void checkListsEquals(TableViewDTO checkList,String checkListId,String checkListName,String createdAt){
+        assertEquals(checkListId,checkList.getCheckListId());
+        assertEquals(checkListName,checkList.getCheckListName());
         assertEquals(createdAt,checkList.getCreatedAt());
     }
     //結果の値と期待する値を比べてテストする。コードを読み取りやすくするためにこのメソッドを作っている。

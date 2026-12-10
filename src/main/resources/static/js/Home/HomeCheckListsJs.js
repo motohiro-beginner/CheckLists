@@ -3,15 +3,15 @@ import { addCheckLists } from "./HomeAddCheckListsJs.js";
 import { notFoundFakeFetch } from "../test/HomeFakeFetch.js";
 /**
  * @typedef {Object} HomeCheckListsViewDTO
- * @property {string} checkListsId,
- * @property {string} checkListsName,
+ * @property {string} checkListId,
+ * @property {string} checkListName,
  * @property {HomeItemsViewDTO[]} items,
  * @property {string} createdAt
  */
 /**
  * @typedef {Object} HomeItemsViewDTO
  * @property {string} itemId,
- * @property {string} itemNames,
+ * @property {string} itemName,
  * @property {boolean} isChecked
  */
 const container = 
@@ -52,36 +52,36 @@ async function HomeCheckLists(){
     /**checkListsオブジェクトに含まれるデータの例
      * const checkLists = [
      * {
-     *  checkListsName: "買い物",
+     *  checkListName: "買い物",
      *  items: [
      *   {
-     *    itemNames: "リンゴ",
+     *    itemName: "リンゴ",
      *    isChecked: true
      *   },
      *   {
-     *    itemNames: "みかん",
+     *    itemName: "みかん",
      *    isChecked: true
      *   },
      *   {
-     *    itemNames: "イチゴ",
+     *    itemName: "イチゴ",
      *    isChecked: false
      *   }
      *   ],
      *  createdAt: "2025/6/20"
      * }
      * {
-     *  checkListsName: "勉強",
+     *  checkListName: "勉強",
      *  items: [
      *   {
-     *    itemNames: "国語",
+     *    itemName: "国語",
      *    isChecked: true
      *   },
      *   {
-     *    itemNames: "数学",
+     *    itemName: "数学",
      *    isChecked: true
      *   },
      *   {
-     *    itemNames: "英語",
+     *    itemName: "英語",
      *    isChecked: false
      *   }
      *   ],
@@ -107,36 +107,36 @@ function responseNotFound(){
 function cardContainerTest(){
     const checkLists = [
      {
-       checkListsName: "買い物",
+       checkListName: "買い物",
        items: [
         {
-         itemNames: "リンゴ",
+         itemName: "リンゴ",
          isChecked: true
         },
         {
-         itemNames: "みかん",
+         itemName: "みかん",
          isChecked: true
         },
         {
-         itemNames: "イチゴ",
+         itemName: "イチゴ",
          isChecked: false
         }
         ],
        createdAt: "2025/6/20"
       },
       {
-      checkListsName: "勉強",
+      checkListName: "勉強",
        items: [
         {
-         itemNames: "国語",
+         itemName: "国語",
          isChecked: true
         },
         {
-         itemNames: "数学",
+         itemName: "数学",
          isChecked: true
         },
         {
-        itemNames: "英語",
+        itemName: "英語",
          isChecked: false
         }
         ],

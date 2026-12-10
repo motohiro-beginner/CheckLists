@@ -41,17 +41,17 @@ public class SaveCheckListControllerTest {
                     .sessionAttr("userName","abcdefg")
                     .content("""
                             {
-                             "checkListsId": "1",
+                             "checkListId": "1",
                              "checkListName": "買い物",
                              "items": [
                              {
                               "itemId": "1",
-                              "itemNames": "りんご",
+                              "itemName": "りんご",
                               "isChecked": true
                              },
                             {
                              "itemId": "2",
-                             "itemNames": "みかん",
+                             "itemName": "みかん",
                              "isChecked": false
                             }
                             ],
@@ -109,17 +109,17 @@ public class SaveCheckListControllerTest {
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                     {
-                             "checkListsId": "1",
+                             "checkListId": "1",
                              "checkListName": "買い物",
                              "items": [
                              {
                               "itemId": "1",
-                              "itemNames": "りんご",
+                              "itemName": "りんご",
                               "isChecked": true
                              },
                             {
                              "itemId": "2",
-                             "itemNames": "みかん",
+                             "itemName": "みかん",
                              "isChecked": false
                             }
                             ],
@@ -151,17 +151,17 @@ public class SaveCheckListControllerTest {
                     .sessionAttr("userName","abcdefg")
                     .content("""
                             {
-                             "checkListsId": "1",
+                             "checkListId": "1",
                              "checkListName": "買い物",
                              "items": [
                              {
                               "itemId": "1",
-                              "itemNames": "りんご",
+                              "itemName": "りんご",
                               "isChecked": true
                              },
                             {
                              "itemId": "2",
-                             "itemNames": "みかん",
+                             "itemName": "みかん",
                              "isChecked": false
                             }
                             ],
@@ -182,33 +182,33 @@ public class SaveCheckListControllerTest {
             e.printStackTrace();
         }
     }
-    private void createDTO(SaveCheckListDTO dto, String checkListsId, String checkListName, List<SaveItemsDTO> items, String year, String month, String day){
-        dto.setCheckListsId(checkListsId);
+    private void createDTO(SaveCheckListDTO dto, String checkListId, String checkListName, List<SaveItemsDTO> items, String year, String month, String day){
+        dto.setCheckListId(checkListId);
         dto.setCheckListName(checkListName);
         dto.setItems(items);
         dto.setYear(year);
         dto.setMonth(month);
         dto.setDay(day);
     }
-    private void createItemsDTO(List<SaveItemsDTO> dto,String itemId,String itemNames,boolean isChecked){
+    private void createItemsDTO(List<SaveItemsDTO> dto,String itemId,String itemName,boolean isChecked){
         SaveItemsDTO items = new SaveItemsDTO();
         items.setItemId(itemId);
-        items.setItemNames(itemNames);
+        items.setItemName(itemName);
         items.setIsChecked(isChecked);
         dto.add(items);
     }
     //SaveCheckListDTOの中の変数の値をチェックする。
-    private void argumentCheck(SaveCheckListDTO dto,String checkListsId,String checkListName,String year,String month,String day){
-        assertEquals(checkListsId,dto.getCheckListsId());
+    private void argumentCheck(SaveCheckListDTO dto,String checkListId,String checkListName,String year,String month,String day){
+        assertEquals(checkListId,dto.getCheckListId());
         assertEquals(checkListName,dto.getCheckListName());
         assertEquals(year,dto.getYear());
         assertEquals(month,dto.getMonth());
         assertEquals(day,dto.getDay());
     }
     //SaveCheckListDTOの中のSaveItemsDTOの変数の値をチェックする。
-    private void argumentCheck2(SaveItemsDTO dto,String itemId,String itemNames,boolean isChecked){
+    private void argumentCheck2(SaveItemsDTO dto,String itemId,String itemName,boolean isChecked){
         assertEquals(itemId,dto.getItemId());
-        assertEquals(itemNames,dto.getItemNames());
+        assertEquals(itemName,dto.getItemName());
         assertEquals(isChecked,dto.getIsChecked());
     }
     private void argumentCheck3(NewItemsDTO dto,String itemName,boolean isChecked){

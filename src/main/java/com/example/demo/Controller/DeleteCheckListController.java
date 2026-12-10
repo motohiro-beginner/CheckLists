@@ -24,7 +24,7 @@ public class DeleteCheckListController {
     ){
         try {
             if (session != null && session.getAttribute("userName") != null) {
-                service.deleteCheckList(dto.getCheckListsId(),(String)session.getAttribute("userName"));
+                service.deleteCheckList(dto.getCheckListId(),(String)session.getAttribute("userName"));
                 return ResponseEntity.ok().build();
             } else {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("ユーザー名が消失したためログイン画面に戻りました。");
