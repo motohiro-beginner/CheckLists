@@ -30,7 +30,7 @@ async function table(){
     if(response.status === 404){
         //セッション情報が何等かの理由でなかった時に400となる。その時にログイン画面に遷移する。
         const caution = await response.text();
-        alert(caution.join("\n"));
+        alert(caution);
         window.location.href ="/Login";
     }else if(response.status === 204){
         responseNotFound();

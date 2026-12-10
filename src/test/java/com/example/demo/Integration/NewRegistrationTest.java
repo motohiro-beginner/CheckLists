@@ -1,6 +1,6 @@
 package com.example.demo.Integration;
 
-import com.example.demo.Entity.NewRegistrationEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.NewRegistrationRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
@@ -16,12 +16,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 
@@ -50,7 +48,7 @@ public class NewRegistrationTest {
                         """
                 ))
                 .andExpect(status().isOk());
-        List<NewRegistrationEntity> entity = repository.findAll();
+        List<UsersEntity> entity = repository.findAll();
         assertTrue(
                 entity.stream()
                         .anyMatch(e -> e.getUserName().equals("aaaaaa"))
@@ -110,7 +108,7 @@ public class NewRegistrationTest {
         );
     }
     private void setRepository(){
-        NewRegistrationEntity user = new NewRegistrationEntity();
+        UsersEntity user = new UsersEntity();
         user.setPassword("qwerty123");
         user.setUserName("abcdefg");
         repository.save(user);

@@ -17,7 +17,7 @@ public class TableController {
     public TableController(TableService service){
         this.service = service;
     }
-    @PostMapping("/Table")
+    @PostMapping("/table")
     //tableメソッドは該当するユーザーの全てのチェックリストの情報をフロントエンド側に返すメソッドである。
     public ResponseEntity<?> table(HttpSession session){
         if((session != null)&&(session.getAttribute("userName") != null)){

@@ -18,46 +18,42 @@ export function inputCheck(searchName,yearSearch,monthSearch,daySearch){
     const yearRegex = /^[1-9]\d{3}$/;
     const monthRegex = /^(0[1-9]|1[0-2])$/;
     const dayRegex = /^(0[1-9]|1[0-9]|2[0-9]|3[0-1])$/;
-    //値が無い検索欄に対してはチェックを行わないので、値がない検索欄をnameNull,yearNull,monthNull,dayNullを使って判断している。
-    let nameNull = true;
-    let yearNull = true;
-    let monthNull = true;
-    let dayNull = true;
-    if(searchName.trim() === null){
-        nameNull = false;
+    //値が無い検索欄に対してはチェックを行わないので、値がない検索欄をnameNutNull,yearNotNull,monthNotNull,dayNullを使って判断している。
+    let yearNotNull = true;
+    let monthNotNull = true;
+    let dayNotNull = true;
+    if(yearSearch.trim() === ""){
+        yearNotNull = false;
     }
-    if(yearSearch.trim() === null){
-        yearNull = false;
+    if(monthSearch.trim() === ""){
+        monthNotNull = false;
     }
-    if(monthSearch.trim() === null){
-        monthNull = false;
+    if(daySearch.trim() === ""){
+        dayNotNull = false;
     }
-    if(daySearch.trim() === null){
-        dayNull = false;
-    }
-    if(!regex.test(yearSearch) && yearNull){
+    if(!regex.test(yearSearch) && yearNotNull){
         caution.push("年の情報を半角数字で入力してください。");
         problem = true;
     }else{
-        if(!yearRegex.test(yearSearch) && yearNull){
+        if(!yearRegex.test(yearSearch) && yearNotNull){
             caution.push("年の情報は4桁の数字で入力してください。");
             problem = true;
         }
     }
-    if(!regex.test(monthSearch) && monthNull){
+    if(!regex.test(monthSearch) && monthNotNull){
         caution.push("月の情報を半角数字で入力してください。");
         problem = true;
     }else{
-        if(!monthRegex.test(monthSearch) && monthNull){
+        if(!monthRegex.test(monthSearch) && monthNotNull){
             caution.push("月の情報は01~12(一桁の場合は前に0をつける)を入力してください。");
             problem = true;
         }
     }
-    if(!regex.test(daySearch) && dayNull){
+    if(!regex.test(daySearch) && dayNotNull){
         caution.push("日の情報を半角数字で入力してください。");
         problem = true;
     }else{
-        if(!dayRegex.test(daySearch) && dayNull){
+        if(!dayRegex.test(daySearch) && dayNotNull){
             caution.push("日の情報は01~31の情報(一桁の場合は前に0をつける)を入力してください。");
             problem = true;
         }

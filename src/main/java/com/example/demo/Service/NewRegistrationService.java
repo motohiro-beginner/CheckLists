@@ -1,14 +1,12 @@
 package com.example.demo.Service;
 
 import com.example.demo.DTO.NewRegistrationDTO;
-import com.example.demo.Entity.NewRegistrationEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.NewRegistrationRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class NewRegistrationService {
@@ -26,7 +24,7 @@ public class NewRegistrationService {
     @Transactional
     public void save(NewRegistrationDTO dto){
         try {
-            NewRegistrationEntity registration = new NewRegistrationEntity();
+            UsersEntity registration = new UsersEntity();
             registration.setUserName(dto.getUserName());
             registration.setPassword(dto.getPassword());
             repository.save(registration);

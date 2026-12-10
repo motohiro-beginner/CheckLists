@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
-public class NewRegistrationEntity {
+public class UsersEntity {
     //users表のEntityクラス,Entityクラスは一つのインスタンスにつき一つの行になる。
     //user_id列の値を表している。user_idは主キーである。
     @Id
@@ -16,7 +16,7 @@ public class NewRegistrationEntity {
     //パスワードである。null禁止,重複あり,文字数255文字
     @Column(name = "password",nullable = false,unique = true,length = 255)
     private String password;
-    public NewRegistrationEntity(){}
+    public UsersEntity(){}
     public String getUserName(){
         return userName;
     }

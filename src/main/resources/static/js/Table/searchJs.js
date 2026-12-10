@@ -57,7 +57,7 @@ if(!(container instanceof HTMLDivElement)){
  * それぞれの値は入力必須ではないため入力されていない可能性がある。
  */
 async function search(){
-    console.log("関数search開始");
+    //console.log("関数search開始");
     container.classList.remove("notFoundText");
     const searchName = searchNameInput.value;
     const yearSearch = yearSearchInput.value;
@@ -68,7 +68,6 @@ async function search(){
         alert(checkResult.caution.join("\n"));
         return;
     }
-    /*テストのためfakeFetchJs.jsの関数に差し替えている。
     const response = await fetch("/search", {
         method: "POST",
         headers: {
@@ -81,8 +80,8 @@ async function search(){
             daySearch
         })
     });
-    */
-    const response = await searchResultFetchNoContent(searchName,yearSearch,monthSearch,daySearch);
+    //テスト用のコード
+    //const response = await searchResultFetchNoContent(searchName,yearSearch,monthSearch,daySearch);
     console.log("response");
     if(response.ok){
         container.replaceChildren();
