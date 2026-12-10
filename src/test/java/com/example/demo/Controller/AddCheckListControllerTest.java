@@ -59,9 +59,9 @@ public class AddCheckListControllerTest {
             verify(service).addCheckList(userName.capture(),dto.capture());
             AddCheckListDTO correctDTO = new AddCheckListDTO();
             correctDTO.setCheckListName("買い物");
-            correctDTO.setYear("2026");
+            correctDTO.setYear("2027");
             correctDTO.setMonth("10");
-            correctDTO.setDay("1");
+            correctDTO.setDay("01");
             AddItemsDTO itemsDTO = new AddItemsDTO();
             itemsDTO.setItemName("りんご");
             AddItemsDTO itemsDTO2 = new AddItemsDTO();
@@ -88,6 +88,9 @@ public class AddCheckListControllerTest {
                             .content("""
                              {
                              "checkListName": "買い物",
+                             "year": "2027",
+                             "month": "11",
+                             "day": "01",
                              "items": [
                              {
                              "itemName": "りんご",
@@ -97,8 +100,7 @@ public class AddCheckListControllerTest {
                              "itemName": "みかん",
                              "isChecked": false
                              }
-                             ],
-                             "createdAt": "2026/01/01"
+                             ]
                              }
                              """))
                     .andExpect(status().isBadRequest())
@@ -115,6 +117,9 @@ public class AddCheckListControllerTest {
                             .content("""
                              {
                              "checkListName": "買い物",
+                             "year": "2027",
+                             "month": "11",
+                             "day": "01",
                              "items": [
                              {
                              "itemName": "りんご",
@@ -124,8 +129,7 @@ public class AddCheckListControllerTest {
                              "itemName": "みかん",
                              "isChecked": false
                              }
-                             ],
-                             "createdAt": "2026/01/01"
+                             ]
                              }
                              """))
                     .andExpect(status().isUnauthorized())
