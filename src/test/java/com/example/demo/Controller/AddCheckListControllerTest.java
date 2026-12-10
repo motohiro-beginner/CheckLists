@@ -42,9 +42,9 @@ public class AddCheckListControllerTest {
                     .content("""
                              {
                              "checkListName": "買い物",
-                             "year": "2026",
+                             "year": "2027",
                              "month": "10",
-                             "day": "1",
+                             "day": "01",
                              "items": [
                              {
                              "itemName": "りんご"
