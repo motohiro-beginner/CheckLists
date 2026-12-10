@@ -2,7 +2,7 @@ package com.example.demo.Integration;
 
 import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.ItemsEntity;
-import com.example.demo.Entity.HomeUserEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.HomeCheckListsRepository;
 import com.example.demo.Repository.HomeItemsRepository;
 import com.example.demo.Repository.HomeRepository;
@@ -97,12 +97,12 @@ public class UpdateCheckIntegration {
     private List<Integer> setRepository(){
         List<Integer> someId = new ArrayList<>();
 
-        HomeUserEntity user = new HomeUserEntity();
+        UsersEntity user = new UsersEntity();
         user.setUserName("abcdefg");
         user.setPassword("qwerty");
         uRepository.save(user);
 
-        HomeUserEntity user2 = new HomeUserEntity();
+        UsersEntity user2 = new UsersEntity();
         user2.setUserName("a");
         user2.setPassword("b");
         uRepository.save(user2);

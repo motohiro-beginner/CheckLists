@@ -1,6 +1,6 @@
 package com.example.demo.Repository;
 
-import com.example.demo.Entity.LoginEntity;
+import com.example.demo.Entity.UsersEntity;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +16,7 @@ public class LoginRepositoryTest {
     @Test
     void repositoryTest() {
         //テストのために組み込みDBにデータを入れている。
-        LoginEntity user = new LoginEntity();
+        UsersEntity user = new UsersEntity();
         user.setUserName("abcdefg");
         user.setPassword("qwertyuiop");
         repository.save(user);

@@ -3,8 +3,8 @@ package com.example.demo.Service;
 import com.example.demo.DTO.NewItemsDTO;
 import com.example.demo.DTO.SaveCheckListDTO;
 import com.example.demo.DTO.SaveItemsDTO;
-import com.example.demo.Entity.OneCheckListCheckListsEntity;
-import com.example.demo.Entity.OneCheckListItemsEntity;
+import com.example.demo.Entity.CheckListsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Repository.OneCheckListItemsRepository;
 import com.example.demo.Repository.OneCheckListRepository;
 import com.example.demo.Repository.OneCheckListUserRepository;
@@ -52,10 +52,10 @@ public class SaveCheckListServiceTest {
                 "11",
                 "01"
         );
-        ArgumentCaptor<OneCheckListCheckListsEntity> captor =
-                ArgumentCaptor.forClass(OneCheckListCheckListsEntity.class);
-        ArgumentCaptor<OneCheckListItemsEntity> captor2 =
-                ArgumentCaptor.forClass(OneCheckListItemsEntity.class);
+        ArgumentCaptor<CheckListsEntity> captor =
+                ArgumentCaptor.forClass(CheckListsEntity.class);
+        ArgumentCaptor<ItemsEntity> captor2 =
+                ArgumentCaptor.forClass(ItemsEntity.class);
         ArgumentCaptor<Integer> captor3 =
                 ArgumentCaptor.forClass(Integer.class);
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
@@ -74,7 +74,7 @@ public class SaveCheckListServiceTest {
                 "買い物",
                 LocalDate.of(2026,11,1)
         );
-        List<OneCheckListItemsEntity> values = captor2.getAllValues();
+        List<ItemsEntity> values = captor2.getAllValues();
         entityCheck2(
                 values.get(0),
                 1,
@@ -382,17 +382,17 @@ public class SaveCheckListServiceTest {
         items.setIsChecked(isChecked);
         dto.add(items);
     }
-    private void entityCheck(OneCheckListCheckListsEntity value, Integer checkListId, String checkListName,LocalDate createdAt){
+    private void entityCheck(CheckListsEntity value, Integer checkListId, String checkListName,LocalDate createdAt){
         assertEquals(checkListId,value.getCheckListId());
         assertEquals(checkListName,value.getCheckListName());
         assertEquals(createdAt,value.getCreatedAt());
     }
-    private void entityCheck2(OneCheckListItemsEntity value,Integer itemId,String itemName,boolean isChecked){
+    private void entityCheck2(ItemsEntity value,Integer itemId,String itemName,boolean isChecked){
         assertEquals(itemId,value.getItemId());
         assertEquals(itemName,value.getItemName());
         assertEquals(isChecked,value.getIsChecked());
     }
-    private void entityCheck3(OneCheckListItemsEntity value,String itemName,boolean isChecked){
+    private void entityCheck3(ItemsEntity value,String itemName,boolean isChecked){
         assertEquals(itemName,value.getItemName());
         assertEquals(isChecked,value.getIsChecked());
     }

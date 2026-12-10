@@ -2,7 +2,7 @@ package com.example.demo.Integration;
 
 import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.ItemsEntity;
-import com.example.demo.Entity.HomeUserEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.HomeCheckListsRepository;
 import com.example.demo.Repository.HomeItemsRepository;
 import com.example.demo.Repository.HomeRepository;
@@ -106,7 +106,7 @@ public class HomeIntegrationTest {
     }
     @Test
     void テストDBの中を確認(){
-        List<HomeUserEntity> u = repository.findAll();
+        List<UsersEntity> u = repository.findAll();
         List<CheckListsEntity> c = cRepository.findAll();
         List<ItemsEntity> i = iRepository.findAll();
         assertTrue(u.isEmpty());
@@ -117,7 +117,7 @@ public class HomeIntegrationTest {
     private List<Integer> setRepository(){
         List<Integer> someId = new ArrayList<>();
 
-        HomeUserEntity user = new HomeUserEntity();
+        UsersEntity user = new UsersEntity();
         user.setUserName("abcdefg");
         user.setPassword("qwerty");
         repository.save(user);

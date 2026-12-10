@@ -1,8 +1,8 @@
 package com.example.demo.Service;
 
 import com.example.demo.DTO.*;
-import com.example.demo.Entity.OneCheckListCheckListsEntity;
-import com.example.demo.Entity.OneCheckListItemsEntity;
+import com.example.demo.Entity.CheckListsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Repository.OneCheckListItemsRepository;
 import com.example.demo.Repository.OneCheckListRepository;
 import com.example.demo.Repository.OneCheckListUserRepository;
@@ -36,7 +36,7 @@ public class SaveCheckListService {
                 }
             }
             //チェックリスト本体を保存する。
-            OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
+            CheckListsEntity checkList = new CheckListsEntity();
             /*テスト用コード
             System.out.println(dto.getCheckListId());
             System.out.println(dto.getCheckListName());
@@ -67,7 +67,7 @@ public class SaveCheckListService {
                 if(iRepository.existsByItemIdAndcheckListId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListId())) <= 0){
                     throw new IllegalArgumentException("参照する項目にアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
                 }
-                OneCheckListItemsEntity oneItem = new OneCheckListItemsEntity();
+                ItemsEntity oneItem = new ItemsEntity();
                 Integer itemId = Integer.parseInt(item.getItemId());
                 oneItem.setItemId(itemId);
                 oneItem.setItemName(item.getItemName());
@@ -75,7 +75,7 @@ public class SaveCheckListService {
                 iRepository.save(oneItem);
             }
             for(NewItemsDTO item:dto.getNewItems()){
-                OneCheckListItemsEntity newItem = new OneCheckListItemsEntity();
+                ItemsEntity newItem = new ItemsEntity();
                 newItem.setItemName(item.getItemName());
                 newItem.setIsChecked(item.getIsChecked());
                 iRepository.save(newItem);

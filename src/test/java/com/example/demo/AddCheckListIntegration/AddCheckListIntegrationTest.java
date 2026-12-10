@@ -1,8 +1,8 @@
 package com.example.demo.AddCheckListIntegration;
 
-import com.example.demo.Entity.AddCheckListEntity;
+import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.AddItemsEntity;
-import com.example.demo.Entity.AddUserEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.AddCheckListRepository;
 import com.example.demo.Repository.AddItemsRepository;
 import com.example.demo.Repository.AddUserRepository;
@@ -67,13 +67,13 @@ public class AddCheckListIntegrationTest {
                 .andExpect(status().isOk());
         entityManager.flush();
         entityManager.clear();
-        List<AddUserEntity> users = uRepository.findAll();
+        List<UsersEntity> users = uRepository.findAll();
         assertThat(users)
                 .anySatisfy(user ->
                         assertThat(user.getUserName())
                 .isEqualTo("abcdefg")
                 );
-        List<AddCheckListEntity> checkLists = cRepository.findAll();
+        List<CheckListsEntity> checkLists = cRepository.findAll();
         assertEquals("買い物",checkLists.get(0).getCheckListName());
         LocalDate testDate = checkLists.get(0).getCreatedAt();
         Integer year = testDate.getYear();
@@ -320,7 +320,7 @@ public class AddCheckListIntegrationTest {
         uRepository.findAll();
     }
     private void setUserRepository(){
-        AddUserEntity userEntity = new AddUserEntity();
+        UsersEntity userEntity = new UsersEntity();
         userEntity.setUserName("abcdefg");
         userEntity.setPassword("qwerty");
         uRepository.save(userEntity);

@@ -1,6 +1,6 @@
 package com.example.demo.Integration;
 
-import com.example.demo.Entity.LoginEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.LoginRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
@@ -94,7 +94,7 @@ public class LoginIntegrationTest {
         entityManager.clear();
     }
     private void setRepository(){
-        LoginEntity user = new LoginEntity();
+        UsersEntity user = new UsersEntity();
         user.setUserName("abcdefg");
         user.setPassword("qwerty");
         repository.save(user);

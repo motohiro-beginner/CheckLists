@@ -1,8 +1,8 @@
 package com.example.demo.Repository;
 
 import com.example.demo.DTO.OneCheckListDTO;
-import com.example.demo.Entity.OneCheckListCheckListsEntity;
-import com.example.demo.Entity.OneCheckListItemsEntity;
+import com.example.demo.Entity.CheckListsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +21,11 @@ public class OneCheckListRepositoryTest {
     OneCheckListItemsRepository iRepository;
     @Test
     void findOneCheckListのテスト(){
-        OneCheckListCheckListsEntity checkList = createCheckListsEntity("買い物",LocalDate.of(2026,1,1));
+        CheckListsEntity checkList = createCheckListsEntity("買い物",LocalDate.of(2026,1,1));
         repository.save(checkList);
         iRepository.save(createItemsEntity(checkList,"りんご",true));
         iRepository.save(createItemsEntity(checkList,"みかん",false));
-        OneCheckListCheckListsEntity checkList2 = createCheckListsEntity("勉強",LocalDate.of(2026,1,2));
+        CheckListsEntity checkList2 = createCheckListsEntity("勉強",LocalDate.of(2026,1,2));
         repository.save(checkList2);
         iRepository.save(createItemsEntity(checkList2,"国語",true));
         iRepository.save(createItemsEntity(checkList2,"数学",false));
@@ -35,11 +35,11 @@ public class OneCheckListRepositoryTest {
     }
     @Test
     void findOneCheckListで戻り値がnullの場合(){
-        OneCheckListCheckListsEntity checkList = createCheckListsEntity("買い物",LocalDate.of(2026,1,1));
+        CheckListsEntity checkList = createCheckListsEntity("買い物",LocalDate.of(2026,1,1));
         repository.save(checkList);
         iRepository.save(createItemsEntity(checkList,"りんご",true));
         iRepository.save(createItemsEntity(checkList,"みかん",false));
-        OneCheckListCheckListsEntity checkList2 = createCheckListsEntity("勉強",LocalDate.of(2026,1,2));
+        CheckListsEntity checkList2 = createCheckListsEntity("勉強",LocalDate.of(2026,1,2));
         repository.save(checkList2);
         iRepository.save(createItemsEntity(checkList2,"国語",true));
         iRepository.save(createItemsEntity(checkList2,"数学",false));
@@ -48,25 +48,25 @@ public class OneCheckListRepositoryTest {
     }
     @Test
     void deleteBycheckListIdのテスト(){
-        OneCheckListCheckListsEntity checkList = createCheckListsEntity("買い物",LocalDate.of(2026,1,1));
+        CheckListsEntity checkList = createCheckListsEntity("買い物",LocalDate.of(2026,1,1));
         repository.save(checkList);
         iRepository.save(createItemsEntity(checkList,"りんご",true));
         iRepository.save(createItemsEntity(checkList,"みかん",false));
-        OneCheckListCheckListsEntity checkList2 = createCheckListsEntity("勉強",LocalDate.of(2026,1,2));
+        CheckListsEntity checkList2 = createCheckListsEntity("勉強",LocalDate.of(2026,1,2));
         repository.save(checkList2);
         iRepository.save(createItemsEntity(checkList2,"国語",true));
         iRepository.save(createItemsEntity(checkList2,"数学",false));
         Integer result = repository.deleteBycheckListId(checkList2.getCheckListId());
         assertEquals(1,result);
     }
-    private OneCheckListCheckListsEntity createCheckListsEntity(String checkListName, LocalDate createdAt){
-        OneCheckListCheckListsEntity checkList = new OneCheckListCheckListsEntity();
+    private CheckListsEntity createCheckListsEntity(String checkListName, LocalDate createdAt){
+        CheckListsEntity checkList = new CheckListsEntity();
         checkList.setCheckListName(checkListName);
         checkList.setCreatedAt(createdAt);
         return checkList;
     }
-    private OneCheckListItemsEntity createItemsEntity(OneCheckListCheckListsEntity checkList,String itemName,boolean isChecked){
-        OneCheckListItemsEntity items = new OneCheckListItemsEntity();
+    private ItemsEntity createItemsEntity(CheckListsEntity checkList,String itemName,boolean isChecked){
+        ItemsEntity items = new ItemsEntity();
         items.setCheckListsEntity(checkList);
         items.setItemName(itemName);
         items.setIsChecked(isChecked);

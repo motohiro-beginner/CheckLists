@@ -1,8 +1,8 @@
 package com.example.demo.CangeCheckListIntegration;
 
-import com.example.demo.Entity.OneCheckListCheckListsEntity;
-import com.example.demo.Entity.OneCheckListItemsEntity;
-import com.example.demo.Entity.OneCheckListUserEntity;
+import com.example.demo.Entity.CheckListsEntity;
+import com.example.demo.Entity.ItemsEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.OneCheckListItemsRepository;
 import com.example.demo.Repository.OneCheckListRepository;
 import com.example.demo.Repository.OneCheckListUserRepository;
@@ -78,7 +78,7 @@ public class SaveCheckListIntegrationTest {
                         someId.get(2)
                 )))
                 .andExpect(status().isOk());
-        List<OneCheckListCheckListsEntity> checkLists = cRepository.findAll();
+        List<CheckListsEntity> checkLists = cRepository.findAll();
         assertThat(checkLists)
                 .anySatisfy(checkList -> {
                     assertThat(checkList.getCheckListId())
@@ -88,7 +88,7 @@ public class SaveCheckListIntegrationTest {
                     assertThat(checkList.getCreatedAt())
                             .isEqualTo(LocalDate.of(2026,11,1));
                 });
-        List<OneCheckListItemsEntity> items = iRepository.findAll();
+        List<ItemsEntity> items = iRepository.findAll();
         assertThat(items)
                 .anySatisfy(item -> {
                     assertThat(item.getItemId())
@@ -290,27 +290,27 @@ public class SaveCheckListIntegrationTest {
                 .andExpect(content().string("実在しない日付が入力されています。"));
     }
     private List<Integer> setRepository(){
-        OneCheckListUserEntity user = new OneCheckListUserEntity();
+        UsersEntity user = new UsersEntity();
         user.setUserName("abcdefg");
         user.setPassword("qwerty");
         uRepository.save(user);
-        OneCheckListCheckListsEntity checkListEntity = new OneCheckListCheckListsEntity();
+        CheckListsEntity checkListEntity = new CheckListsEntity();
         checkListEntity.setCheckListName("買い物");
         checkListEntity.setCreatedAt(LocalDate.of(2026,11,1));
         checkListEntity.setUser(user);
-        OneCheckListCheckListsEntity savedCheckListEntity = cRepository.save(checkListEntity);
+        CheckListsEntity savedCheckListEntity = cRepository.save(checkListEntity);
         List<Integer> someId = new ArrayList<>();
         someId.add(savedCheckListEntity.getCheckListId());
-        OneCheckListItemsEntity itemsEntity = new OneCheckListItemsEntity();
+        ItemsEntity itemsEntity = new ItemsEntity();
         itemsEntity.setItemName("りんご");
         itemsEntity.setIsChecked(false);
         itemsEntity.setCheckListsEntity(checkListEntity);
-        OneCheckListItemsEntity savedItemsEntity = iRepository.save(itemsEntity);
-        OneCheckListItemsEntity itemsEntity2 = new OneCheckListItemsEntity();
+        ItemsEntity savedItemsEntity = iRepository.save(itemsEntity);
+        ItemsEntity itemsEntity2 = new ItemsEntity();
         itemsEntity2.setItemName("みかん");
         itemsEntity2.setIsChecked(true);
         itemsEntity2.setCheckListsEntity(checkListEntity);
-        OneCheckListItemsEntity savedItemsEntity2 = iRepository.save(itemsEntity2);
+        ItemsEntity savedItemsEntity2 = iRepository.save(itemsEntity2);
         someId.add(savedItemsEntity.getItemId());
         someId.add(savedItemsEntity2.getItemId());
         return someId;

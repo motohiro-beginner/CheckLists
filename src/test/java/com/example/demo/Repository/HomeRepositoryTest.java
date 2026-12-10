@@ -2,7 +2,7 @@ package com.example.demo.Repository;
 
 import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.ItemsEntity;
-import com.example.demo.Entity.HomeUserEntity;
+import com.example.demo.Entity.UsersEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -22,7 +22,7 @@ public class HomeRepositoryTest {
     @Test
     void repositoryTest(){
         //テストのためにDBにデータを入れている。
-        HomeUserEntity user = new HomeUserEntity();
+        UsersEntity user = new UsersEntity();
         user.setUserName("abcdefg");
         user.setPassword("qwertyuiop");
         repository.save(user);

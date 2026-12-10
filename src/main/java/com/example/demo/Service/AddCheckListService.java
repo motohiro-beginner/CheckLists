@@ -2,9 +2,9 @@ package com.example.demo.Service;
 
 import com.example.demo.DTO.AddCheckListDTO;
 import com.example.demo.DTO.AddItemsDTO;
-import com.example.demo.Entity.AddCheckListEntity;
+import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.AddItemsEntity;
-import com.example.demo.Entity.AddUserEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.AddCheckListRepository;
 import com.example.demo.Repository.AddItemsRepository;
 import com.example.demo.Repository.AddUserRepository;
@@ -29,8 +29,8 @@ public class AddCheckListService {
     @Transactional
     public void addCheckList(String userName,AddCheckListDTO dto){
         try {
-            AddUserEntity user = userRepository.findByUserName(userName);
-            AddCheckListEntity checkList = new AddCheckListEntity();
+            UsersEntity user = userRepository.findByUserName(userName);
+            CheckListsEntity checkList = new CheckListsEntity();
             checkList.setCheckListName(dto.getCheckListName());
             Integer year = Integer.parseInt(dto.getYear());
             Integer month = Integer.parseInt(dto.getMonth());

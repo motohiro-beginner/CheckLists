@@ -1,8 +1,8 @@
 package com.example.demo.CangeCheckListIntegration;
 
-import com.example.demo.Entity.OneCheckListCheckListsEntity;
-import com.example.demo.Entity.OneCheckListItemsEntity;
-import com.example.demo.Entity.OneCheckListUserEntity;
+import com.example.demo.Entity.CheckListsEntity;
+import com.example.demo.Entity.ItemsEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.OneCheckListItemsRepository;
 import com.example.demo.Repository.OneCheckListRepository;
 import com.example.demo.Repository.OneCheckListUserRepository;
@@ -112,27 +112,27 @@ public class OneCheckListIntegrationTest {
     }
     //setUserRepositoryは事前にテストDBに必要な値を入れておくために用意するメソッドである。
     private List<Integer> setUserRepository(){
-        OneCheckListUserEntity userEntity = new OneCheckListUserEntity();
+        UsersEntity userEntity = new UsersEntity();
         userEntity.setUserName("abcdefg");
         userEntity.setPassword("qwerty");
         uRepository.save(userEntity);
-        OneCheckListCheckListsEntity checkListEntity = new OneCheckListCheckListsEntity();
+        CheckListsEntity checkListEntity = new CheckListsEntity();
         checkListEntity.setCheckListName("買い物");
         checkListEntity.setCreatedAt(LocalDate.of(2026,11,1));
         checkListEntity.setUser(userEntity);
-        OneCheckListCheckListsEntity savedCheckListEntity = cRepository.save(checkListEntity);
+        CheckListsEntity savedCheckListEntity = cRepository.save(checkListEntity);
         List<Integer> someId = new ArrayList<>();
         someId.add(savedCheckListEntity.getCheckListId());
-        OneCheckListItemsEntity itemsEntity = new OneCheckListItemsEntity();
+        ItemsEntity itemsEntity = new ItemsEntity();
         itemsEntity.setItemName("りんご");
         itemsEntity.setIsChecked(true);
         itemsEntity.setCheckListsEntity(checkListEntity);
-        OneCheckListItemsEntity savedItemsEntity = iRepository.save(itemsEntity);
-        OneCheckListItemsEntity itemsEntity2 = new OneCheckListItemsEntity();
+        ItemsEntity savedItemsEntity = iRepository.save(itemsEntity);
+        ItemsEntity itemsEntity2 = new ItemsEntity();
         itemsEntity2.setItemName("みかん");
         itemsEntity2.setIsChecked(false);
         itemsEntity2.setCheckListsEntity(checkListEntity);
-        OneCheckListItemsEntity savedItemsEntity2 = iRepository.save(itemsEntity2);
+        ItemsEntity savedItemsEntity2 = iRepository.save(itemsEntity2);
         someId.add(savedItemsEntity.getItemId());
         someId.add(savedItemsEntity2.getItemId());
         return someId;

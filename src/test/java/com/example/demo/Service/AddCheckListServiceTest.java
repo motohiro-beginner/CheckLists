@@ -2,9 +2,9 @@ package com.example.demo.Service;
 
 import com.example.demo.DTO.AddCheckListDTO;
 import com.example.demo.DTO.AddItemsDTO;
-import com.example.demo.Entity.AddCheckListEntity;
+import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.AddItemsEntity;
-import com.example.demo.Entity.AddUserEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.AddCheckListRepository;
 import com.example.demo.Repository.AddItemsRepository;
 import com.example.demo.Repository.AddUserRepository;
@@ -40,14 +40,14 @@ public class AddCheckListServiceTest {
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
         createDTO(dto,"買い物","2026","10","1",items);
-        AddUserEntity user = createUserEntity("abcdefg","qwerty");
+        UsersEntity user = createUserEntity("abcdefg","qwerty");
         when(userRepository.findByUserName("abcdefg"))
                 .thenReturn(user);
         service.addCheckList("abcdefg",dto);
-        ArgumentCaptor<AddCheckListEntity> captor =
-                ArgumentCaptor.forClass(AddCheckListEntity.class);
+        ArgumentCaptor<CheckListsEntity> captor =
+                ArgumentCaptor.forClass(CheckListsEntity.class);
         verify(checkListRepository).save(captor.capture());
-        AddCheckListEntity shopping = captor.getValue();
+        CheckListsEntity shopping = captor.getValue();
         ArgumentCaptor<AddItemsEntity> captor2 =
                 ArgumentCaptor.forClass(AddItemsEntity.class);
         verify(itemRepository, times(items.size())).save(captor2.capture());
@@ -61,7 +61,7 @@ public class AddCheckListServiceTest {
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
         createDTO(dto,"買い物","2026","10","01",items);
-        AddUserEntity user = createUserEntity("abcdefg","qwerty");
+        UsersEntity user = createUserEntity("abcdefg","qwerty");
         when(userRepository.findByUserName("abcdefg"))
                 .thenReturn(user);
         assertThrows(RuntimeException.class, () -> service.addCheckList("abcdefg",dto));
@@ -73,7 +73,7 @@ public class AddCheckListServiceTest {
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
         createDTO(dto,"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","2026","10","1",items);
-        AddUserEntity user = createUserEntity("abcdefg","qwerty");
+        UsersEntity user = createUserEntity("abcdefg","qwerty");
         when(userRepository.findByUserName("abcdefg"))
                 .thenReturn(user);
         assertThrows(RuntimeException.class, () -> service.addCheckList("abcdefg",dto));
@@ -85,7 +85,7 @@ public class AddCheckListServiceTest {
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
         createDTO(dto,"買い物","2026","1","1",items);
-        AddUserEntity user = createUserEntity("abcdefg","qwerty");
+        UsersEntity user = createUserEntity("abcdefg","qwerty");
         when(userRepository.findByUserName("abcdefg"))
                 .thenReturn(user);
         RuntimeException exception = assertThrows(
@@ -100,7 +100,7 @@ public class AddCheckListServiceTest {
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
         createDTO(dto,"買い物","2026","9","31",items);
-        AddUserEntity user = createUserEntity("abcdefg","qwerty");
+        UsersEntity user = createUserEntity("abcdefg","qwerty");
         when(userRepository.findByUserName("abcdefg"))
                 .thenReturn(user);
         RuntimeException exception = assertThrows(
@@ -120,13 +120,13 @@ public class AddCheckListServiceTest {
         item.setItemName(itemName);
         dto.add(item);
     }
-    private AddUserEntity createUserEntity(String userName, String password){
-        AddUserEntity user = new AddUserEntity();
+    private UsersEntity createUserEntity(String userName, String password){
+        UsersEntity user = new UsersEntity();
         user.setUserName(userName);
         user.setPassword(password);
         return user;
     }
-    private void resultCheck(AddCheckListEntity checkList,List<AddItemsEntity> items,String checkListName,LocalDate createdAt,List<String> itemName){
+    private void resultCheck(CheckListsEntity checkList,List<AddItemsEntity> items,String checkListName,LocalDate createdAt,List<String> itemName){
         assertEquals(checkListName,checkList.getCheckListName());
         assertEquals(createdAt,checkList.getCreatedAt());
         for(int i = 0;i<items.size();i++){

@@ -1,7 +1,7 @@
 package com.example.demo.Repository;
 
 import com.example.demo.DTO.TableDTO;
-import com.example.demo.Entity.TableUserEntity;
+import com.example.demo.Entity.UsersEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -10,11 +10,11 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface TableRepository extends JpaRepository<TableUserEntity,Integer> {
+public interface TableRepository extends JpaRepository<UsersEntity,Integer> {
     /*該当するユーザーの全てのチェックリストをdbから取得するメソッドである。*/
     @Query("""
             SELECT new com.example.demo.DTO.TableDTO(c.checkListId,c.checkListName,i.itemId,i.itemName,i.isChecked,c.createdAt)
-            FROM TableUserEntity u
+            FROM UsersEntity u
             JOIN u.checkLists c
             JOIN c.items i
             WHERE u.userName = :userName
@@ -24,7 +24,7 @@ public interface TableRepository extends JpaRepository<TableUserEntity,Integer> 
     /*該当するユーザーのチェックリストが何個あるかを返すメソッドである。*/
     @Query("""
             SELECT COUNT(u)
-            FROM  TableUserEntity u
+            FROM  UsersEntity u
             JOIN u.checkLists c
             WHERE u.userName = :userName
             ORDER BY c.createdAt DESC,c.checkListId
@@ -33,7 +33,7 @@ public interface TableRepository extends JpaRepository<TableUserEntity,Integer> 
     /*該当するユーザーの、検索されたチェックリスト名,年,月,日に一致するチェックリストを検索するメソッドである。*/
     @Query("""
     SELECT new com.example.demo.DTO.TableDTO(c.checkListId,c.checkListName,i.itemId,i.itemName,i.isChecked,c.createdAt)
-    FROM TableUserEntity u
+    FROM UsersEntity u
     JOIN u.checkLists c
     JOIN c.items i
     WHERE u.userName = :userName
@@ -51,7 +51,7 @@ public interface TableRepository extends JpaRepository<TableUserEntity,Integer> 
                                           @Param("day") Integer day);
     @Query("""
     SELECT COUNT(u)
-    FROM TableUserEntity u
+    FROM UsersEntity u
     JOIN u.checkLists c
     WHERE u.userName = :userName
     AND (:keyword IS NULL OR c.checkListName LIKE :keyword)

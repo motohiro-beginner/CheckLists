@@ -30,10 +30,10 @@ public class CheckListsEntity {
     public void setCheckListId(Integer checkListId){
         this.checkListId = checkListId;
     }
-    public HomeUserEntity getUserId(){
+    public UsersEntity getUserId(){
         return user;
     }
-    public void setUserId(HomeUserEntity userId){
+    public void setUserId(UsersEntity userId){
         this.user = userId;
     }
     public String getCheckListName(){
@@ -50,7 +50,7 @@ public class CheckListsEntity {
     }
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private HomeUserEntity user;
+    private UsersEntity user;
     @OneToMany(mappedBy = "checkList")
     private List<ItemsEntity> items;
 }
