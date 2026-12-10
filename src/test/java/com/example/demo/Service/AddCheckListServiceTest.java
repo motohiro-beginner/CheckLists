@@ -3,7 +3,7 @@ package com.example.demo.Service;
 import com.example.demo.DTO.AddCheckListDTO;
 import com.example.demo.DTO.AddItemsDTO;
 import com.example.demo.Entity.CheckListsEntity;
-import com.example.demo.Entity.AddItemsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.AddCheckListRepository;
 import com.example.demo.Repository.AddItemsRepository;
@@ -48,10 +48,10 @@ public class AddCheckListServiceTest {
                 ArgumentCaptor.forClass(CheckListsEntity.class);
         verify(checkListRepository).save(captor.capture());
         CheckListsEntity shopping = captor.getValue();
-        ArgumentCaptor<AddItemsEntity> captor2 =
-                ArgumentCaptor.forClass(AddItemsEntity.class);
+        ArgumentCaptor<ItemsEntity> captor2 =
+                ArgumentCaptor.forClass(ItemsEntity.class);
         verify(itemRepository, times(items.size())).save(captor2.capture());
-        List<AddItemsEntity> fruit = captor2.getAllValues();
+        List<ItemsEntity> fruit = captor2.getAllValues();
         resultCheck(shopping,fruit,"買い物",LocalDate.of(2026,10,1),List.of("りんご","みかん"));
     }
     @Test
@@ -126,7 +126,7 @@ public class AddCheckListServiceTest {
         user.setPassword(password);
         return user;
     }
-    private void resultCheck(CheckListsEntity checkList,List<AddItemsEntity> items,String checkListName,LocalDate createdAt,List<String> itemName){
+    private void resultCheck(CheckListsEntity checkList,List<ItemsEntity> items,String checkListName,LocalDate createdAt,List<String> itemName){
         assertEquals(checkListName,checkList.getCheckListName());
         assertEquals(createdAt,checkList.getCreatedAt());
         for(int i = 0;i<items.size();i++){

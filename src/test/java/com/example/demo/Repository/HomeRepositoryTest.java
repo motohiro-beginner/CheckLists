@@ -30,13 +30,13 @@ public class HomeRepositoryTest {
 
         CheckListsEntity checkLists1 = new CheckListsEntity();
         checkLists1.setCheckListName("買い物");
-        checkLists1.setUserId(user);
+        checkLists1.setUser(user);
         checkLists1.setCreatedAt(nowDate);
         Crepository.save(checkLists1);
 
         CheckListsEntity checkLists2 = new CheckListsEntity();
         checkLists2.setCheckListName("勉強");
-        checkLists2.setUserId(user);
+        checkLists2.setUser(user);
         checkLists2.setCreatedAt(nowDate);
         Crepository.save(checkLists2);
 

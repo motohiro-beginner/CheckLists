@@ -3,7 +3,7 @@ package com.example.demo.Service;
 import com.example.demo.DTO.AddCheckListDTO;
 import com.example.demo.DTO.AddItemsDTO;
 import com.example.demo.Entity.CheckListsEntity;
-import com.example.demo.Entity.AddItemsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.AddCheckListRepository;
 import com.example.demo.Repository.AddItemsRepository;
@@ -41,10 +41,10 @@ public class AddCheckListService {
                 throw new IllegalArgumentException("チェックリストに入力する日付に過去の日付を入力しないでください。");
             }
             checkList.setCreatedAt(createdAt);
-            checkList.setUserEntity(user);
+            checkList.setUser(user);
             checkListRepository.save(checkList);
             for (AddItemsDTO items : dto.getItems()) {
-                AddItemsEntity item = new AddItemsEntity();
+                ItemsEntity item = new ItemsEntity();
                 item.setItemName(items.getItemName());
                 //最初は項目にチェックがされていない状態にするのでfalseにしている。
                 item.setIsChecked(false);

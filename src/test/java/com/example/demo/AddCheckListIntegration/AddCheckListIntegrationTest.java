@@ -1,7 +1,7 @@
 package com.example.demo.AddCheckListIntegration;
 
 import com.example.demo.Entity.CheckListsEntity;
-import com.example.demo.Entity.AddItemsEntity;
+import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.AddCheckListRepository;
 import com.example.demo.Repository.AddItemsRepository;
@@ -82,7 +82,7 @@ public class AddCheckListIntegrationTest {
         assertEquals(11,month);
         Integer day = testDate.getDayOfMonth();
         assertEquals(1,day);
-        List<AddItemsEntity> items = iRepository.findAll();
+        List<ItemsEntity> items = iRepository.findAll();
         List<String> correctName = List.of("りんご","みかん");
         for(String name:correctName) {
             assertThat(items)

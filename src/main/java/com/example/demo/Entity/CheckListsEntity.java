@@ -30,10 +30,10 @@ public class CheckListsEntity {
     public void setCheckListId(Integer checkListId){
         this.checkListId = checkListId;
     }
-    public UsersEntity getUserId(){
+    public UsersEntity getUser(){
         return user;
     }
-    public void setUserId(UsersEntity userId){
+    public void setUser(UsersEntity userId){
         this.user = userId;
     }
     public String getCheckListName(){

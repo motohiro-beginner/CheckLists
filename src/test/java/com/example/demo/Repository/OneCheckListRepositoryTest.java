@@ -67,7 +67,7 @@ public class OneCheckListRepositoryTest {
     }
     private ItemsEntity createItemsEntity(CheckListsEntity checkList,String itemName,boolean isChecked){
         ItemsEntity items = new ItemsEntity();
-        items.setCheckListsEntity(checkList);
+        items.setCheckList(checkList);
         items.setItemName(itemName);
         items.setIsChecked(isChecked);
         return items;

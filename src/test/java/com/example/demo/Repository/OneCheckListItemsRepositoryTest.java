@@ -112,7 +112,7 @@ public class OneCheckListItemsRepositoryTest {
     private void saveItemsEntity(ItemsEntity items,String itemName,boolean isChecked,CheckListsEntity checkList){
         items.setItemName(itemName);
         items.setIsChecked(isChecked);
-        items.setCheckListsEntity(checkList);
+        items.setCheckList(checkList);
         iRepository.save(items);
     }
     private void beforeCheck(ItemsEntity items){

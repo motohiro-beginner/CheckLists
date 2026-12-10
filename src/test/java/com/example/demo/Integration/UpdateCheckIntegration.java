@@ -110,13 +110,13 @@ public class UpdateCheckIntegration {
         CheckListsEntity checkList = new CheckListsEntity();
         checkList.setCheckListName("買い物");
         checkList.setCreatedAt(LocalDate.of(2026,12,1));
-        checkList.setUserId(user);
+        checkList.setUser(user);
         CheckListsEntity savedCheckList = cRepository.save(checkList);
 
         CheckListsEntity checkList2 = new CheckListsEntity();
         checkList2.setCheckListName("勉強");
         checkList2.setCreatedAt(LocalDate.of(2026,12,1));
-        checkList2.setUserId(user);
+        checkList2.setUser(user);
         CheckListsEntity savedCheckList2 = cRepository.save(checkList2);
 
         ItemsEntity item = new ItemsEntity();

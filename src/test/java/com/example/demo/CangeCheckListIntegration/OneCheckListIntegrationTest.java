@@ -126,12 +126,12 @@ public class OneCheckListIntegrationTest {
         ItemsEntity itemsEntity = new ItemsEntity();
         itemsEntity.setItemName("りんご");
         itemsEntity.setIsChecked(true);
-        itemsEntity.setCheckListsEntity(checkListEntity);
+        itemsEntity.setCheckList(checkListEntity);
         ItemsEntity savedItemsEntity = iRepository.save(itemsEntity);
         ItemsEntity itemsEntity2 = new ItemsEntity();
         itemsEntity2.setItemName("みかん");
         itemsEntity2.setIsChecked(false);
-        itemsEntity2.setCheckListsEntity(checkListEntity);
+        itemsEntity2.setCheckList(checkListEntity);
         ItemsEntity savedItemsEntity2 = iRepository.save(itemsEntity2);
         someId.add(savedItemsEntity.getItemId());
         someId.add(savedItemsEntity2.getItemId());

@@ -30,14 +30,14 @@ public class TableRepositoryTest {
         CheckListsEntity checkLists = new CheckListsEntity();
         checkLists.setCheckListId(1);
         checkLists.setCheckListName("買い物");
-        checkLists.setUserEntity(user);
+        checkLists.setUser(user);
         LocalDate date = LocalDate.of(2026,1,1);
         checkLists.setCreatedAt(date);
         Crepository.save(checkLists);
         CheckListsEntity checkLists2 = new CheckListsEntity();
         checkLists2.setCheckListId(2);
         checkLists2.setCheckListName("勉強");
-        checkLists2.setUserEntity(user);
+        checkLists2.setUser(user);
         LocalDate date2 = LocalDate.of(2026,1,2);
         checkLists2.setCreatedAt(date2);
         Crepository.save(checkLists2);
@@ -45,13 +45,13 @@ public class TableRepositoryTest {
         items.setItemId(1);
         items.setItemName("リンゴ");
         items.setIsChecked(true);
-        items.setCheckListsEntity(checkLists);
+        items.setCheckList(checkLists);
         Irepository.save(items);
         ItemsEntity items2 = new ItemsEntity();
         items2.setItemId(2);
         items2.setItemName("数学");
         items2.setIsChecked(false);
-        items2.setCheckListsEntity(checkLists2);
+        items2.setCheckList(checkLists2);
         Irepository.save(items2);
 
         Integer result = repository.existsByUserCheckLists("abcdefg");
@@ -119,14 +119,14 @@ public class TableRepositoryTest {
         CheckListsEntity list = new CheckListsEntity();
         list.setCheckListName(checkListName);
         list.setCreatedAt(createdAt);
-        list.setUserEntity(user);
+        list.setUser(user);
         return Crepository.save(list);
     }
     private ItemsEntity saveItemsEntity(CheckListsEntity list,String itemName,boolean isChecked){
         ItemsEntity items = new ItemsEntity();
         items.setItemName(itemName);
         items.setIsChecked(isChecked);
-        items.setCheckListsEntity(list);
+        items.setCheckList(list);
         return Irepository.save(items);
     }
 }
