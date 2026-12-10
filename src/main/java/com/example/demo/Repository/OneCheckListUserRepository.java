@@ -4,7 +4,9 @@ import com.example.demo.Entity.UsersEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public interface OneCheckListUserRepository extends JpaRepository<UsersEntity,Integer> {
     //該当するcheckListIdかつ該当するuserNameの列を取り出すためのメソッド
     @Query("""

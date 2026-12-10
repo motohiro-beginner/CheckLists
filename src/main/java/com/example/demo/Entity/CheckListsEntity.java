@@ -19,6 +19,7 @@ import java.util.List;
 public class CheckListsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "check_lists_id")
     private Integer checkListId;
     @Column(name = "check_lists_name",nullable = false,unique = true)
     private String checkListName;
