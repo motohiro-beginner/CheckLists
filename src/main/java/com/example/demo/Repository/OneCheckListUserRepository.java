@@ -12,7 +12,7 @@ public interface OneCheckListUserRepository extends JpaRepository<UsersEntity,In
     @Query("""
     SELECT COUNT(*)
     FROM UsersEntity u
-    JOIN u.checkList c
+    JOIN u.checkLists c
     WHERE c.checkListId = :checkListId
     AND u.userName = :userName
 """)

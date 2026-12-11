@@ -47,8 +47,8 @@ public class AddCheckListIntegrationTest {
         String requestJson = """
                 {
                     "checkListName": "買い物",
-                    "year": "2026",
-                    "month": "11",
+                    "year": "2030",
+                    "month": "01",
                     "day": "01",
                     "items": [
                         {
@@ -77,9 +77,9 @@ public class AddCheckListIntegrationTest {
         assertEquals("買い物",checkLists.get(0).getCheckListName());
         LocalDate testDate = checkLists.get(0).getCreatedAt();
         Integer year = testDate.getYear();
-        assertEquals(2026,year);
+        assertEquals(2030,year);
         Integer month = testDate.getMonthValue();
-        assertEquals(11,month);
+        assertEquals(1,month);
         Integer day = testDate.getDayOfMonth();
         assertEquals(1,day);
         List<ItemsEntity> items = iRepository.findAll();
@@ -105,8 +105,8 @@ public class AddCheckListIntegrationTest {
         String requestJson = """
                 {
                     "checkListName": "",
-                    "year": "2026",
-                    "month": "11",
+                    "year": "2030",
+                    "month": "01",
                     "day": "01",
                     "items": [
                         {
@@ -132,8 +132,8 @@ public class AddCheckListIntegrationTest {
         String requestJson = """
                 {
                     "checkListName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    "year": "2026",
-                    "month": "11",
+                    "year": "2030",
+                    "month": "01",
                     "day": "01",
                     "items": [
                         {
@@ -160,7 +160,7 @@ public class AddCheckListIntegrationTest {
                 {
                     "checkListName": "買い物",
                     "year": "aaa",
-                    "month": "11",
+                    "month": "01",
                     "day": "01",
                     "items": [
                         {
@@ -186,7 +186,7 @@ public class AddCheckListIntegrationTest {
         String requestJson = """
                 {
                     "checkListName": "買い物",
-                    "year": "2026",
+                    "year": "2030",
                     "month": "aaa",
                     "day": "01",
                     "items": [
@@ -213,8 +213,8 @@ public class AddCheckListIntegrationTest {
         String requestJson = """
                 {
                     "checkListName": "買い物",
-                    "year": "2026",
-                    "month": "11",
+                    "year": "2030",
+                    "month": "01",
                     "day": "aaa",
                     "items": [
                         {
@@ -241,7 +241,7 @@ public class AddCheckListIntegrationTest {
                 {
                     "checkListName": "買い物",
                     "year": "2026",
-                    "month": "01",
+                    "month": "11",
                     "day": "01",
                     "items": [
                         {
@@ -267,8 +267,8 @@ public class AddCheckListIntegrationTest {
         String requestJson = """
                 {
                     "checkListName": "買い物",
-                    "year": "2026",
-                    "month": "11",
+                    "year": "2030",
+                    "month": "02",
                     "day": "31",
                     "items": [
                         {
@@ -294,8 +294,8 @@ public class AddCheckListIntegrationTest {
         String requestJson = """
                 {
                     "checkListName": "買い物",
-                    "year": "2026",
-                    "month": "11",
+                    "year": "2030",
+                    "month": "01",
                     "day": "01",
                     "items": [
                         {
