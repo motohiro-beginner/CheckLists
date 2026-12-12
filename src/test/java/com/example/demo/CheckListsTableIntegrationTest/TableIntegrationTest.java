@@ -46,7 +46,7 @@ public class TableIntegrationTest {
     @Test
     void 問題なく実行できた場合() throws Exception{
         List<Integer> someId = setRepository();
-        MvcResult result = mvc.perform(post("/Table")
+        MvcResult result = mvc.perform(post("/table")
                 .sessionAttr("userName","abcdefg")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(""))
@@ -107,7 +107,7 @@ public class TableIntegrationTest {
     }
     @Test
     void チェックリストがなかった場合() throws Exception{
-        mvc.perform(post("/Table")
+        mvc.perform(post("/table")
                         .sessionAttr("userName","abcdefg")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(""))
@@ -118,7 +118,7 @@ public class TableIntegrationTest {
     @Test
     void セッション情報が消失していた場合() throws Exception{
         List<Integer> someId = setRepository();
-        mvc.perform(post("/Table")
+        mvc.perform(post("/table")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(""))
                 .andExpect(status().isBadRequest())
