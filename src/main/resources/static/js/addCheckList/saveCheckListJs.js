@@ -41,16 +41,17 @@ async function saveCheckList(){
     const result = await response.json();
     if(result.ok){
         //テスト用
-        console.log("通信成功");
+        /*console.log("通信成功");
         console.log(checkListName);
         console.log(year);
         console.log(month);
         console.log(day);
+         */
         for(const item of items){
             console.log(item);
         }
         initialization()
     }else{
-        alert(result.join("\n"));
+        alert(result);
     }
 }
