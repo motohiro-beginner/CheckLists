@@ -68,8 +68,8 @@ public class SaveCheckListIntegrationTest {
                                     "isChecked": true
                                     }
                                 ],
-                                "year": "2026",
-                                "month": "11",
+                                "year": "2030",
+                                "month": "01",
                                 "day": "01"
                         }
                         """.formatted(
@@ -86,7 +86,7 @@ public class SaveCheckListIntegrationTest {
                     assertThat(checkList.getCheckListName())
                             .isEqualTo("買い物");
                     assertThat(checkList.getCreatedAt())
-                            .isEqualTo(LocalDate.of(2026,11,1));
+                            .isEqualTo(LocalDate.of(2030,1,1));
                 });
         List<ItemsEntity> items = iRepository.findAll();
         assertThat(items)
@@ -135,8 +135,8 @@ public class SaveCheckListIntegrationTest {
                                     "isChecked": true
                                     }
                                 ],
-                                "year": "2026",
-                                "month": "11",
+                                "year": "2030",
+                                "month": "01",
                                 "day": "01"
                         }
                         """.formatted(
@@ -175,8 +175,8 @@ public class SaveCheckListIntegrationTest {
                                     "isChecked": true
                                     }
                                 ],
-                                "year": "2026",
-                                "month": "11",
+                                "year": "2030",
+                                "month": "01",
                                 "day": "01"
                         }
                         """.formatted(
@@ -239,8 +239,8 @@ public class SaveCheckListIntegrationTest {
                                 "checkListName": "買い物",
                                 "items": [],
                                 "newItems": [],
-                                "year": "2026",
-                                "month": "11",
+                                "year": "2030",
+                                "month": "01",
                                 "day": "01"
                         }
                         """.formatted(
@@ -277,8 +277,8 @@ public class SaveCheckListIntegrationTest {
                                     "isChecked": true
                                     }
                                 ],
-                                "year": "2026",
-                                "month": "11",
+                                "year": "2030",
+                                "month": "02",
                                 "day": "31"
                         }
                         """.formatted(
@@ -296,7 +296,7 @@ public class SaveCheckListIntegrationTest {
         uRepository.save(user);
         CheckListsEntity checkListEntity = new CheckListsEntity();
         checkListEntity.setCheckListName("買い物");
-        checkListEntity.setCreatedAt(LocalDate.of(2026,11,1));
+        checkListEntity.setCreatedAt(LocalDate.of(2030,2,1));
         checkListEntity.setUser(user);
         CheckListsEntity savedCheckListEntity = cRepository.save(checkListEntity);
         List<Integer> someId = new ArrayList<>();
