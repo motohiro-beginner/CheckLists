@@ -60,26 +60,26 @@ public class HomeIntegrationTest {
                 [
                     {
                         "checkListId": "%s",
-                        "checkListName": "勉強",
+                        "checkListName": "買い物",
                         "items": [
                             {
                             "itemId": "%s",
-                            "itemName": "国語",
+                            "itemName": "りんご",
                             "isChecked": true
                             },
                             {
                             "itemId": "%s",
-                            "itemName": "数学",
+                            "itemName": "いちご",
                             "isChecked": false
                             }
                         ],
-                        "createdAt": "2026/11/07"
+                        "createdAt": "2026/12/12"
                     }
                 ]
                 """.formatted(
-                        someId.get(1),
-                        someId.get(4),
-                        someId.get(5)
+                        someId.get(0),
+                        someId.get(2),
+                        someId.get(3)
                 ),
                 response,
                 JSONCompareMode.STRICT
@@ -124,13 +124,13 @@ public class HomeIntegrationTest {
 
         CheckListsEntity checkList = new CheckListsEntity();
         checkList.setCheckListName("買い物");
-        checkList.setCreatedAt(LocalDate.of(2026,12,1));
+        checkList.setCreatedAt(LocalDate.of(2026,12,12));
         checkList.setUser(user);
         CheckListsEntity savedCheckList = cRepository.save(checkList);
 
         CheckListsEntity checkList2 = new CheckListsEntity();
         checkList2.setCheckListName("勉強");
-        checkList2.setCreatedAt(LocalDate.of(2026,12,1));
+        checkList2.setCreatedAt(LocalDate.of(2026,12,13));
         checkList2.setUser(user);
         CheckListsEntity savedCheckList2 = cRepository.save(checkList2);
 
