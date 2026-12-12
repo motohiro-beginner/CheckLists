@@ -1,7 +1,6 @@
 package com.example.demo.Service;
 
 import com.example.demo.DTO.AddCheckListDTO;
-import com.example.demo.DTO.AddItemsDTO;
 import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Entity.UsersEntity;
@@ -43,9 +42,9 @@ public class AddCheckListService {
             checkList.setCreatedAt(createdAt);
             checkList.setUser(user);
             checkListRepository.save(checkList);
-            for (AddItemsDTO items : dto.getItems()) {
+            for (String items : dto.getItems()) {
                 ItemsEntity item = new ItemsEntity();
-                item.setItemName(items.getItemName());
+                item.setItemName(items);
                 //最初は項目にチェックがされていない状態にするのでfalseにしている。
                 item.setIsChecked(false);
                 item.setCheckList(checkList);

@@ -1,7 +1,6 @@
 package com.example.demo.Service;
 
 import com.example.demo.DTO.AddCheckListDTO;
-import com.example.demo.DTO.AddItemsDTO;
 import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Entity.UsersEntity;
@@ -35,11 +34,11 @@ public class AddCheckListServiceTest {
     AddCheckListService service;
     @Test
     void 問題なく実行できた場合(){
-        List<AddItemsDTO> items = new ArrayList<>();
+        List<String> items = new ArrayList<>();
         createItemsDTO(items,"りんご");
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
-        createDTO(dto,"買い物","2026","10","1",items);
+        createDTO(dto,"買い物","2030","01","01",items);
         UsersEntity user = createUserEntity("abcdefg","qwerty");
         when(userRepository.findByUserName("abcdefg"))
                 .thenReturn(user);
@@ -52,11 +51,11 @@ public class AddCheckListServiceTest {
                 ArgumentCaptor.forClass(ItemsEntity.class);
         verify(itemRepository, times(items.size())).save(captor2.capture());
         List<ItemsEntity> fruit = captor2.getAllValues();
-        resultCheck(shopping,fruit,"買い物",LocalDate.of(2026,10,1),List.of("りんご","みかん"));
+        resultCheck(shopping,fruit,"買い物",LocalDate.of(2030,1,1),List.of("りんご","みかん"));
     }
     @Test
     void 項目名が５０文字を超えていた場合(){
-        List<AddItemsDTO> items = new ArrayList<>();
+        List<String> items = new ArrayList<>();
         createItemsDTO(items,"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
@@ -68,7 +67,7 @@ public class AddCheckListServiceTest {
     }
     @Test
     void チェックリスト名が５０文字を超えていた場合(){
-        List<AddItemsDTO> items = new ArrayList<>();
+        List<String> items = new ArrayList<>();
         createItemsDTO(items,"りんご");
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
@@ -80,7 +79,7 @@ public class AddCheckListServiceTest {
     }
     @Test
     void 入力された日付が過去の日付だった場合(){
-        List<AddItemsDTO> items = new ArrayList<>();
+        List<String> items = new ArrayList<>();
         createItemsDTO(items,"りんご");
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
@@ -95,7 +94,7 @@ public class AddCheckListServiceTest {
     }
     @Test
     void 入力された日付が実在しない日付だった場合(){
-        List<AddItemsDTO> items = new ArrayList<>();
+        List<String> items = new ArrayList<>();
         createItemsDTO(items,"りんご");
         createItemsDTO(items,"みかん");
         AddCheckListDTO dto = new AddCheckListDTO();
@@ -108,17 +107,15 @@ public class AddCheckListServiceTest {
                 () -> service.addCheckList("abcdefg",dto));
         errorCheck(exception,"実在しない日付が入力されています。");
     }
-    private void createDTO(AddCheckListDTO dto, String checkListName,String year,String month,String day, List<AddItemsDTO> items){
+    private void createDTO(AddCheckListDTO dto, String checkListName,String year,String month,String day, List<String> items){
         dto.setCheckListName(checkListName);
         dto.setYear(year);
         dto.setMonth(month);
         dto.setDay(day);
         dto.setItems(items);
     }
-    private void createItemsDTO(List<AddItemsDTO> dto,String itemName){
-        AddItemsDTO item = new AddItemsDTO();
-        item.setItemName(itemName);
-        dto.add(item);
+    private void createItemsDTO(List<String> dto,String itemName){
+        dto.add(itemName);
     }
     private UsersEntity createUserEntity(String userName, String password){
         UsersEntity user = new UsersEntity();

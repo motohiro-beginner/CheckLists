@@ -24,7 +24,7 @@ public class AddCheckListDTO {
     private String day;
     @NotNull
     @Valid
-    private List<AddItemsDTO> items;
+    private List<String> items;
     public AddCheckListDTO(){}
     public String getCheckListName(){
         return checkListName;
@@ -32,10 +32,10 @@ public class AddCheckListDTO {
     public void setCheckListName(String checkListName){
         this.checkListName = checkListName;
     }
-    public List<AddItemsDTO> getItems(){
+    public List<String> getItems(){
         return List.copyOf(items);
     }
-    public void setItems(List<AddItemsDTO> items){
+    public void setItems(List<String> items){
         this.items = List.copyOf(items);
     }
     public String getYear(){

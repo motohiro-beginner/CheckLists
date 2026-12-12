@@ -1,7 +1,6 @@
 package com.example.demo.Controller;
 
 import com.example.demo.DTO.AddCheckListDTO;
-import com.example.demo.DTO.AddItemsDTO;
 import com.example.demo.Service.AddCheckListService;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -11,7 +10,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -46,12 +44,8 @@ public class AddCheckListControllerTest {
                              "month": "10",
                              "day": "01",
                              "items": [
-                             {
-                             "itemName": "りんご"
-                             },
-                             {
-                             "itemName": "みかん"
-                             }
+                              "りんご",
+                              "みかん"
                              ]
                              }
                              """))
@@ -62,11 +56,7 @@ public class AddCheckListControllerTest {
             correctDTO.setYear("2027");
             correctDTO.setMonth("10");
             correctDTO.setDay("01");
-            AddItemsDTO itemsDTO = new AddItemsDTO();
-            itemsDTO.setItemName("りんご");
-            AddItemsDTO itemsDTO2 = new AddItemsDTO();
-            itemsDTO2.setItemName("みかん");
-            correctDTO.setItems(List.of(itemsDTO,itemsDTO2));
+            correctDTO.setItems(List.of("りんご","みかん"));
             argumentCheck(
                     userName.getValue(),
                     dto.getValue(),
@@ -92,14 +82,8 @@ public class AddCheckListControllerTest {
                              "month": "11",
                              "day": "01",
                              "items": [
-                             {
-                             "itemName": "りんご",
-                             "isChecked": true
-                             },
-                             {
-                             "itemName": "みかん",
-                             "isChecked": false
-                             }
+                              "りんご",
+                              "みかん"
                              ]
                              }
                              """))
@@ -121,14 +105,8 @@ public class AddCheckListControllerTest {
                              "month": "11",
                              "day": "01",
                              "items": [
-                             {
-                             "itemName": "りんご",
-                             "isChecked": true
-                             },
-                             {
-                             "itemName": "みかん",
-                             "isChecked": false
-                             }
+                              "りんご",
+                              "みかん"
                              ]
                              }
                              """))
@@ -142,7 +120,7 @@ public class AddCheckListControllerTest {
         assertEquals(userName,correctUserName);
         assertEquals(dto.getCheckListName(),correctDTO.getCheckListName());
         for(int i=0;i<dto.getItems().size();i++){
-            assertEquals(dto.getItems().get(i).getItemName(),correctDTO.getItems().get(i).getItemName());
+            assertEquals(dto.getItems().get(i),correctDTO.getItems().get(i));
         }
         assertEquals(dto.getYear(),correctDTO.getYear());
         assertEquals(dto.getMonth(),correctDTO.getMonth());
