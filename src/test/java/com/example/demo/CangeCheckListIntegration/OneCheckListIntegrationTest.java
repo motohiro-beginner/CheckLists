@@ -49,7 +49,7 @@ public class OneCheckListIntegrationTest {
     @Test
     void チェックリスト表示テスト() throws Exception{
         List<Integer> someId = setUserRepository();
-        MvcResult result = mockMvc.perform(post("/showOneCheckList/{checkListId}",1)
+        MvcResult result = mockMvc.perform(post("/showOneCheckList/{checkListId}",someId.get(0))
                 .sessionAttr("userName","abcdefg")
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
