@@ -82,7 +82,7 @@ public class SearchIntegrationTest {
                             "isChecked": false
                             }
                         ],
-                        "createdAt": "2026/12/02"
+                        "createdAt": "2030/01/02"
                     },
                     {
                         "checkListId": "%s",
@@ -99,7 +99,7 @@ public class SearchIntegrationTest {
                             "isChecked": false
                             }
                         ],
-                        "createdAt": "2026/12/01"
+                        "createdAt": "2030/01/01"
                     }
                 ]
                 """.formatted(
@@ -153,7 +153,7 @@ public class SearchIntegrationTest {
                             "isChecked": false
                             }
                         ],
-                        "createdAt": "2026/12/01"
+                        "createdAt": "2030/01/01"
                     }
                 ]
                 """.formatted(
@@ -175,8 +175,8 @@ public class SearchIntegrationTest {
                                 """
                                 {
                                 "searchName": "",
-                                "yearSearch": "2026",
-                                "monthSearch": "12",
+                                "yearSearch": "2030",
+                                "monthSearch": "01",
                                 "daySearch": "02"
                                 }
                                 """
@@ -204,7 +204,7 @@ public class SearchIntegrationTest {
                             "isChecked": false
                             }
                         ],
-                        "createdAt": "2026/12/02"
+                        "createdAt": "2030/01/02"
                     }
                 ]
                 """.formatted(
@@ -290,13 +290,13 @@ public class SearchIntegrationTest {
 
         CheckListsEntity checkList = new CheckListsEntity();
         checkList.setCheckListName("買い物");
-        checkList.setCreatedAt(LocalDate.of(2026,12,1));
+        checkList.setCreatedAt(LocalDate.of(2030,1,1));
         checkList.setUser(user);
         CheckListsEntity savedCheckList = cRepository.save(checkList);
 
         CheckListsEntity checkList2 = new CheckListsEntity();
         checkList2.setCheckListName("勉強");
-        checkList2.setCreatedAt(LocalDate.of(2026,12,2));
+        checkList2.setCreatedAt(LocalDate.of(2030,1,2));
         checkList2.setUser(user);
         CheckListsEntity savedCheckList2 = cRepository.save(checkList2);
 
