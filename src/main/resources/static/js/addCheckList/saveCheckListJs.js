@@ -38,8 +38,8 @@ async function saveCheckList(){
             items
         })
     });
-    const result = await response.json();
-    if(result.ok){
+    
+    if(response.ok){
         //テスト用
         /*console.log("通信成功");
         console.log(checkListName);
@@ -47,11 +47,14 @@ async function saveCheckList(){
         console.log(month);
         console.log(day);
          */
+        /*
         for(const item of items){
             console.log(item);
         }
+        */
         initialization()
     }else{
+        const result = await response.json();
         alert(result);
     }
 }

@@ -23,7 +23,7 @@ public class AddCheckListDTO {
     @Pattern(regexp = "^(0[1-9]|1[0-9]|2[0-9]|3[0-1])$")
     private String day;
     @NotNull
-    @Valid
+    @Size(min = 1)
     private List<String> items;
     public AddCheckListDTO(){}
     public String getCheckListName(){
