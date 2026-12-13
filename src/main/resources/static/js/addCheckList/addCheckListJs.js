@@ -57,10 +57,5 @@ function createCheckList(){
 }
 createCheckList();
 element(document,"#backBtn",HTMLButtonElement).addEventListener("click",()=>{
-    tableTransition();
+    window.location.href = "/tableTransition";
 });
-async function tableTransition(){
-    await fetch("/tableTransition",{
-        method: "GET"
-    });
-}
