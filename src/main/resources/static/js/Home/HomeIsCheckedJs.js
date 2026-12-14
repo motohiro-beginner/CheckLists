@@ -6,7 +6,7 @@ export async function checkItem(/**@type {HTMLInputElement}*/ItemCheckBox){
     if(!(cardRow instanceof HTMLDivElement)){
         throw new Error(cardRow);
     }
-    const itemId = cardRow.dataset.itemId;
+    const itemId = Number(cardRow.dataset.itemId);
     const response = await fetch("/updateCheck",{
         method: "POST",
         headers: {
@@ -29,7 +29,7 @@ export async function checkItem(/**@type {HTMLInputElement}*/ItemCheckBox){
         });
     }
     if(!response.ok){
-        const result = await response.json();
+        const result = await response.text();
         alert(result);
     }
 }

@@ -21,7 +21,7 @@ export function addItem(itemColumns){
  * itemFontSizeはitemName欄に文字を入力された後文字の大きさを調整する関数である。
  */
 /**
- * @param {HTMLDivElement} itemName
+ * @param {HTMLInputElement} itemName
  */
 export function itemFontSize(itemName){
     const width = itemName.clientWidth;

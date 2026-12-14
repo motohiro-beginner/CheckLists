@@ -64,7 +64,7 @@ export function checkListsTable(/**@type {TableViewDTO[]} */checkLists){
         const card = document.createElement("div");
         card.classList.add("card");
         card.dataset.checkListId = checkList.checkListId;
-        card.addEventListener("click",() =>{
+        card.addEventListener("click",() => {
             const id = card.dataset.checkListId;
             window.location.href = `/changeCheckList/${id}`;
         });

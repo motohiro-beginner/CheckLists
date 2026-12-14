@@ -1,6 +1,7 @@
 //@ts-check
 import { element } from "./helperJs.js";
-import {itemFontSize} from "./addItemJs";
+import {addItem, itemFontSize} from "./addItemJs.js";
+import {deleteItem} from "./deleteItemJs.js";
 /**initializationは保存が終わった後、チェックリスト作成画面を初期状態に戻す関数である。*/
 export function initialization(){
     //ここから次の空行のところまでは項目欄のところを初期化する
@@ -19,6 +20,26 @@ export function initialization(){
     const addAndDelete = document.createElement("div");
     addAndDelete.classList.add("addAndDelete");
     itemColumns.appendChild(addAndDelete);
+    const addBtn = document.createElement("button");
+    addBtn.classList.add("addBtn");
+    addBtn.addEventListener("click",() => {
+        addItem(itemColumns);
+    });
+    addAndDelete.appendChild(addBtn);
+    const addIcon = document.createElement("span");
+    addIcon.textContent = "add";
+    addIcon.classList.add("material-symbols-outlined");
+    addBtn.appendChild(addIcon);
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("deleteBtn");
+    deleteBtn.addEventListener("click",() => {
+        deleteItem(itemColumns);
+    })
+    addAndDelete.appendChild(deleteBtn);
+    const deleteIcon = document.createElement("span");
+    deleteIcon.textContent = "remove";
+    deleteIcon.classList.add("material-symbols-outlined");
+    deleteBtn.appendChild(deleteIcon);
 
     //チェックリスト名,年月日を初期化する
     const checkListName = element(document,".checkListName",HTMLInputElement);

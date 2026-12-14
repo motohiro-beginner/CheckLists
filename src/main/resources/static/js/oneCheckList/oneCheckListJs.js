@@ -17,7 +17,6 @@ import { oneCheckListFakeFetch } from "../../test/oneCheckListFakeFetchJs.js";
  * @property {boolean} isChecked
  */
 async function oneCheckList(){
-    /*
     const id = window.location.pathname.split("/").pop();
     const response = await fetch(`showOneCheckList/${id}`, {
         method: "POST",
@@ -26,14 +25,13 @@ async function oneCheckList(){
         },
         body: JSON.stringify({})
     });
-    */
-    const response = await oneCheckListFakeFetch();
+    //const response = await oneCheckListFakeFetch();
     if(response.ok){
         /**@type {OneCheckListViewDTO} */
         const checkList = await response.json();
         console.log(checkList);
         displayCheckList(checkList);
-    }else if(response.status == 400){
+    }else if(response.status === 400){
         /**@type {string} */
         const message = await response.json();
         alert(message);

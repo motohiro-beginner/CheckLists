@@ -43,7 +43,7 @@ public class ScreenTransitionController {
     //changeCheckList画面に遷移,idを受け取って特定のチェックリストを表示するために{id}がある。
     @GetMapping("/changeCheckList/{id}")
     public String changeCheckList(){
-        return "changeCheckList";
+        return "oneCheckList";
     }
     //addCheckList画面に遷移
     @GetMapping("/addCheckList")

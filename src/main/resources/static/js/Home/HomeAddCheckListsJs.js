@@ -73,7 +73,7 @@ function addItems(/**@type {HomeItemsViewDTO[]}*/items,/**@type {HTMLDivElement}
                 cardRow.classList.add("cardRow");
                 //cardRowにはチェックリストの項目とそれに対応するチェックボックスが入る。
                 const item = document.createElement("div");
-                cardRow.dataset.itemId = item.itemId;
+                cardRow.dataset.itemId = items.itemId;
                 item.classList.add("item");
                 item.textContent = items.itemName;
                 //itemFontSizeにはitemの項目の文字の大きさを調整する関数である。
