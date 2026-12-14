@@ -47,6 +47,7 @@ public class SaveCheckListService {
             Integer checkListId = Integer.parseInt(dto.getCheckListId());
             checkList.setCheckListId(checkListId);
             checkList.setCheckListName(dto.getCheckListName());
+            checkList.setUser(uRepository.findByUserName(userName));
             //DTOではStringで受け取った日付をLocalDateに変換する。
             Integer year = Integer.parseInt(dto.getYear());
             Integer month = Integer.parseInt(dto.getMonth());

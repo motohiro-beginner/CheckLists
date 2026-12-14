@@ -17,4 +17,5 @@ public interface OneCheckListUserRepository extends JpaRepository<UsersEntity,In
     AND u.userName = :userName
 """)
     Integer existsByCheckListIdAndUserName(@Param("checkListId") Integer checkListId,@Param("userName") String userName);
+    UsersEntity findByUserName(String userName);
 }

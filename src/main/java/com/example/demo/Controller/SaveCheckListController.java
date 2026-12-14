@@ -17,7 +17,7 @@ public class SaveCheckListController {
         this.service = service;
     }
     /*saveCheckListはfetch通信で変更されたデータを受け取り、DBに保存する。*/
-    @PostMapping("/saveCheckListName")
+    @PostMapping("/saveCheckList")
     public ResponseEntity<?> saveCheckList(
             @Valid @RequestBody SaveCheckListDTO dto,
             HttpSession session

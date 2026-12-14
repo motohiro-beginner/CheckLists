@@ -18,7 +18,7 @@ import { oneCheckListFakeFetch } from "../../test/oneCheckListFakeFetchJs.js";
  */
 async function oneCheckList(){
     const id = window.location.pathname.split("/").pop();
-    const response = await fetch(`showOneCheckList/${id}`, {
+    const response = await fetch(`/showOneCheckList/${id}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -33,7 +33,7 @@ async function oneCheckList(){
         displayCheckList(checkList);
     }else if(response.status === 400){
         /**@type {string} */
-        const message = await response.json();
+        const message = await response.text();
         alert(message);
     }else{
         throw new Error("Fetch通信の応答にてエラー発生");
