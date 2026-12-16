@@ -82,4 +82,10 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
             day
         })
     });
+    if(response.ok){
+        alert("チェックリストが変更されました。");
+    }else if(response.status === 400){
+        const result = await response.text();
+        alert(result);
+    }
 }

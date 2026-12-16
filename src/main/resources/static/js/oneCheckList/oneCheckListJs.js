@@ -29,7 +29,7 @@ async function oneCheckList(){
     if(response.ok){
         /**@type {OneCheckListViewDTO} */
         const checkList = await response.json();
-        console.log(checkList);
+        //console.log(checkList);
         displayCheckList(checkList);
     }else if(response.status === 400){
         /**@type {string} */
