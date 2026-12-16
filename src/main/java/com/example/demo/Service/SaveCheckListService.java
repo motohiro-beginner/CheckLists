@@ -36,7 +36,9 @@ public class SaveCheckListService {
                 }
             }
             //チェックリスト本体を保存する。
-            CheckListsEntity checkList = new CheckListsEntity();
+            CheckListsEntity checkList = cRepository.findById(Integer.parseInt(dto.getCheckListId()))
+                    .orElseThrow(() ->
+                            new IllegalArgumentException("チェックリストがありません。"));
             /*テスト用コード
             System.out.println(dto.getCheckListId());
             System.out.println(dto.getCheckListName());
@@ -65,18 +67,24 @@ public class SaveCheckListService {
             }
             //チェックリストに含まれる各項目を保存する。
             for (SaveItemsDTO item : dto.getItems()) {
-                if(iRepository.existsByItemIdAndcheckListId(Integer.parseInt(item.getItemId()),Integer.parseInt(dto.getCheckListId())) <= 0){
+                Integer itemId = Integer.parseInt(item.getItemId());
+                if(iRepository.existsByItemIdAndcheckListId(itemId,Integer.parseInt(dto.getCheckListId())) <= 0){
                     throw new IllegalArgumentException("参照する項目にアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
                 }
-                ItemsEntity oneItem = new ItemsEntity();
-                Integer itemId = Integer.parseInt(item.getItemId());
+                //項目を取得してそこから変更する
+                ItemsEntity oneItem = iRepository.findById(itemId)
+                        .orElseThrow(() ->
+                                new IllegalArgumentException("項目がありません。")
+                        );
                 oneItem.setItemId(itemId);
                 oneItem.setItemName(item.getItemName());
                 oneItem.setIsChecked(item.getIsChecked());
                 iRepository.save(oneItem);
             }
+            //新しく作成された項目を保存する
             for(NewItemsDTO item:dto.getNewItems()){
                 ItemsEntity newItem = new ItemsEntity();
+                newItem.setCheckList(checkList);
                 newItem.setItemName(item.getItemName());
                 newItem.setIsChecked(item.getIsChecked());
                 iRepository.save(newItem);

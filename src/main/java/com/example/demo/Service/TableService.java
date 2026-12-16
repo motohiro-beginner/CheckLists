@@ -52,7 +52,7 @@ public class TableService {
         String checkListName = null;
         List<TableItemsViewDTO> items = new ArrayList<>();
         String createdAt = null;
-        String prev = null;
+        Integer prev = null;
         for (TableDTO column : dto) {
             if (prev == null) {
                 //最初の繰り返しのときにこの部分を実行する。
@@ -60,7 +60,7 @@ public class TableService {
                 checkListName = column.getCheckListName();
                 createdAt = column.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
                 items.add(new TableItemsViewDTO(column.getItemId().toString(),column.getItemName(), column.getIsChecked()));
-            } else if (!(prev.equals(column.getCheckListName()))) {
+            } else if (!(prev.equals(column.getCheckListId()))) {
                 //checkListNameの名前が変わったタイミングでTableViewDTOを作り、viewDtoに代入する。
                 viewDto.add(new TableViewDTO(checkListId,checkListName, items, createdAt));
                 checkListId = column.getCheckListId().toString();
@@ -72,7 +72,7 @@ public class TableService {
                 //itemsには一つのチェックリストの項目が入る。一つのチェックリストに１つ以上の項目が入る。
                 items.add(new TableItemsViewDTO(column.getItemId().toString(),column.getItemName(), column.getIsChecked()));
             }
-                prev = column.getCheckListName();
+                prev = column.getCheckListId();
         }
         viewDto.add(new TableViewDTO(checkListId,checkListName, items, createdAt));
         return viewDto;
