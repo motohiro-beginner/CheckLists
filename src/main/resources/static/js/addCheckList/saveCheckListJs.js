@@ -8,20 +8,20 @@ saveBtn.addEventListener("click",() => {
     saveCheckList();
 });
 /**saveCheckListは書き込まれたチェックリストの情報を保存するためのメソッドである。 */
-async function saveCheckList(){
-    const checkListName = element(document,".checkListName",HTMLInputElement).value;
-    const year = element(document,".year",HTMLInputElement).value;
-    const month = element(document,".month",HTMLInputElement).value;
-    const day = element(document,".day",HTMLInputElement).value;
-    const itemName = allElement(document,".itemName",HTMLInputElement);
+async function saveCheckList() {
+    const checkListName = element(document, ".checkListName", HTMLInputElement).value;
+    const year = element(document, ".year", HTMLInputElement).value;
+    const month = element(document, ".month", HTMLInputElement).value;
+    const day = element(document, ".day", HTMLInputElement).value;
+    const itemName = allElement(document, ".itemName", HTMLInputElement);
     let items =
-    /**@type {string[]}*/
-    ([]);
+        /**@type {string[]}*/
+        ([]);
     itemName.forEach(item => {
         items.push(/**@type {string}*/item.value);
     });
-    const checkResult = inputCheck(checkListName,year,month,day,items);
-    if(checkResult.problem){
+    const checkResult = inputCheck(checkListName, year, month, day, items);
+    if (checkResult.problem) {
         alert(checkResult.caution.join("\n"));
         return;
     }
@@ -38,8 +38,8 @@ async function saveCheckList(){
             items
         })
     });
-    
-    if(response.ok){
+
+    if (response.ok) {
         //テスト用
         /*console.log("通信成功");
         console.log(checkListName);
@@ -53,6 +53,16 @@ async function saveCheckList(){
         }
         */
         initialization()
+    }else if(response.status() === 401){
+        const result = await response.text();
+        alert(result);
+        await fetch("/logOut",{
+            method: "POST",
+            headers: {
+               "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
+        });
     }else{
         const result = await response.json();
         alert(result);
