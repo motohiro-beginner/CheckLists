@@ -31,10 +31,20 @@ async function oneCheckList(){
         const checkList = await response.json();
         //console.log(checkList);
         displayCheckList(checkList);
-    }else if(response.status === 400){
+    }else if(response.status === 400) {
         /**@type {string} */
         const message = await response.text();
         alert(message);
+    }else if(response.status === 401){
+        const message = await response.text();
+        alert(message);
+        await fetch("/logOut",{
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({})
+        });
     }else{
         throw new Error("Fetch通信の応答にてエラー発生");
     }

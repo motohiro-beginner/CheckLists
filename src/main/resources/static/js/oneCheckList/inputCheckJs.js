@@ -42,6 +42,9 @@ export function inputCheck(/**@type {string}*/checkListName,/**@type {string} */
     if(day.trim() === ""){
         nonDayNull = false;
     }
+    if(!nonYearNull && !nonMonthNull && !nonDayNull){
+        caution.push("年月日は全て入力してください。")
+    }
     if((!(regex.test(year)) && nonYearNull) || (!(regex.test(month)) && nonMonthNull) || (!(regex.test(day)) && nonDayNull)){
         caution.push("半角数字で入力してください。");
         problem = true;

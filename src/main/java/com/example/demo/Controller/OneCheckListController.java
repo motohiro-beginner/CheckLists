@@ -27,7 +27,7 @@ public class OneCheckListController {
                 OneCheckListViewDTO view = service.findOneCheckList(checkListId, (String) session.getAttribute("userName"));
                 return ResponseEntity.ok(view);
             } else {
-                return ResponseEntity.badRequest().body("ユーザー名が消失したため、ログイン画面に戻りました。");
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("ユーザー名が消失したため、ログイン画面に戻りました。");
             }
         }catch(RuntimeException e){
             return ResponseEntity.badRequest().body(e.getMessage());
