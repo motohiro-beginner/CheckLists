@@ -53,16 +53,10 @@ async function saveCheckList() {
         }
         */
         initialization()
-    }else if(response.status() === 401){
+    }else if(response.status === 401){
         const result = await response.text();
         alert(result);
-        await fetch("/logOut",{
-            method: "POST",
-            headers: {
-               "Content-Type": "application/json"
-            },
-            body: JSON.stringify({})
-        });
+        window.location.href = "/loginTransition";
     }else{
         const result = await response.json();
         alert(result);

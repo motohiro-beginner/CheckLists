@@ -32,7 +32,7 @@ async function table(){
         const caution = await response.text();
         alert(caution);
         window.location.href ="/Login";
-    }else if(response.status === 204){
+    }else if(response.status === 204) {
         responseNotFound();
     }else if(response.ok){
         //console.log("3");
