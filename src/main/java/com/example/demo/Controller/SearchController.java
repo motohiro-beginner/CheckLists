@@ -33,7 +33,7 @@ public class SearchController {
                     return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
                 }
             } else {
-                return ResponseEntity.badRequest().body("ユーザー名が消失したためログイン画面に戻りました。");
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("ユーザー名が消失したためログイン画面に戻りました。");
             }
         }catch(RuntimeException e){
             return ResponseEntity.badRequest().body(e.getMessage());

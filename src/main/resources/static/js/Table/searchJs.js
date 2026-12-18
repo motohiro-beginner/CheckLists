@@ -92,9 +92,13 @@ async function search(){
     }else if(response.status === 204){
         searchNotFound();
         console.log("searchNotFound");
-    }else if(response.status === 400){
-        const caution = await response.json();
-        alert(caution.join("\n"));
+    }else if(response.status === 400) {
+        const caution = await response.text();
+        alert(caution);
+    }else if(response.status === 401){
+        const caution = await response.text();
+        alert(caution);
+        window.location.href = "/loginTransition";
     }else{
         throw new Error("Fetch通信の応答にてError発生");
     }
