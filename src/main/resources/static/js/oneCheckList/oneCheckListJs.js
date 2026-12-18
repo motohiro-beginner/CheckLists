@@ -38,13 +38,7 @@ async function oneCheckList(){
     }else if(response.status === 401){
         const message = await response.text();
         alert(message);
-        await fetch("/logOut",{
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({})
-        });
+        window.location.href = "/loginTransition"
     }else{
         throw new Error("Fetch通信の応答にてエラー発生");
     }
