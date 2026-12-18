@@ -90,5 +90,6 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
     }else if(response.status === 401){
         const result = await response.text();
         alert(result);
+        window.location.href = "/saveCheckList";
     }
 }
