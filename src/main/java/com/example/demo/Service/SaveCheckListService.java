@@ -6,6 +6,7 @@ import com.example.demo.Entity.ItemsEntity;
 import com.example.demo.Repository.OneCheckListItemsRepository;
 import com.example.demo.Repository.OneCheckListRepository;
 import com.example.demo.Repository.OneCheckListUserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Transactional
 public class SaveCheckListService {
     private OneCheckListUserRepository uRepository;
     private OneCheckListRepository cRepository;
@@ -91,13 +93,16 @@ public class SaveCheckListService {
             }
             //データベースに保存されているとある項目の情報が更新された項目の中に無かった場合、その項目を削除する。
             //具体的にはデータベースから取得したitemIdとdtoの中のitemIdを突き合わせる。
-            List<Integer> oldItems = iRepository.findItemIdBycheckListId(Integer.parseInt(dto.getCheckListId()));
+            List<ItemsEntity> oldItemsName = iRepository.findByCheckListId(Integer.parseInt(dto.getCheckListId()));
             List<Integer> someItemId = new ArrayList<>();
             for(SaveItemsDTO saveDTO:dto.getItems()){
                 someItemId.add(Integer.parseInt(saveDTO.getItemId()));
             }
-            for(Integer oldItem:oldItems){
-                if(!someItemId.contains(oldItem)){
+            for(NewItemsDTO saveDTO:dto.getNewItems()){
+
+            }
+            for(ItemsEntity oldItem:oldItemsName){
+                if(!someItemId.contains(oldItem.)){
                     iRepository.deleteItemsByItemId(oldItem);
                 }
             }

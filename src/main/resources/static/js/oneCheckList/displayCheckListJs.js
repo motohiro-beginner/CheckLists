@@ -189,7 +189,5 @@ function itemFontSize(/**@type {HTMLDivElement} */itemName){
     itemName.style.fontSize = `${fontSize}px`;
 }
 export async function tableTransition(){
-    await fetch("/tableTransition",{
-        method: "GET"
-    });
+    window.location.href = "/tableTransition";
 }

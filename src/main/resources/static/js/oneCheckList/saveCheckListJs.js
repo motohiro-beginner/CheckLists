@@ -47,7 +47,7 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
     });
     const input = inputCheck(checkListName,year,month,day,items,newItems);
     if(input.problem){
-        alert(input.caution.join("/n"));
+        alert(input.caution.join("\n"));
         return;
     }
     /*テストのためのコード

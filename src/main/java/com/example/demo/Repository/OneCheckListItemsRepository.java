@@ -12,12 +12,12 @@ import java.util.List;
 @Repository
 public interface OneCheckListItemsRepository extends JpaRepository<ItemsEntity,Integer> {
     @Modifying(clearAutomatically = true)
-    @Query("DELETE FROM ItemsEntity o WHERE o.checkList.checkListId = :id")
+    @Query("DELETE FROM ItemsEntity i WHERE i.checkList.checkListId = :id")
     Integer deleteItems(@Param("id") Integer id);
-    @Query("SELECT o.itemId FROM ItemsEntity o WHERE o.checkList.checkListId = :id")
-    List<Integer> findItemIdBycheckListId(@Param("id") Integer id);
+    @Query("SELECT i FROM ItemsEntity i WHERE i.checkList.checkListId = :id")
+    List<ItemsEntity> findByCheckListId(@Param("id") Integer id);
     @Modifying(clearAutomatically = true)
-    @Query("DELETE FROM ItemsEntity o WHERE o.itemId = :id")
+    @Query("DELETE FROM ItemsEntity i WHERE i.itemId = :id")
     Integer deleteItemsByItemId(@Param("id") Integer id);
     @Query("SELECT COUNT(*) FROM ItemsEntity i JOIN i.checkList c WHERE i.itemId = :itemId AND c.checkListId = :checkListId")
     Integer existsByItemIdAndcheckListId(@Param("itemId") Integer itemId,@Param("checkListId") Integer checkListId);
