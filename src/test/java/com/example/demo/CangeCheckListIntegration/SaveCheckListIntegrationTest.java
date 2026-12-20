@@ -43,7 +43,7 @@ public class SaveCheckListIntegrationTest {
     @Test
     void 問題なく実行できた場合() throws Exception{
         List<Integer> someId = setRepository();
-        mvc.perform(post("/saveCheckListName")
+        mvc.perform(post("/saveCheckList")
                 .sessionAttr("userName","abcdefg")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
@@ -70,7 +70,7 @@ public class SaveCheckListIntegrationTest {
                                 ],
                                 "year": "2030",
                                 "month": "01",
-                                "day": "01"
+                                "day": "02"
                         }
                         """.formatted(
                                 someId.get(0),
@@ -86,7 +86,7 @@ public class SaveCheckListIntegrationTest {
                     assertThat(checkList.getCheckListName())
                             .isEqualTo("買い物");
                     assertThat(checkList.getCreatedAt())
-                            .isEqualTo(LocalDate.of(2030,1,1));
+                            .isEqualTo(LocalDate.of(2030,1,2));
                 });
         List<ItemsEntity> items = iRepository.findAll();
         assertThat(items)
@@ -111,7 +111,7 @@ public class SaveCheckListIntegrationTest {
     @Test
     void ユーザー名が消失していた場合() throws Exception{
         List<Integer> someId = setRepository();
-        mvc.perform(post("/saveCheckListName")
+        mvc.perform(post("/saveCheckList")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
@@ -150,7 +150,7 @@ public class SaveCheckListIntegrationTest {
     @Test
     void 該当するチェックリストがなかった場合() throws Exception{
         List<Integer> someId = setRepository();
-        mvc.perform(post("/saveCheckListName")
+        mvc.perform(post("/saveCheckList")
                         .sessionAttr("userName","abcdefgh")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -190,7 +190,7 @@ public class SaveCheckListIntegrationTest {
     @Test
     void 入力された日付が過去の日付だった場合() throws Exception{
         List<Integer> someId = setRepository();
-        mvc.perform(post("/saveCheckListName")
+        mvc.perform(post("/saveCheckList")
                         .sessionAttr("userName","abcdefg")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -230,7 +230,7 @@ public class SaveCheckListIntegrationTest {
     @Test
     void 更新後のチェックリストに項目がなかった場合() throws Exception{
         List<Integer> someId = setRepository();
-        mvc.perform(post("/saveCheckListName")
+        mvc.perform(post("/saveCheckList")
                         .sessionAttr("userName","abcdefg")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -252,7 +252,7 @@ public class SaveCheckListIntegrationTest {
     @Test
     void 実在しない日付が入力されていた場合() throws Exception{
         List<Integer> someId = setRepository();
-        mvc.perform(post("/saveCheckListName")
+        mvc.perform(post("/saveCheckList")
                         .sessionAttr("userName","abcdefg")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""

@@ -37,6 +37,18 @@ public class SaveCheckListService {
                     throw new IllegalArgumentException("参照する項目にアクセスする権限がありません。項目IDを改ざんしましたね?");
                 }
             }
+            //データベースに保存されているとある項目の情報が更新された項目の中に無かった場合、その項目を削除する。
+            //具体的にはデータベースから取得したitemIdとdtoの中のitemIdを突き合わせる。
+            List<Integer> oldItems = iRepository.findItemIdByCheckListId(Integer.parseInt(dto.getCheckListId()));
+            List<Integer> someItemId = new ArrayList<>();
+            for(SaveItemsDTO saveDTO:dto.getItems()){
+                someItemId.add(Integer.parseInt(saveDTO.getItemId()));
+            }
+            for(Integer oldItem:oldItems){
+                if(!someItemId.contains(oldItem)){
+                    iRepository.deleteItemsByItemId(oldItem);
+                }
+            }
             //チェックリスト本体を保存する。
             CheckListsEntity checkList = cRepository.findById(Integer.parseInt(dto.getCheckListId()))
                     .orElseThrow(() ->
@@ -90,21 +102,6 @@ public class SaveCheckListService {
                 newItem.setItemName(item.getItemName());
                 newItem.setIsChecked(item.getIsChecked());
                 iRepository.save(newItem);
-            }
-            //データベースに保存されているとある項目の情報が更新された項目の中に無かった場合、その項目を削除する。
-            //具体的にはデータベースから取得したitemIdとdtoの中のitemIdを突き合わせる。
-            List<ItemsEntity> oldItemsName = iRepository.findByCheckListId(Integer.parseInt(dto.getCheckListId()));
-            List<Integer> someItemId = new ArrayList<>();
-            for(SaveItemsDTO saveDTO:dto.getItems()){
-                someItemId.add(Integer.parseInt(saveDTO.getItemId()));
-            }
-            for(NewItemsDTO saveDTO:dto.getNewItems()){
-
-            }
-            for(ItemsEntity oldItem:oldItemsName){
-                if(!someItemId.contains(oldItem.)){
-                    iRepository.deleteItemsByItemId(oldItem);
-                }
             }
         }catch(DataAccessException e){
             //Serviceクラスの例外をControllerクラスに伝播する。

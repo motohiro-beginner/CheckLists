@@ -28,7 +28,7 @@ public class DeleteCheckListService {
                 throw new RuntimeException("参照するチェックリストにアクセスする権限がありません。チェックリストIDを改ざんしましたね?");
             }
             iRepository.deleteItems(id);
-            repository.deleteBycheckListId(id);
+            repository.deleteByCheckListId(id);
         }catch(DataAccessException e){
             //Controllerに例外を伝播させるためにRuntimeExceptionを投げる。
             throw new RuntimeException("削除処理に失敗しました。");

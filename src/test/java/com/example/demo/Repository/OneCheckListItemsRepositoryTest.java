@@ -55,7 +55,7 @@ public class OneCheckListItemsRepositoryTest {
         saveItemsEntity(items3,"数学",true,checkList2);
         ItemsEntity items4 = new ItemsEntity();
         saveItemsEntity(items4,"国語",false,checkList2);
-        List<Integer> result = iRepository.findItemIdBycheckListId(checkList.getCheckListId());
+        List<Integer> result = iRepository.findItemIdByCheckListId(checkList.getCheckListId());
         findCheck(result,List.of(items.getItemId(),items2.getItemId()));
     }
     @Test

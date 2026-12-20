@@ -12,9 +12,12 @@ export async function deleteCheckList(/**@type {HTMLDivElement} */card){
             checkListId
         })
     });
-    const result = response.json();
-    if(response.ok){
+    if(response.ok) {
         tableTransition();
+    }else if(response.status === 401){
+        const result = await response.text();
+        alert(result);
+        window.location.href = "/loginTransition";
     }else{
         alert(result);
     }

@@ -14,11 +14,11 @@ import { element,allElement } from "./helperJs.js";
  */
 /**changeCheckListNameはチェックリスト名が変更されたとき、変更された名前をバックエンド側に送るための関数である。 */
 export async function saveCheckList(/**@type {HTMLDivElement} */card){
-    const checkListId = card.dataset.checkListId;
-    const checkListName = element(card,".checkListName",HTMLInputElement).value;
-    const year = element(card,".year",HTMLInputElement).value;
-    const month = element(card,".month",HTMLInputElement).value;
-    const day = element(card,".day",HTMLInputElement).value;
+    let checkListId = card.dataset.checkListId;
+    let checkListName = element(card,".checkListName",HTMLInputElement).value;
+    let year = element(card,".year",HTMLInputElement).value;
+    let month = element(card,".month",HTMLInputElement).value;
+    let day = element(card,".day",HTMLInputElement).value;
     const cardRow = allElement(card,".cardRow",HTMLDivElement);
     let items = 
     /**@type {items[]} */
@@ -90,6 +90,6 @@ export async function saveCheckList(/**@type {HTMLDivElement} */card){
     }else if(response.status === 401){
         const result = await response.text();
         alert(result);
-        window.location.href = "/saveCheckList";
+        window.location.href = "/loginTransition";
     }
 }

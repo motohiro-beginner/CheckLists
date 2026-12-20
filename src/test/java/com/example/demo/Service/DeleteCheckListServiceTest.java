@@ -30,7 +30,7 @@ public class DeleteCheckListServiceTest {
                 .thenReturn(1);
         service.deleteCheckList("1","abcdefg");
         verify(iRepository).deleteItems(1);
-        verify(repository).deleteBycheckListId(1);
+        verify(repository).deleteByCheckListId(1);
     }
     @Test
     void 例外が発生した場合(){

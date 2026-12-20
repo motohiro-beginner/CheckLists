@@ -21,5 +21,5 @@ public interface OneCheckListRepository extends JpaRepository<CheckListsEntity,I
            """)
     List<OneCheckListDTO> findOneCheckList(@Param("checkListId") Integer checkListId);
     //チェックリストそのものを削除するために使う。チェックリスト削除ボタンが押されたときに呼び出される。
-    Integer deleteBycheckListId(Integer id);
+    Integer deleteByCheckListId(Integer id);
 }

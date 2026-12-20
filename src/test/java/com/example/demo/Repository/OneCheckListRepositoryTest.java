@@ -56,7 +56,7 @@ public class OneCheckListRepositoryTest {
         repository.save(checkList2);
         iRepository.save(createItemsEntity(checkList2,"国語",true));
         iRepository.save(createItemsEntity(checkList2,"数学",false));
-        Integer result = repository.deleteBycheckListId(checkList2.getCheckListId());
+        Integer result = repository.deleteByCheckListId(checkList2.getCheckListId());
         assertEquals(1,result);
     }
     private CheckListsEntity createCheckListsEntity(String checkListName, LocalDate createdAt){

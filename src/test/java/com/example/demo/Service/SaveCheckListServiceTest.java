@@ -62,7 +62,7 @@ public class SaveCheckListServiceTest {
                 .thenReturn(1);
         when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
-        when(iRepository.findItemIdBycheckListId(1))
+        when(iRepository.findItemIdByCheckListId(1))
                 .thenReturn(List.of(1,2,3,4));
         service.updateColumns("abcdefg",dto);
         verify(repository).save(captor.capture());
