@@ -19,6 +19,7 @@ export async function deleteCheckList(/**@type {HTMLDivElement} */card){
         alert(result);
         window.location.href = "/loginTransition";
     }else{
+        const result = await response.text();
         alert(result);
     }
 }
