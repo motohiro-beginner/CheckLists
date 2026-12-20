@@ -110,6 +110,10 @@ git show
 - Java 17
 - MySQL
 - Git
+- Maven Wrapper（プロジェクトに同梱）
+
+本プロジェクトではMaven Wrapperを使用しているため、Mavenを個別にインストールする必要はありません。
+
 ### セットアップ手順
 ### 1.GitHubからプロジェクトを取得します。
 git clone https://github.com/motohiro-beginner/CheckLists.git
@@ -119,6 +123,15 @@ git clone https://github.com/motohiro-beginner/CheckLists.git
 - DB_PASSWORD:データベースのパスワード
 ### 4.IntelliJ IDEAなどでMavenプロジェクトを読み込みます。
 ### 5.Spring Bootのアプリケーションを起動します。
+Windowsの場合、プロジェクトのルートディレクトリで以下のコマンドを実行してください。
+#### Mavenのバージョン確認
+.\mvnw.cmd -version
+
+#### テストの実行
+.\mvnw.cmd clean test
+
+#### アプリケーションの起動
+.\mvnw.cmd spring-boot:run
 ## 7.今後の開発・改善予定
 - 日付が現在の日付よりも前のチェックリストを自動的に削除する機能を追加する。
 - Spring Securityを導入し、認証、認可によるアクセス制御を強化する。
