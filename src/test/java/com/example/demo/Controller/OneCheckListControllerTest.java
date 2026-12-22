@@ -52,7 +52,7 @@ public class OneCheckListControllerTest {
                     .thenReturn(list);
             mvc.perform(post("/showOneCheckList/{checkListId}", 1)
                             .contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest());
+                    .andExpect(status().isUnauthorized());
         }catch(Exception e){
             e.printStackTrace();
         }
@@ -67,6 +67,7 @@ public class OneCheckListControllerTest {
                 .when(service)
                         .findOneCheckList(1,"abcdefg");
         mvc.perform(post("/showOneCheckList/{checkListId}", 1)
+                        .sessionAttr("userName","abcdefg")
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
     }

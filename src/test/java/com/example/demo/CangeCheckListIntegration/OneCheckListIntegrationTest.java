@@ -90,7 +90,7 @@ public class OneCheckListIntegrationTest {
         List<Integer> someId = setUserRepository();
         mockMvc.perform(post("/showOneCheckList/{checkListId}",1)
                         .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().isBadRequest())
+                .andExpect(status().isUnauthorized())
                 .andExpect(content().string("ユーザー名が消失したため、ログイン画面に戻りました。"));
         entityManager.flush();
         entityManager.clear();

@@ -51,12 +51,8 @@ public class AddCheckListIntegrationTest {
                     "month": "01",
                     "day": "01",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -109,12 +105,8 @@ public class AddCheckListIntegrationTest {
                     "month": "01",
                     "day": "01",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -136,12 +128,8 @@ public class AddCheckListIntegrationTest {
                     "month": "01",
                     "day": "01",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -163,12 +151,8 @@ public class AddCheckListIntegrationTest {
                     "month": "01",
                     "day": "01",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -190,12 +174,8 @@ public class AddCheckListIntegrationTest {
                     "month": "aaa",
                     "day": "01",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -217,12 +197,8 @@ public class AddCheckListIntegrationTest {
                     "month": "01",
                     "day": "aaa",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -244,12 +220,8 @@ public class AddCheckListIntegrationTest {
                     "month": "11",
                     "day": "01",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -271,12 +243,8 @@ public class AddCheckListIntegrationTest {
                     "month": "02",
                     "day": "31",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "みかん"
-                        }
+                        "りんご",
+                        "みかん"
                     ]
                 }
                 """;
@@ -298,12 +266,8 @@ public class AddCheckListIntegrationTest {
                     "month": "01",
                     "day": "01",
                     "items": [
-                        {
-                            "itemName": "りんご"
-                        },
-                        {
-                            "itemName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                        }
+                        "りんご",
+                        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
                     ]
                 }
                 """;
@@ -312,8 +276,6 @@ public class AddCheckListIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isBadRequest());
-        entityManager.flush();
-        entityManager.clear();
     }
     @Test
     void テスト用DBからデータを取得できる(){

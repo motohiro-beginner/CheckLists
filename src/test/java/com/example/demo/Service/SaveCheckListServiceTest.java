@@ -64,6 +64,8 @@ public class SaveCheckListServiceTest {
                 .thenReturn(1);
         when(iRepository.findItemIdByCheckListId(1))
                 .thenReturn(List.of(1,2,3,4));
+        when(cRepository.findById(1))
+                .thenReturn();
         service.updateColumns("abcdefg",dto);
         verify(repository).save(captor.capture());
         verify(iRepository,times(3)).save(captor2.capture());
@@ -403,5 +405,9 @@ public class SaveCheckListServiceTest {
     }
     private void errorCheck(RuntimeException e,String message){
         assertEquals(message,e.getMessage());
+    }
+    private void createEntity(CheckListsEntity c,Integer checkListId,String checkListName,LocalDate createdAt,List<ItemsEntity> items){
+        c.setCheckListId(checkListId);
+        c.setCheckListName(checkListName);
     }
 }
