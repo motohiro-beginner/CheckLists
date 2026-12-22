@@ -5,6 +5,7 @@ import com.example.demo.DTO.SaveCheckListDTO;
 import com.example.demo.DTO.SaveItemsDTO;
 import com.example.demo.Entity.CheckListsEntity;
 import com.example.demo.Entity.ItemsEntity;
+import com.example.demo.Entity.UsersEntity;
 import com.example.demo.Repository.OneCheckListItemsRepository;
 import com.example.demo.Repository.OneCheckListRepository;
 import com.example.demo.Repository.OneCheckListUserRepository;
@@ -64,6 +65,8 @@ public class SaveCheckListServiceTest {
                 .thenReturn(1);
         when(iRepository.findItemIdByCheckListId(1))
                 .thenReturn(List.of(1,2,3,4));
+        CheckListsEntity c = new CheckListsEntity();
+        createEntity(c,1,"買い物1",LocalDate.of(2026,12,31),);
         when(cRepository.findById(1))
                 .thenReturn();
         service.updateColumns("abcdefg",dto);
@@ -406,8 +409,21 @@ public class SaveCheckListServiceTest {
     private void errorCheck(RuntimeException e,String message){
         assertEquals(message,e.getMessage());
     }
-    private void createEntity(CheckListsEntity c,Integer checkListId,String checkListName,LocalDate createdAt,List<ItemsEntity> items){
+    private void UsersEntity(UsersEntity u,Integer userId,String userName,String password){
+        u.setUserId(userId);
+        u.setUserName(userName);
+        u.setPassword(password);
+    }
+    private void createEntity(CheckListsEntity c, Integer checkListId, String checkListName, LocalDate createdAt, UsersEntity user){
         c.setCheckListId(checkListId);
         c.setCheckListName(checkListName);
+        c.setCreatedAt(createdAt);
+        c.setUser(user);
+    }
+    private void createItemsEntity(ItemsEntity i,Integer itemId,String itemName,boolean isChecked,CheckListsEntity checkList){
+        i.setItemId(itemId);
+        i.setItemName(itemName);
+        i.setIsChecked(isChecked);
+        i.setCheckList(checkList);
     }
 }

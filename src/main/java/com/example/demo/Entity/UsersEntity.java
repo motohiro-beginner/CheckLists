@@ -21,6 +21,12 @@ public class UsersEntity {
     @OneToMany(mappedBy="user")
     private List<CheckListsEntity> checkLists;
     public UsersEntity(){}
+    public Integer getUserId(){
+        return userId;
+    }
+    public void setUserId(Integer userId){
+        this.userId = userId;
+    }
     public String getUserName(){
         return userName;
     }
