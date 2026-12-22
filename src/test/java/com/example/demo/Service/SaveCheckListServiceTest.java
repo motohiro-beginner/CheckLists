@@ -20,6 +20,7 @@ import org.springframework.dao.DataAccessException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -49,8 +50,8 @@ public class SaveCheckListServiceTest {
                 "買い物",
                 itemDTO,
                 newItems,
-                "2026",
-                "11",
+                "2030",
+                "01",
                 "01"
         );
         ArgumentCaptor<CheckListsEntity> captor =
@@ -65,10 +66,21 @@ public class SaveCheckListServiceTest {
                 .thenReturn(1);
         when(iRepository.findItemIdByCheckListId(1))
                 .thenReturn(List.of(1,2,3,4));
+        UsersEntity u = new UsersEntity();
+        createUsersEntity(u,1,"abcdefg","qwerty12");
         CheckListsEntity c = new CheckListsEntity();
-        createEntity(c,1,"買い物1",LocalDate.of(2026,12,31),);
-        when(cRepository.findById(1))
-                .thenReturn();
+        createEntity(c,1,"買い物1",LocalDate.of(2026,12,31),u);
+        ItemsEntity i = new ItemsEntity();
+        ItemsEntity i2 = new ItemsEntity();
+        //こちらのデータは一つ前(更新前のデータ)
+        createItemsEntity(i,1,"リンゴ",false,c);
+        createItemsEntity(i2,2,"みかん",true,c);
+        when(repository.findById(1))
+                .thenReturn(Optional.of(c));
+        when(iRepository.findById(1))
+                .thenReturn(Optional.of(i));
+        when(iRepository.findById(2))
+                .thenReturn(Optional.of(i2));
         service.updateColumns("abcdefg",dto);
         verify(repository).save(captor.capture());
         verify(iRepository,times(3)).save(captor2.capture());
@@ -76,8 +88,8 @@ public class SaveCheckListServiceTest {
         entityCheck(
                 captor.getValue(),
                 1,
-                "買い物",
-                LocalDate.of(2026,11,1)
+                "買い物1",
+                LocalDate.of(2030,1,1)
         );
         List<ItemsEntity> values = captor2.getAllValues();
         entityCheck2(
@@ -387,16 +399,19 @@ public class SaveCheckListServiceTest {
         items.setIsChecked(isChecked);
         dto.add(items);
     }
+    //チェックリストをチェックする
     private void entityCheck(CheckListsEntity value, Integer checkListId, String checkListName,LocalDate createdAt){
         assertEquals(checkListId,value.getCheckListId());
         assertEquals(checkListName,value.getCheckListName());
         assertEquals(createdAt,value.getCreatedAt());
     }
+    //通常の項目をチェックする
     private void entityCheck2(ItemsEntity value,Integer itemId,String itemName,boolean isChecked){
         assertEquals(itemId,value.getItemId());
         assertEquals(itemName,value.getItemName());
         assertEquals(isChecked,value.getIsChecked());
     }
+    //項目IDがない項目(newItems)をチェックするために用意する
     private void entityCheck3(ItemsEntity value,String itemName,boolean isChecked){
         assertEquals(itemName,value.getItemName());
         assertEquals(isChecked,value.getIsChecked());
@@ -409,16 +424,16 @@ public class SaveCheckListServiceTest {
     private void errorCheck(RuntimeException e,String message){
         assertEquals(message,e.getMessage());
     }
-    private void UsersEntity(UsersEntity u,Integer userId,String userName,String password){
+    private void createUsersEntity(UsersEntity u,Integer userId,String userName,String password){
         u.setUserId(userId);
         u.setUserName(userName);
         u.setPassword(password);
     }
-    private void createEntity(CheckListsEntity c, Integer checkListId, String checkListName, LocalDate createdAt, UsersEntity user){
+    private void createEntity(CheckListsEntity c, Integer checkListId, String checkListName, LocalDate createdAt, UsersEntity users){
         c.setCheckListId(checkListId);
         c.setCheckListName(checkListName);
         c.setCreatedAt(createdAt);
-        c.setUser(user);
+        c.setUser(users);
     }
     private void createItemsEntity(ItemsEntity i,Integer itemId,String itemName,boolean isChecked,CheckListsEntity checkList){
         i.setItemId(itemId);
