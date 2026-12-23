@@ -66,13 +66,13 @@ public class SaveCheckListServiceTest {
                 .thenReturn(1);
         when(iRepository.findItemIdByCheckListId(1))
                 .thenReturn(List.of(1,2,3,4));
+        //こちらのデータは一つ前(更新前のデータ)
         UsersEntity u = new UsersEntity();
         createUsersEntity(u,1,"abcdefg","qwerty12");
         CheckListsEntity c = new CheckListsEntity();
         createEntity(c,1,"買い物1",LocalDate.of(2026,12,31),u);
         ItemsEntity i = new ItemsEntity();
         ItemsEntity i2 = new ItemsEntity();
-        //こちらのデータは一つ前(更新前のデータ)
         createItemsEntity(i,1,"リンゴ",false,c);
         createItemsEntity(i2,2,"みかん",true,c);
         when(repository.findById(1))
@@ -88,7 +88,7 @@ public class SaveCheckListServiceTest {
         entityCheck(
                 captor.getValue(),
                 1,
-                "買い物1",
+                "買い物",
                 LocalDate.of(2030,1,1)
         );
         List<ItemsEntity> values = captor2.getAllValues();
@@ -137,79 +137,38 @@ public class SaveCheckListServiceTest {
                 "買い物",
                 itemDTO,
                 newItemDTO,
-                "2026",
-                "11",
+                "2030",
+                "01",
                 "01"
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
         when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
+        //こちらのデータは一つ前(更新前のデータ)
+        UsersEntity u = new UsersEntity();
+        createUsersEntity(u,1,"abcdefg","qwerty12");
+        CheckListsEntity c = new CheckListsEntity();
+        createEntity(c,1,"買い物1",LocalDate.of(2026,12,31),u);
+        ItemsEntity i = new ItemsEntity();
+        ItemsEntity i2 = new ItemsEntity();
+        createItemsEntity(i,1,"リンゴ",false,c);
+        createItemsEntity(i2,2,"みかん",true,c);
+        when(repository.findById(1))
+                .thenReturn(Optional.of(c));
         doThrow(new DataAccessException("DBエラー"){})
                 .when(repository)
                 .save(
                         argThat(entity ->
                                 entity.getCheckListId() == 1 &&
                                 entity.getCheckListName().equals("買い物") &&
-                                entity.getCreatedAt().equals(LocalDate.of(2026,11,1)))
+                                entity.getCreatedAt().equals(LocalDate.of(2030,1,1)))
                 );
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
                 () -> service.updateColumns("abcdefg",dto)
         );
         errorCheck(exception,"データの保存に失敗しました。");
-    }
-    //このテストは行わない。SaveCheckListServiceではチェックリスト名の文字数をチェックしていない。
-    @Test
-    void チェックリスト名が50文字を超えていた場合(){
-        SaveCheckListDTO dto = new SaveCheckListDTO();
-        List<SaveItemsDTO> itemDTO = new ArrayList<>();
-        createItemsDTO(itemDTO,"1","リンゴ",true);
-        createItemsDTO(itemDTO,"2","みかん",false);
-        List<NewItemsDTO> newItems = new ArrayList<>();
-        createNewItemsDTO(newItems,"いちご",true);
-        createDTO(
-                dto,
-                "1",
-                "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                itemDTO,
-                newItems,
-                "2026",
-                "11",
-                "1"
-        );
-        when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
-                .thenReturn(1);
-        RuntimeException exception = assertThrows(
-                RuntimeException.class,
-                () -> service.updateColumns("abcdefg",dto)
-        );
-        errorCheck(exception,"チェックリスト名は50文字以内にしてください。");
-    }
-    //このテストは行わない。SaveCheckListServiceでは項目名の文字数をチェックしていない。
-    @Test
-    void 項目名が50文字を超えていた場合(){
-        SaveCheckListDTO dto = new SaveCheckListDTO();
-        List<SaveItemsDTO> itemDTO = new ArrayList<>();
-        createItemsDTO(itemDTO,"1","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",true);
-        createItemsDTO(itemDTO,"2","みかん",false);
-        List<NewItemsDTO> newItems = new ArrayList<>();
-        createNewItemsDTO(newItems,"いちご",true);
-        createDTO(
-                dto,
-                "1",
-                "買い物",
-                itemDTO,
-                newItems,
-                "2026",
-                "11",
-                "1"
-        );
-        RuntimeException exception = assertThrows(
-                RuntimeException.class,
-                () -> service.updateColumns("abcdefg",dto)
-        );
-        errorCheck(exception,"項目名は50文字以内にしてください。");
     }
     @Test
     void 入力する日付が過去の日付だった場合(){
