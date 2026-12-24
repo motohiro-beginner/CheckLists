@@ -231,7 +231,7 @@ public class SearchIntegrationTest {
                                 }
                                 """
                         ))
-                .andExpect(status().isBadRequest())
+                .andExpect(status().isUnauthorized())
                 .andExpect(content().string("ユーザー名が消失したためログイン画面に戻りました。"));
         entityManager.flush();
         entityManager.clear();

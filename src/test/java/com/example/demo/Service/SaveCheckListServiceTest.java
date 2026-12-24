@@ -206,6 +206,17 @@ public class SaveCheckListServiceTest {
                 .thenReturn(1);
         when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
+        //こちらのデータは一つ前(更新前のデータ)
+        UsersEntity u = new UsersEntity();
+        createUsersEntity(u,1,"abcdefg","qwerty12");
+        CheckListsEntity c = new CheckListsEntity();
+        createEntity(c,1,"買い物1",LocalDate.of(2026,12,31),u);
+        ItemsEntity i = new ItemsEntity();
+        ItemsEntity i2 = new ItemsEntity();
+        createItemsEntity(i,1,"リンゴ",false,c);
+        createItemsEntity(i2,2,"みかん",true,c);
+        when(repository.findById(1))
+                .thenReturn(Optional.of(c));
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
                 () -> service.updateColumns("abcdefg",dto)
@@ -240,14 +251,25 @@ public class SaveCheckListServiceTest {
                 "買い物",
                 itemDTO,
                 newItemDTO,
-                "2026",
-                "9",
+                "2030",
+                "02",
                 "31"
         );
         when(uRepository.existsByCheckListIdAndUserName(1,"abcdefg"))
                 .thenReturn(1);
         when(iRepository.existsByItemIdAndcheckListId(any(),any()))
                 .thenReturn(1);
+        //こちらのデータは一つ前(更新前のデータ)
+        UsersEntity u = new UsersEntity();
+        createUsersEntity(u,1,"abcdefg","qwerty12");
+        CheckListsEntity c = new CheckListsEntity();
+        createEntity(c,1,"買い物1",LocalDate.of(2026,12,31),u);
+        ItemsEntity i = new ItemsEntity();
+        ItemsEntity i2 = new ItemsEntity();
+        createItemsEntity(i,1,"リンゴ",false,c);
+        createItemsEntity(i2,2,"みかん",true,c);
+        when(repository.findById(1))
+                .thenReturn(Optional.of(c));
         RuntimeException exception = assertThrows(
                 RuntimeException.class,
                 () -> service.updateColumns("abcdefg",dto)

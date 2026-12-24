@@ -155,8 +155,8 @@ public class SearchControllerTest {
                     argThat(dto ->
                             "買い物".equals(dto.getSearchName()) &&
                                     dto.getYearSearch().equals("2026") &&
-                                    dto.getMonthSearch().equals("1") &&
-                                    dto.getDaySearch().equals("2")
+                                    dto.getMonthSearch().equals("01") &&
+                                    dto.getDaySearch().equals("02")
                     )))
                     .thenReturn(false);
             mvc.perform(post("/search")
@@ -166,8 +166,8 @@ public class SearchControllerTest {
                                     {
                                     "searchName":"買い物",
                                     "yearSearch":"2026",
-                                    "monthSearch":"1",
-                                    "daySearch":"2"
+                                    "monthSearch":"01",
+                                    "daySearch":"02"
                                     }
                                     """))
                     .andExpect(status().isNoContent());
@@ -177,8 +177,8 @@ public class SearchControllerTest {
                             argThat(dto ->
                                     "買い物".equals(dto.getSearchName()) &&
                                             dto.getYearSearch().equals("2026") &&
-                                            dto.getMonthSearch().equals("1") &&
-                                            dto.getDaySearch().equals("2")
+                                            dto.getMonthSearch().equals("01") &&
+                                            dto.getDaySearch().equals("02")
                             ));
             verify(service, never())
                     .findSearchedCheckLists(
