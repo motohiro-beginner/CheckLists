@@ -31,14 +31,14 @@ public class TableRepositoryTest {
         checkLists.setCheckListId(1);
         checkLists.setCheckListName("買い物");
         checkLists.setUser(user);
-        LocalDate date = LocalDate.of(2026,1,1);
+        LocalDate date = LocalDate.of(2030,1,2);
         checkLists.setCreatedAt(date);
         Crepository.save(checkLists);
         CheckListsEntity checkLists2 = new CheckListsEntity();
         checkLists2.setCheckListId(2);
         checkLists2.setCheckListName("勉強");
         checkLists2.setUser(user);
-        LocalDate date2 = LocalDate.of(2026,1,2);
+        LocalDate date2 = LocalDate.of(2030,1,1);
         checkLists2.setCreatedAt(date2);
         Crepository.save(checkLists2);
         ItemsEntity items = new ItemsEntity();

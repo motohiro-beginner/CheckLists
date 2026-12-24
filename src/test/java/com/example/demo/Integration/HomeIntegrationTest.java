@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,6 +55,9 @@ public class HomeIntegrationTest {
                 .andReturn();
         entityManager.flush();
         entityManager.clear();
+        LocalDate nowDate = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        String formattedDate = nowDate.format(formatter);
         String response = result.getResponse().getContentAsString(StandardCharsets.UTF_8);
         JSONAssert.assertEquals(
                 """
@@ -73,13 +77,14 @@ public class HomeIntegrationTest {
                             "isChecked": false
                             }
                         ],
-                        "createdAt": "2026/12/12"
+                        "createdAt": %s
                     }
                 ]
                 """.formatted(
                         someId.get(0),
                         someId.get(2),
-                        someId.get(3)
+                        someId.get(3),
+                        formattedDate
                 ),
                 response,
                 JSONCompareMode.STRICT
@@ -124,13 +129,14 @@ public class HomeIntegrationTest {
 
         CheckListsEntity checkList = new CheckListsEntity();
         checkList.setCheckListName("買い物");
-        checkList.setCreatedAt(LocalDate.of(2026,12,12));
+        LocalDate nowDate = LocalDate.now();
+        checkList.setCreatedAt(nowDate);
         checkList.setUser(user);
         CheckListsEntity savedCheckList = cRepository.save(checkList);
 
         CheckListsEntity checkList2 = new CheckListsEntity();
         checkList2.setCheckListName("勉強");
-        checkList2.setCreatedAt(LocalDate.of(2026,12,13));
+        checkList2.setCreatedAt(LocalDate.of(2030,01,01));
         checkList2.setUser(user);
         CheckListsEntity savedCheckList2 = cRepository.save(checkList2);
 

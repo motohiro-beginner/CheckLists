@@ -33,49 +33,37 @@ public class TableServiceTest {
                 new TableDTO(2,"勉強",5,"国語",false,date2),
                 new TableDTO(2,"勉強",6,"英語",false,date2)
         );
-
         when(repository.findTableAllCheckLists("abcdefg"))
                 .thenReturn(dto);
-        /*テストデータ２
-        List<TableViewDTO> viewDto = service.findTableAllCheckLists("aaaaaa");
-        assertEquals(null,viewDto);*/
-        /*テストデータ1
-        List<TableViewDTO> viewDto = service.findTableAllCheckLists("abcdefg");
-
-
-         */
-        /*テストデータ3
         List<TableViewDTO> viewDto = service.findTableAllCheckLists("abcdefg");
         //リストにチェックリストの情報がしっかり格納されているかをテストしている。
-        assertEquals(1,viewDto.get(0).getCheckListId());
+        assertEquals("1",viewDto.get(0).getCheckListId());
         assertEquals("買い物",viewDto.get(0).getCheckListName());
 
-        assertEquals(1,viewDto.get(0).getItems().get(0).getItemId());
+        assertEquals("1",viewDto.get(0).getItems().get(0).getItemId());
         assertEquals("リンゴ",viewDto.get(0).getItems().get(0).getItemName());
 
-        assertEquals(2,viewDto.get(0).getItems().get(1).getItemId());
+        assertEquals("2",viewDto.get(0).getItems().get(1).getItemId());
         assertEquals("みかん",viewDto.get(0).getItems().get(1).getItemName());
 
-        assertEquals(3,viewDto.get(0).getItems().get(2).getItemId());
+        assertEquals("3",viewDto.get(0).getItems().get(2).getItemId());
         assertEquals("いちご",viewDto.get(0).getItems().get(2).getItemName());
 
         assertEquals("2026/01/01",viewDto.get(0).getCreatedAt());
 
-        assertEquals(2,viewDto.get(1).getCheckListId());
+        assertEquals("2",viewDto.get(1).getCheckListId());
         assertEquals("勉強",viewDto.get(1).getCheckListName());
 
-        assertEquals(4,viewDto.get(1).getItems().get(0).getItemId());
+        assertEquals("4",viewDto.get(1).getItems().get(0).getItemId());
         assertEquals("数学",viewDto.get(1).getItems().get(0).getItemName());
 
-        assertEquals(5,viewDto.get(1).getItems().get(1).getItemId());
+        assertEquals("5",viewDto.get(1).getItems().get(1).getItemId());
         assertEquals("国語",viewDto.get(1).getItems().get(1).getItemName());
 
-        assertEquals(6,viewDto.get(1).getItems().get(2).getItemId());
+        assertEquals("6",viewDto.get(1).getItems().get(2).getItemId());
         assertEquals("英語",viewDto.get(1).getItems().get(2).getItemName());
 
         assertEquals("2026/01/02",viewDto.get(1).getCreatedAt());
-        
-         */
     }
     @Test
     void existsByUserCheckLists(){

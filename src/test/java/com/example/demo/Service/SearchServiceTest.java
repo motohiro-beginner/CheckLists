@@ -28,18 +28,18 @@ public class SearchServiceTest {
     List<TableDTO> dto = new ArrayList<>();
     @Test
     void チェックリスト名年月日が入力されていた場合(){
-        LocalDate date1 = LocalDate.of(2026,12,1);
-        LocalDate date2 = LocalDate.of(2026,12,2);
+        LocalDate date1 = LocalDate.of(2030,1,1);
+        LocalDate date2 = LocalDate.of(2030,1,2);
         createDto(1,"買い物",1,"リンゴ",true,date1);
         createDto(1,"買い物",2,"みかん",false,date1);
-        when(repository.findSearchedCheckLists("abcdefg","%買い物%",2026,12,1))
+        when(repository.findSearchedCheckLists("abcdefg","%買い物%",2030,1,1))
                 .thenReturn(dto);
-        TableSearchDTO search = new TableSearchDTO("買い物","2026","12","1");
+        TableSearchDTO search = new TableSearchDTO("買い物","2030","01","01");
 
         List<TableViewDTO> view = service.findSearchedCheckLists("abcdefg",search);
 
         TableViewDTO shopping =view.get(0);
-        checkListsEquals(shopping,"1","買い物","2026/12/01");
+        checkListsEquals(shopping,"1","買い物","2030/01/01");
         ItemsEquals(shopping.getItems().get(0),"1","リンゴ",true);
         assertFalse(
                 view.stream()

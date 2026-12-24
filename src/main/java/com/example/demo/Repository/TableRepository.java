@@ -27,7 +27,6 @@ public interface TableRepository extends JpaRepository<UsersEntity,Integer> {
             FROM  UsersEntity u
             JOIN u.checkLists c
             WHERE u.userName = :userName
-            ORDER BY c.createdAt DESC,c.checkListId
             """)
     Integer existsByUserCheckLists(@Param("userName") String userName);
     /*該当するユーザーの、検索されたチェックリスト名,年,月,日に一致するチェックリストを検索するメソッドである。*/

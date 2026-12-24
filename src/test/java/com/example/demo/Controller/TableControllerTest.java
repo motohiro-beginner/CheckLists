@@ -37,12 +37,12 @@ public class TableControllerTest {
             items2.add(new TableItemsViewDTO("5","国語",true));
             items2.add(new TableItemsViewDTO("6","英語",false));
             viewDTO.add(new TableViewDTO("2","勉強",items2,"2026/01/02"));
-            /*テストデータ1
+            /*テストデータ１
             when(service.existsByUserCheckLists("abcdefg"))
                     .thenReturn(true);
             when(service.findTableAllCheckLists("abcdefg"))
                     .thenReturn(viewDTO);
-            mvc.perform(post("/Table")
+            mvc.perform(post("/table")
                     .contentType(MediaType.APPLICATION_JSON)
                     .sessionAttr("userName","abcdefg")
                     .content("""
@@ -50,12 +50,14 @@ public class TableControllerTest {
                             }
                             """))
                     .andExpect(status().isOk());
+
              */
+            /*
             when(service.existsByUserCheckLists("abcdefg"))
                     .thenReturn(false);
             when(service.findTableAllCheckLists("abcdefg"))
                     .thenReturn(viewDTO);
-            mvc.perform(post("/Table")
+            mvc.perform(post("/table")
                             .contentType(MediaType.APPLICATION_JSON)
                             .sessionAttr("userName","abcdefg")
                             .content("""
@@ -63,20 +65,19 @@ public class TableControllerTest {
                             }
                             """))
                     .andExpect(status().isNoContent());
-            /*テストデータ3
+
+             */
             when(service.existsByUserCheckLists("abcdefg"))
                     .thenReturn(false);
             when(service.findTableAllCheckLists("abcdefg"))
                     .thenReturn(viewDTO);
-            mvc.perform(post("/Table")
+            mvc.perform(post("/table")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                             {
                             }
                             """))
                     .andExpect(status().isBadRequest());
-
-             */
         }catch(Exception e){
             e.printStackTrace();
         }

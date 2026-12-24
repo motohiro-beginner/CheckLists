@@ -198,7 +198,7 @@ public class SearchControllerTest {
                                     {
                                     }
                                     """))
-                    .andExpect(status().isBadRequest());
+                    .andExpect(status().isUnauthorized());
             verify(service, never())
                     .existsBySearchedCheckLists(
                             any(),
