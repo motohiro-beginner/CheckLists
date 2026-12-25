@@ -29,9 +29,9 @@ public class OneCheckListRepositoryTest {
         repository.save(checkList2);
         iRepository.save(createItemsEntity(checkList2,"国語",true));
         iRepository.save(createItemsEntity(checkList2,"数学",false));
-        List<OneCheckListDTO> result = repository.findOneCheckList(1);
-        assertCheck(result.get(0),1,"買い物","りんご",true,LocalDate.of(2026,1,1));
-        assertCheck(result.get(1),1,"買い物","みかん",false,LocalDate.of(2026,1,1));
+        List<OneCheckListDTO> result = repository.findOneCheckList(checkList.getCheckListId());
+        assertCheck(result.get(0),checkList.getCheckListId(),"買い物","りんご",true,LocalDate.of(2026,1,1));
+        assertCheck(result.get(1),checkList.getCheckListId(),"買い物","みかん",false,LocalDate.of(2026,1,1));
     }
     @Test
     void findOneCheckListで戻り値がnullの場合(){

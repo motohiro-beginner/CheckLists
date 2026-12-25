@@ -36,7 +36,7 @@ public class SaveCheckListControllerTest {
                     ArgumentCaptor.forClass(SaveCheckListDTO.class);
             ArgumentCaptor<String> userNameCaptor =
                     ArgumentCaptor.forClass(String.class);
-            mvc.perform(post("/saveCheckListName")
+            mvc.perform(post("/saveCheckList")
                     .contentType(MediaType.APPLICATION_JSON)
                     .sessionAttr("userName","abcdefg")
                     .content("""
@@ -105,7 +105,7 @@ public class SaveCheckListControllerTest {
     @Test
     void セッション情報が消失していた場合(){
         try {
-            mvc.perform(post("/saveCheckListName")
+            mvc.perform(post("/saveCheckList")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                     {
@@ -146,7 +146,7 @@ public class SaveCheckListControllerTest {
             doThrow(new RuntimeException("データの保存に失敗しました。"))
                     .when(service)
                     .updateColumns(any(String.class),any(SaveCheckListDTO.class));
-            mvc.perform(post("/saveCheckListName")
+            mvc.perform(post("/saveCheckList")
                     .contentType(MediaType.APPLICATION_JSON)
                     .sessionAttr("userName","abcdefg")
                     .content("""

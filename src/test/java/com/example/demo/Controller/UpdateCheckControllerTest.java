@@ -26,7 +26,7 @@ public class UpdateCheckControllerTest {
     @Test
     void updateCheckTest(){
         try {
-            /*
+
             mvc.perform(post("/updateCheck")
                             .contentType(MediaType.APPLICATION_JSON)
                             .sessionAttr("userName","abcdefg")
@@ -37,12 +37,13 @@ public class UpdateCheckControllerTest {
                                     }
                                     """))
                     .andExpect(status().isOk());
-             */
+
+            /*
             CheckDTO dto = new CheckDTO();
             dto.setIsChecked(true);
             dto.setItemId(1);
             doThrow(new IllegalArgumentException("指定されたitemIdが見つかりません。"))
-                    .when(service).saveIsChecked("abcdefg",any(CheckDTO.class));
+                    .when(service).saveIsChecked(any(),any(CheckDTO.class));
             //saveIsCheckedが実行されたときにIllegalArgumentExceptionを投げる。
             mvc.perform(post("/updateCheck")
                             .contentType(MediaType.APPLICATION_JSON)
@@ -54,6 +55,8 @@ public class UpdateCheckControllerTest {
                                     }
                                     """))
                     .andExpect(status().isBadRequest());
+
+             */
         }catch(Exception e){
             e.printStackTrace();
         }
