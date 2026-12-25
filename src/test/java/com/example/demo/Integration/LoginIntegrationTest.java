@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -80,7 +81,7 @@ public class LoginIntegrationTest {
     @Test
     void ログイン名またはパスワードが違った場合() throws Exception{
         setRepository();
-        mvc.perform(post("/login")
+        MvcResult result = mvc.perform(post("/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
@@ -89,7 +90,17 @@ public class LoginIntegrationTest {
                         }
                         """))
                 .andExpect(status().isBadRequest())
-                .andExpect(content().string("ユーザー名またはパスワードが違います。"));
+                        .andReturn();
+        String response = result.getResponse().getContentAsString(StandardCharsets.UTF_8);
+        JSONAssert.assertEquals(
+                """
+                    [
+                        "ユーザー名またはパスワードが違います。"
+                    ]
+                """,
+                response,
+                JSONCompareMode.STRICT
+        );
         entityManager.flush();
         entityManager.clear();
     }

@@ -122,9 +122,7 @@ git clone https://github.com/motohiro-beginner/CheckLists.git
 - DB_USERNAME:データベースのユーザー名
 - DB_PASSWORD:データベースのパスワード
 ### 4.IntelliJ IDEAなどでMavenプロジェクトを読み込みます。
-### 5.このプロジェクトではtestフォルダに不具合が発生しているため、実行するときはtestフォルダを取り除いてください。
-testフォルダは今修正中です。
-### 6.Spring Bootのアプリケーションを起動します。
+### 5.Spring Bootのアプリケーションを起動します。
 Windowsの場合、プロジェクトのルートディレクトリで以下のコマンドを実行してください。
 #### Mavenのバージョン確認
 .\mvnw.cmd -version

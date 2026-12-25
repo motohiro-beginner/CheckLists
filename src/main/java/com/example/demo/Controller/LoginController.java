@@ -3,6 +3,7 @@ package com.example.demo.Controller;
 import com.example.demo.DTO.LoginDTO;
 import com.example.demo.Service.LoginService;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import jakarta.validation.Valid;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Comparator;
 import java.util.List;
 
@@ -52,7 +54,9 @@ public class LoginController {
             session.setAttribute("userName",dto.getUserName());
             return ResponseEntity.ok().build();
         }else{
-            return ResponseEntity.badRequest().body(List.of("ユーザー名またはパスワードが違います。"));
+            return ResponseEntity.badRequest().contentType(new MediaType(
+                    MediaType.APPLICATION_JSON,
+                    StandardCharsets.UTF_8)).body(List.of("ユーザー名またはパスワードが違います。"));
         }//ユーザー名及びパスワードがあっていた場合ok,違っていた場合badRequestを返す。
     }
 }

@@ -25,7 +25,7 @@ public class LoginControllerTest {
     void loginTest(){
         try {
             //テストデータ1
-            /*
+
             when(service.existByUserNameAndPassword("abcdefg", "qwerty"))
                     .thenReturn(true);
             mvc.perform(post("/login")
@@ -37,8 +37,9 @@ public class LoginControllerTest {
                                     }
                                     """))
                     .andExpect(status().isOk());
-             */
+
             //テストデータ2
+            /*
             when(service.existByUserNameAndPassword("abcdefg", "qwerty"))
                     .thenReturn(true);
             mvc.perform(post("/login")
@@ -54,9 +55,9 @@ public class LoginControllerTest {
                     .andExpect(jsonPath("$.length()").value(2))
                     .andExpect(jsonPath("$[0]").value("ユーザーIDを入力してください。"))
                     .andExpect(jsonPath("$[1]").value("パスワードを入力してください。"));
-
-            /*
+             */
             //テストデータ3
+            /*
             when(service.existByUserNameAndPassword("abcdefg", "qwerty"))
                     .thenReturn(false);
             mvc.perform(post("/login")

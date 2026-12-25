@@ -1,5 +1,6 @@
 package com.example.demo.Repository;
 
+import com.example.demo.Entity.UsersEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -13,22 +14,21 @@ public class NewRegistrationRepositoryTest {
     NewRegistrationRepository repository;
     @Test
     void repositoryTest(){
-        /*テストデータ1
-        UserEntity entity = new UserEntity();
+        //テストデータ1
+        /*
+        UsersEntity entity = new UsersEntity();
         entity.setUserName("abcdefg");
         entity.setPassword("qwerty12");
         boolean result = repository.existsByUserName("abcdefghi");
         assertFalse(result);
+         */
         //existsByUserNameの引数と同じuserNameがdbに登録されていなかった場合falseになるかをチェックする。
-*/
-        /*
-        UserEntity entity = new UserEntity();
+        UsersEntity entity = new UsersEntity();
         entity.setUserName("abcdefg");
         entity.setPassword("qwerty12");
         repository.save(entity);
         boolean result = repository.existsByUserName("abcdefg");
         assertTrue(result);
-        //existsByUserNameの引数と同じuserNameがdbに登録されていた場合trueになるかをチェックする。
-         */
+        //existsByUserNameの引数と同じuserNameがdbに登録されていた場合trueになるかをチェックする
     }
 }

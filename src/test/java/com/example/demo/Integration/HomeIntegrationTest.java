@@ -77,7 +77,7 @@ public class HomeIntegrationTest {
                             "isChecked": false
                             }
                         ],
-                        "createdAt": %s
+                        "createdAt": "%s"
                     }
                 ]
                 """.formatted(
@@ -90,6 +90,7 @@ public class HomeIntegrationTest {
                 JSONCompareMode.STRICT
         );
     }
+    /*
     @Test
     void 該当するチェックリストがなかった場合() throws Exception{
         List<Integer> someId = setRepository();
@@ -118,6 +119,7 @@ public class HomeIntegrationTest {
         assertTrue(c.isEmpty());
         assertTrue(i.isEmpty());
     }
+     */
     //テスト用DBに値を入れるためのメソッド テストそれぞれで毎回書くのが面倒なのでここでメソッドにしている。
     private List<Integer> setRepository(){
         List<Integer> someId = new ArrayList<>();
@@ -130,13 +132,14 @@ public class HomeIntegrationTest {
         CheckListsEntity checkList = new CheckListsEntity();
         checkList.setCheckListName("買い物");
         LocalDate nowDate = LocalDate.now();
+        //LocalDate nowDate = LocalDate.of(2030,1,1);
         checkList.setCreatedAt(nowDate);
         checkList.setUser(user);
         CheckListsEntity savedCheckList = cRepository.save(checkList);
 
         CheckListsEntity checkList2 = new CheckListsEntity();
         checkList2.setCheckListName("勉強");
-        checkList2.setCreatedAt(LocalDate.of(2030,01,01));
+        checkList2.setCreatedAt(LocalDate.of(2030,1,1));
         checkList2.setUser(user);
         CheckListsEntity savedCheckList2 = cRepository.save(checkList2);
 

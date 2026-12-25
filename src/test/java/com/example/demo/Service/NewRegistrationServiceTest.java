@@ -19,13 +19,13 @@ public class NewRegistrationServiceTest {
     NewRegistrationService service;
     @Test
     void existsByUserNameTest(){
-        /*テストデータ1
+        //テストデータ1
         when(repository.existsByUserName("abcdefg"))
                 .thenReturn(true);
         boolean result = service.existsByUserName("abcdefg");
         assertTrue(result);
-         */
-        /*テストデータ2
+        //テストデータ2
+        /*
         when(repository.existsByUserName("abcdefg"))
                 .thenReturn(false);
         boolean result = service.existsByUserName("abcdefg");
