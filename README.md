@@ -122,7 +122,9 @@ git clone https://github.com/motohiro-beginner/CheckLists.git
 - DB_USERNAME:データベースのユーザー名
 - DB_PASSWORD:データベースのパスワード
 ### 4.IntelliJ IDEAなどでMavenプロジェクトを読み込みます。
-### 5.Spring Bootのアプリケーションを起動します。
+### 5.CheckListsプロジェクトからtestフォルダを別のフォルダへ移動する
+testフォルダをこのプロジェクト内から移動させる理由は、testフォルダは単独で実行すると問題なくテストを行うことができるが、全体のテストを一度に行うと、データベースの状態やテストの実行順序の問題でエラーになるためです。
+### 6.Spring Bootのアプリケーションを起動します。
 Windowsの場合、プロジェクトのルートディレクトリで以下のコマンドを実行してください。
 #### Mavenのバージョン確認
 .\mvnw.cmd -version
